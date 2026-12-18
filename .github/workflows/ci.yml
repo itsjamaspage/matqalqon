@@ -29,13 +29,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12', cache: pip }
       - run: pip install -r requirements.txt
-      - name: 96 worked examples (topics1-3)
-        run: python src/topics3.py
-      - name: 64 worked examples (more1-4)
-        run: python src/more4.py
-      - name: 225 quiz questions (legacy)
-        run: python src/legacy/verify.py
+      - name: 160 worked examples and 225 quiz questions (SymPy)
+        run: python tests/check_maths.py
 
+  # Builds the website (dist/) and the Android copy once. The built files are not committed:
+  # Browser tests check this exact build, and Deploy publishes it.
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -50,18 +48,19 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Build the website and the Android copy
         run: |
-          python src/build3d.py
-          python src/build_apk.py
-      - name: The committed build matches the source
-        run: |
-          if ! git diff --quiet -- dist android/app/src/main/assets/www; then
-            echo "::error::dist/ or the Android www/ copy is out of date. Run: python3 src/build3d.py && python3 src/build_apk.py, then commit the result."
-            git diff --stat -- dist android/app/src/main/assets/www
-            exit 1
-          fi
+          python build/build_site.py
+          python build/build_android.py
+      - name: Keep the built site for Browser tests
+        uses: actions/upload-artifact@v4
+        with: { name: site, path: dist/, retention-days: 7, if-no-files-found: error }
+      - name: Keep the built site for Deploy (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
 
   browser:
     name: Browser tests
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -73,10 +72,13 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
+      - name: The site from the Build job
+        uses: actions/download-artifact@v4
+        with: { name: site, path: dist/ }
       - name: Scenes, drag handles, typed values, sheets in 3 languages, locks
-        run: python tests/ci_check.py
+        run: python tests/check_site.py
       - name: Accounts, admin panel, live locks (fake Supabase)
-        run: python tests/t12.py
+        run: python tests/check_accounts.py
       - name: Screenshots of failures
         if: failure()
         uses: actions/upload-artifact@v4
@@ -94,10 +96,6 @@ jobs:
     concurrency: { group: pages, cancel-in-progress: false }
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v5
-      - run: cp locks.json config.js dist/
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
       - id: d
         uses: actions/deploy-pages@v4

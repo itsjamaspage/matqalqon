@@ -3,11 +3,13 @@
 
 # CI/CD pipeline and its gate
 /.github/                 @itsjamaspage
-/tests/ci_check.py        @itsjamaspage
+/tests/check_site.py      @itsjamaspage
+/tests/check_accounts.py  @itsjamaspage
+/tests/check_maths.py     @itsjamaspage
 
 # Database permissions and the website's Supabase settings
 /supabase/                @itsjamaspage
-/config.js                @itsjamaspage
+/settings/config.js       @itsjamaspage
 
 # Project rules for Claude Code
 /CLAUDE.md                @itsjamaspage
