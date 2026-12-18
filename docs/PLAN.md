@@ -2,7 +2,7 @@
 
 The single place for "where are we and what's next". Update it in the same pull request as the work it describes.
 
-Last updated: 2026-12-18 (Priority 2 done).
+Last updated: 2026-12-18 (Priority 2 done; Priority 3: Google sign-in built).
 
 ## How we work (the owner's rules)
 
@@ -18,12 +18,12 @@ Last updated: 2026-12-18 (Priority 2 done).
 
 | Thing | State |
 |---|---|
-| Repository | `itsjamaspage/matqalqon` (public). `main` holds everything merged so far. |
-| Website | Live at https://itsjamaspage.github.io/matqalqon/ on GitHub Pages. The `CI` workflow deploys it after all checks pass. Accounts are **not on yet**: `config.js` is still empty, so the site runs without them and reads locks from `locks.json`. |
+| Repository | `itsjamaspage/matqalqon` (public). `main` holds everything merged so far. **Moving** to the GitHub organization `matqalqon` as `matqalqon/matqalqon.github.io`, so no personal name is in any link. |
+| Website | Live at https://itsjamaspage.github.io/matqalqon/ on GitHub Pages; after the move, at https://matqalqon.github.io/. The `CI` workflow deploys it after all checks pass. Accounts are **not on yet**: `config.js` is still empty, so the site runs without them and reads locks from `locks.json`. |
 | CI | `.github/workflows/ci.yml`: Maths, Build and Browser tests, then Deploy website (only on `main`). Build makes `dist/` once; Browser tests check that build; Deploy publishes it. |
 | Branch rule on `main` | **On.** A pull request is required, and Maths, Build and Browser tests must pass with the branch up to date. The admin can bypass for pull requests only. |
 | Android | The `Build APK` workflow builds the site and the offline copy, then the debug APK. Not yet tested on a real phone. |
-| Supabase | Project **`matqalqon`** in the owner's "daromadchi org" (free plan), region Central EU (Frankfurt). URL: `https://zjykkrzcqdcxmgnocsfv.supabase.co`. `supabase/schema.sql` has been run there successfully (tables, roles, RLS). Auth settings, SMTP and `settings/config.js` are **not done yet** (see Priority 3). |
+| Supabase | Project **`matqalqon`** in the owner's "daromadchi org" (free plan), region Central EU (Frankfurt). URL: `https://zjykkrzcqdcxmgnocsfv.supabase.co`. `supabase/schema.sql` has been run there successfully (tables, roles, RLS). Google sign-in and `settings/config.js` are **not done yet** (see Priority 3). |
 | claude.ai copy | The old artifact (`docs/DEPLOYMENT.md`) is unchanged. |
 
 ## Priorities
@@ -32,7 +32,7 @@ Last updated: 2026-12-18 (Priority 2 done).
 - [x] `ci.yml`, a strict gate, maths checkers that fail properly, and CODEOWNERS. Merged in PR #1.
 - [x] The `main` ruleset (`docs/CI.md`): PR required; `Maths`, `Build` and `Browser tests` required; branches up to date; admin bypass for pull requests only.
 
-### Priority 2: Clean structure and documentation. **DONE in this PR** (branch `claude/elegant-cerf-i8g672`; the owner merges it)
+### Priority 2: Clean structure and documentation. **DONE** (PR #3)
 Goal: the layout and the docs answer every "why?" before anyone asks it. Nothing about what students see changes.
 
 What was done:
@@ -54,21 +54,18 @@ What was done:
 
 **What the owner does after merging:** nothing in the settings. To change open topics or Supabase keys, edit `settings/locks.json` or `settings/config.js` (they moved from the root).
 
-### Priority 3: Accounts go live
-Already built and tested against a fake Supabase (`docs/ACCOUNTS.md`, `tests/t12.py`). What is left:
-- [ ] **Owner decides: email sender.** The owner wants **email confirmation ON**. Supabase's built-in sender only emails members of the organization (about 2 per hour), so custom SMTP is required. Options:
-  - **Resend**, with a verified domain such as `daromadchi.uz` (100 emails a day, 3,000 a month);
-  - **Gmail**, with a Google *App password* (about 500 a day).
-- [ ] Supabase → Authentication → Sign In / Providers → Email: **Confirm email ON**, minimum password length **8**.
-- [ ] Supabase → Authentication → URL Configuration:
-  - Site URL `https://itsjamaspage.github.io/matqalqon/`
-  - Redirect URL `https://itsjamaspage.github.io/matqalqon/login.html`
-- [ ] Supabase → Project Settings → Authentication → SMTP: enter the chosen sender. The password goes only into Supabase, never into chat or the repo.
-- [ ] Optional: email templates (confirmation, reset) in uz/ru/en.
+### Priority 3: Accounts go live. **NOW**
+Already built and tested against a fake Supabase (`docs/ACCOUNTS.md`, `tests/check_accounts.py`).
+
+**Decision (2026-12-18): Google sign-in only, no passwords.** The owner wanted confirmed email addresses. That needed a mail service with a domain of our own, and daromadchi.uz is not used for this project. Google sign-in gives confirmed addresses with no emails to send at all. Why, and the alternatives: `docs/DECISIONS.md`.
+
+- [x] `login.html`: one **Continue with Google** button (uz/ru/en); the profile asks for the name check and the group; `?next=` survives the Google round trip; the Android copy links to the website instead (Google blocks sign-in in WebViews). Tested in `tests/check_accounts.py`.
+- [x] `docs/ACCOUNTS.md`: setup rewritten for Google (step 3, a–g).
+- [ ] **Owner:** Google Cloud project, consent screen, **Publish app**, web client with the Supabase callback URL (`docs/ACCOUNTS.md` 3a–3d).
+- [ ] **Owner:** Supabase → Google provider ON with the Client ID and secret; **Email provider OFF**; URL Configuration (3e–3g). The secret goes only into Supabase.
 - [ ] Put the Project URL and the **publishable** key into `settings/config.js`, through a PR.
-- [ ] Update `docs/ACCOUNTS.md`: it currently says to turn confirmation off; change it to ON plus SMTP.
-- [ ] The owner signs up on the live site; then run in the SQL Editor: `update public.profiles set role = 'admin' where email = '<owner email>';`
-- [ ] End-to-end test on the live site: sign-up email arrives, the link signs in, the admin panel lists the student, opening a topic reaches the student live.
+- [ ] The owner signs in on the live site with Google; then in the SQL Editor: `update public.profiles set role = 'admin' where email = '<owner email>';`
+- [ ] End-to-end test on the live site: Google sign-in works on a phone, the profile saves the group, the admin panel lists the student, opening a topic reaches the student live.
 - [ ] To test from a Claude session, the session's network must allow `zjykkrzcqdcxmgnocsfv.supabase.co` (environment settings).
 
 ### Priority 4: Later

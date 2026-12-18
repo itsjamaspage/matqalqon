@@ -6,7 +6,7 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
 
 | What | Where | Why |
 |---|---|---|
-| Source code | GitHub repo `itsjamaspage/matqalqon` | Free, history, CI, and the code can be shown on a CV |
+| Source code | GitHub repo `matqalqon/matqalqon.github.io` (in the `matqalqon` organization) | Free, history, CI, and the code can be shown on a CV |
 | Website | GitHub Pages (start) → Cloudflare Pages (optional) | Free static hosting with HTTPS; the app is one HTML file |
 | Android app | GitHub Actions builds the APK → GitHub Releases | Students download it from the Releases page |
 | Accounts, admin panel, live locks (website) | Supabase free project (`supabase/schema.sql`, `settings/config.js`) | See `docs/ACCOUNTS.md`; without it the site falls back to `settings/locks.json` |
@@ -23,7 +23,7 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
    git remote add origin https://github.com/itsjamaspage/matqalqon.git
    git push -u origin main
    ```
-2. **Turn on Pages.** Repo → *Settings* → *Pages* → *Source: GitHub Actions*. The `CI` workflow (`.github/workflows/ci.yml`) builds and publishes `dist/` (with `locks.json` and `config.js` copied from `settings/`) after every push to `main` that passes all checks (`docs/CI.md`). The site appears at `https://itsjamaspage.github.io/matqalqon/`.
+2. **Turn on Pages.** Repo → *Settings* → *Pages* → *Source: GitHub Actions*. The `CI` workflow (`.github/workflows/ci.yml`) builds and publishes `dist/` (with `locks.json` and `config.js` copied from `settings/`) after every push to `main` that passes all checks (`docs/CI.md`). The site appears at `https://matqalqon.github.io/` (a repo named `<org>.github.io` is served at the root of that address).
 3. **Check the website copy.** Open it on a laptop and a phone, then check:
    - all 32 scenes load;
    - language switch works;

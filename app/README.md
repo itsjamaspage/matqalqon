@@ -9,7 +9,7 @@
 - `voice.js` voice questions, read-aloud, screenshot paste and drop.
 - `shell.html` markup and CSS of the 3-column explorer.
 - `quiz/template.html` the first version (the quiz game). It is the base page that `build/build_site.py` builds on.
-- `web/` the account pages `login.html` and `admin.html`, and `common.js` which both include.
+- `web/` the account pages `login.html` and `admin.html`, `common.js` which both include, and `privacy.html` (the privacy policy in three languages, linked from the sign-in page; Google asks for one).
 
 **Why one folder:** everything here ends up in the built pages. The JS files are joined into one module by `build/build_site.py` (their `import`/`export` lines are removed), so they share one scope.
 

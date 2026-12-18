@@ -91,11 +91,11 @@ print('built index.html', len(t), 'topics', len(out))
 # account pages (sign up / sign in / profile, admin) and the website settings file
 mini = [dict(id=x['id'], ch=x['ch'], t=x['t']) for x in out]
 common = open(os.path.join(APP, 'web', 'common.js')).read()
-for name in ('login.html', 'admin.html'):
+for name in ('login.html', 'admin.html', 'privacy.html'):
     w = open(os.path.join(APP, 'web', name)).read()
     for a, b in (('/*COMMON*/', common), ('/*TOPICS*/null', json.dumps(mini, ensure_ascii=False)), ('/*CHS*/null', json.dumps(chs, ensure_ascii=False)), ('/*SUPA*/', SUPA)):
         w = w.replace(a, b)
     open(os.path.join(DIST, name), 'w').write(w)
 for f in ('config.js', 'locks.json'):
     shutil.copy(os.path.join(ROOT, 'settings', f), os.path.join(DIST, f))
-print('built login.html, admin.html')
+print('built login.html, admin.html, privacy.html')
