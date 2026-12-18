@@ -11,7 +11,9 @@ const hy = (K, o, f) => ({ plane: () => K.planeY(o.position.y), map: f }); // dr
 const scr = (...a) => ({ screen: a.map(([k, axis, per]) => ({ k, axis, per })) });
 const ang = (a, cur) => { a = a / deg; while (a < 0) a += 360; return a; };
 
-ext('complex', { init(K) { this.zDot.scale.setScalar(1.4); K.handle(this.zDot, { plane: () => K.planeY(0), map: q => ({ r: Math.hypot(q.x, q.z) / this.s, f: ang(Math.atan2(-q.z, q.x)) }) }); } });
+// z snaps to tenths, so the readouts stay exact (√13, π/4 …)
+const snap = v => Math.round(v * 10) / 10;
+ext('complex', { init(K) { this.zDot.scale.setScalar(1.4); K.handle(this.zDot, { plane: () => K.planeY(0), map: q => ({ a: snap(q.x / this.u), b: snap(-q.z / this.u) }) }); } });
 
 ext('seq', { init(K) { this.eH = K.knob(COL.teal, hx(K, 0, q => ({ e: q.y / this.sy - 1 }))); this.nH = K.knob(COL.dark, hx(K, 0, q => ({ N: (q.x - this.x0) / this.sx })), .1); },
   update(K, p) { this.eH.position.copy(K.P(this.x0 + 8.35, (1 + p.e) * this.sy)); this.nH.position.copy(K.P(this.x0 + p.N * this.sx, -.35)); } });
