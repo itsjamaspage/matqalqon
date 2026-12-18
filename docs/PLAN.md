@@ -65,8 +65,8 @@ Already built and tested against a fake Supabase (`docs/ACCOUNTS.md`, `tests/che
 - [x] Website address without a personal name: organization `matqalqon`, repo `matqalqon.github.io`, site https://matqalqon.github.io/.
 - [x] **Owner:** Google Cloud project `MatQalqon`, Branding (home page, privacy link, authorized domains `matqalqon.github.io` and the Supabase domain), **published** (In production), web client with the Supabase callback URL (`docs/ACCOUNTS.md` 3a–3d).
 - [x] **Owner:** Supabase → Google provider ON with the Client ID and secret; URL Configuration (3e, 3g). The secret went only into Supabase.
-- [ ] **Owner:** Supabase → **Email provider OFF** (3f).
-- [ ] **Owner:** replace the Supabase secret key (a screenshot showed it): **New secret key**, then delete the old one. Nothing in MatQalqon uses it.
+- [x] **Owner:** Supabase → **Email provider OFF** (3f).
+- [x] **Owner:** replaced the Supabase secret key (a screenshot had shown it). Nothing in MatQalqon uses it.
 - [x] Put the Project URL and the **publishable** key into `settings/config.js`, through a PR.
 - [ ] The owner signs in on the live site with Google; then in the SQL Editor: `update public.profiles set role = 'admin' where email = '<owner email>';`
 - [ ] End-to-end test on the live site: Google sign-in works on a phone, the profile saves the group, the admin panel lists the student, opening a topic reaches the student live.
