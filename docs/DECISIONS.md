@@ -76,6 +76,12 @@ The constraints behind most choices:
 - **Alternatives:** Firebase (similar, but NoSQL rules and Google lock-in); our own server (needs hosting and maintenance); no accounts (progress stays on one device).
 - **Expected result:** accounts are optional: with `settings/config.js` empty the site works as before. The `Keep Supabase awake` workflow stops the free project from pausing. Setup: `docs/ACCOUNTS.md`.
 
+## Google sign-in only (no passwords)
+- **What:** students sign in with **Continue with Google** (Supabase's Google provider). There is no email + password sign-up.
+- **Why:** with passwords, Supabase must send emails (to confirm the address, and to reset a forgotten password). Its built-in sender allows only about 2 emails an hour, and our own sender would need a mail service plus a domain set up just for this. Google has already confirmed each address, and nobody has a MatQalqon password to forget. Students sign in on their phones, which already have a Google account.
+- **Alternatives:** email + password with a mail service such as Resend (needs a domain we control) or a Gmail app password (sends from a personal address); email + password without confirmation (fake addresses, and no password reset); magic links (still need emails).
+- **Expected result:** a class can sign in at the same time, with no emails sent. The Android app cannot use it, because Google blocks sign-in inside app WebViews. Its sign-in page links to the website instead, and progress in the app stays on the phone. Setup: `docs/ACCOUNTS.md`, step 3.
+
 ## The `claude.ai` copy
 - **What:** the same single file, published as a Claude artifact.
 - **Why:** inside claude.ai the app can use `window.claude.use(...)`: Claude for the AI helper, and a shared database for teacher locks, with no setup.

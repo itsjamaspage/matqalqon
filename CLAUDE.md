@@ -21,7 +21,7 @@ MatQalqon is an interactive 3D calculus explorer for first-year cybersecurity st
 - an AI helper (Claude inside claude.ai, deep links to ChatGPT, Gemini, Perplexity, DeepSeek and Grok elsewhere), photo/screenshot solving, voice questions and read-aloud;
 - teacher locks: the teacher opens topics class by class (`docs/LOCKS.md`).
 
-The website copy also has accounts (Supabase): sign up and sign in at `login.html`, an admin panel at `admin.html`, roles student / teacher / admin / blocked, progress synced per user, and live locks. See `docs/ACCOUNTS.md`.
+The website copy also has accounts (Supabase): sign in with Google at `login.html` (Google only, no passwords), an admin panel at `admin.html`, roles student / teacher / admin / blocked, progress synced per user, and live locks. See `docs/ACCOUNTS.md`.
 
 ## Commands
 
@@ -32,7 +32,7 @@ python3 tests/check_maths.py                 # all 160 worked examples + 225 qui
 python3 build/build_site.py                  # -> dist/ (the website; index.html is one self-contained file)
 python3 build/build_android.py               # -> android/app/src/main/assets/www/ (offline copy; needs dist/)
 python3 tests/check_site.py                  # CI gate: all scenes, every handle, typed values, sheets x 3 languages, locks (exits 1 on failure)
-python3 tests/check_accounts.py              # CI gate: sign up/in, gate, progress sync, admin panel, live locks (fake Supabase)
+python3 tests/check_accounts.py              # CI gate: Google sign-in (faked), profile, gate, progress sync, admin panel, live locks (fake Supabase)
 python3 tests/tools/contact_sheets.py        # contact sheets of all 32 scenes to .shots/ (look at new scenes); other tools in tests/tools/
 ```
 
@@ -53,7 +53,7 @@ app/             runs in the browser
   account.js     website accounts (Supabase): account chip, sign-in gate, teacher mode by role, live locks, progress sync
   shell.html     layout and CSS of the 3-column explorer (replaces the quiz page's home screen)
   quiz/template.html  the first version (quiz game): lesson player, AI sheet, I18N; the base page of the build
-  web/           login.html (sign up / sign in / profile), admin.html (students, topics, settings), common.js
+  web/           login.html (Google sign-in / profile), admin.html (students, topics, settings), common.js
 content/         the textbook (Python data + SymPy checks)
   topics/        _base.py (symbols, CH, T(), M()) and ch1.py … ch7.py: each topic's T(...) then its M(...)
   quiz/          the 25 quiz lessons: lessons.py, lessons_extra.py, translations_sem1/2a/2b.py

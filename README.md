@@ -12,11 +12,11 @@ Each topic has:
 
 The teacher can lock and unlock topics class by class.
 
-The website has accounts: students sign up and sign in, and their progress follows them across devices. An admin panel lists every student's progress and opens topics live (Supabase, free; see `docs/ACCOUNTS.md`).
+The website has accounts: students sign in with Google, and their progress follows them across devices. An admin panel lists every student's progress and opens topics live (Supabase, free; see `docs/ACCOUNTS.md`).
 
 - **Live (claude.ai):** https://claude.ai/artifact/7dcYYpm7DRX2BmoeR3VCv8
 - **Website:** GitHub Pages, `https://itsjamaspage.github.io/matqalqon/` (see `docs/DEPLOYMENT.md`)
-- **Sign in / sign up:** `login.html`; **admin panel:** `admin.html` (setup: `docs/ACCOUNTS.md`)
+- **Sign in (Google):** `login.html`; **admin panel:** `admin.html` (setup: `docs/ACCOUNTS.md`)
 - **Android:** GitHub Actions → *Build APK*
 
 ## Quick start
@@ -27,7 +27,7 @@ pip install -r requirements.txt && playwright install chromium
 python3 tests/check_maths.py      # verify the maths (160 examples, 225 quiz questions)
 python3 build/build_site.py       # build dist/ (the website)
 python3 tests/check_site.py       # all scenes, handles, sheets in 3 languages, locks
-python3 tests/check_accounts.py   # accounts: sign up, sign in, admin panel (fake Supabase)
+python3 tests/check_accounts.py   # accounts: Google sign-in, admin panel (fake Supabase)
 ```
 Open `dist/index.html` in a browser. Use a local server (`python3 -m http.server -d dist`) so `locks.json`, `config.js` and the import map load.
 
