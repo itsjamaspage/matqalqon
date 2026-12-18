@@ -36,6 +36,7 @@ python3 tests/t7.py                          # typed values, curve layers, trans
 python3 tests/t10.py                         # glossary, why sheet, 5 examples, voice (mocked), screenshot paste
 python3 tests/t11.py                         # teacher locks: student and teacher flows (mocked database)
 python3 tests/t12.py                         # accounts: sign up/in, gate, progress sync, admin panel, live locks (fake Supabase)
+python3 tests/ci_check.py                    # the CI gate: strict checks of all scenes, handles, sheets x 3 languages, locks (exits 1 on failure)
 ```
 
 Tests run headless Chromium with SwiftShader WebGL. They route CDN requests to `node_modules`, so they need no network. Two console lines about fonts (`ERR_FAILED`) are expected.
@@ -78,13 +79,14 @@ locks.json       which topics are open on the website copy
 7. **`window.claude.use(...)` exists only inside claude.ai.** It provides `sample` (Claude), `db` (shared + per-user storage) and `user`. Every use must handle `null` (website, APK, signed-out visitors). See `docs/AI_AND_VOICE.md` and `docs/LOCKS.md`.
 8. **Values from AI, the database or files are never markup.** Use `textContent` or `B.esc()`.
 9. **After any UI change, run t3 + t6 + t7 (and t12 for account pages).** For new scenes, check them visually: `tests/t5.py` writes contact sheets of all 32 scenes to `.shots/`.
-10. **Keep commits small and named by feature.** Never commit `node_modules`, `.build`, `.shots`.
+10. **Changes reach `main` only through a pull request with green CI** (`docs/CI.md`). Work on a `claude/<topic>` branch, open a PR, fix it until Maths, Build and Browser tests pass. The website deploys only from a green `main`. Never disable or weaken a check to get green; fix the cause.
+11. **Keep commits small and named by feature.** Never commit `node_modules`, `.build`, `.shots`.
 
 ## Known gaps / next work
 
 See `docs/ROADMAP.md`. The most important:
 - **Problem generator:** the teacher wants 10–20 *generated* practice problems per topic (randomised, verified), for students aiming at grades 4–5.
 - **Accounts / live locks on the website:** done with Supabase (`docs/ACCOUNTS.md`); it needs the one-time setup there before it switches on.
-- **t6/t7 predate teacher locks:** they try to drag handles on topics locked by default (chapters IV–VII) and fail there. Open all topics in the test first.
+- **t3–t11 only print results:** they never fail. The CI gate is `tests/ci_check.py` (it covers what t3, t6, t7 and t11 check, strictly) and `tests/t12.py`.
 - **APK:** never built in CI yet. Run the `Build APK` workflow and test voice on a real phone.
 - **History texts (`more*.py`):** written from general knowledge; the teacher should check them against the textbook.

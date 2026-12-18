@@ -23,7 +23,7 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
    git remote add origin https://github.com/itsjamaspage/matqalqon.git
    git push -u origin main
    ```
-2. **Turn on Pages.** Repo → *Settings* → *Pages* → *Source: GitHub Actions*. The workflow `.github/workflows/pages.yml` publishes `dist/` (plus `locks.json`) on every push to `main` that touches them. The site appears at `https://itsjamaspage.github.io/matqalqon/`.
+2. **Turn on Pages.** Repo → *Settings* → *Pages* → *Source: GitHub Actions*. The `CI` workflow (`.github/workflows/ci.yml`) publishes `dist/` (plus `locks.json` and `config.js`) after every push to `main` that passes all checks (`docs/CI.md`). The site appears at `https://itsjamaspage.github.io/matqalqon/`.
 3. **Check the website copy.** Open it on a laptop and a phone, then check:
    - all 32 scenes load;
    - language switch works;
@@ -45,7 +45,7 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
    - At the registrar's DNS, point the domain to GitHub Pages, as in GitHub's "Managing a custom domain" guide.
    - Enable *Enforce HTTPS*.
 6. **Optional move to Cloudflare Pages:** connect the GitHub repo and set the output directory to `dist`, with no build command. This is worth it if the repo becomes private or if you want preview deploys per branch.
-7. **Accounts and teacher locks for the website:** follow `docs/ACCOUNTS.md` (Supabase project, run `supabase/schema.sql`, fill in `config.js`, make yourself admin). Until then, the site uses `locks.json`: edit it on github.com, commit, and the site updates in about a minute.
+7. **Accounts and teacher locks for the website:** follow `docs/ACCOUNTS.md` (Supabase project, run `supabase/schema.sql`, fill in `config.js`, make yourself admin). Until then, the site uses `locks.json`: edit it on github.com, commit, and the site updates once CI passes (about 10 minutes).
 8. **Tell students one link.** Use the custom domain or the Pages URL, plus the Releases page for the APK. Keep the claude.ai link for the teacher's projector (built-in Claude, live locks).
 
 ## 3. What differs between the three copies
@@ -68,4 +68,4 @@ There is one source (`src/`) and one build (`python3 src/build3d.py`), which pro
 - **APK:** `python3 src/build_apk.py`, then commit, then the workflow builds it.
 - **claude.ai artifact:** republish `dist/index.html` through Claude (artifact tools). The artifact declares the capabilities `db` (rule: `config` readable by viewers, writable by the owner), `sample` (images) and `user`.
 
-A GitHub Action could later run the tests on every pull request (`tests/t3.py`, `t6.py`, `t7.py` with Playwright).
+CI runs the maths checks, the build check and the browser tests on every push and pull request; see `docs/CI.md`.

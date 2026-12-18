@@ -70,3 +70,4 @@ print("manual (conceptual):", manual)
 print("FAILS:", len(fails))
 for f in fails:
     print(" ", f)
+raise SystemExit(1 if fails else 0)

@@ -194,3 +194,4 @@ if __name__ == '__main__':
             except Exception as er: ok = False; print('ERR', T_['id'], i, er)
             if not ok: bad += 1; print('FAIL', T_['id'], i)
     print(len(TOPICS), 'topics,', sum(len(T_['ex']) for T_ in TOPICS), 'examples,', bad, 'failed')
+    raise SystemExit(1 if bad else 0)
