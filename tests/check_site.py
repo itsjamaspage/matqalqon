@@ -1,11 +1,9 @@
-# The CI gate: one strict check of the built site. Exits 1 on any failure (the older t3–t11 only print).
+# The CI gate: one strict check of the built site. Exits 1 on any failure (the scripts in tests/tools/ only print).
 # Covers: every scene loads and every drag handle moves its value (all topics unlocked for the test),
 # typed values, readouts and mission sheets in uz/ru/en without undefined/NaN, 5 examples per topic,
 # glossary popovers, teacher locks (mocked claude.ai db), and no JavaScript errors anywhere.
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-import asyncio, json, re, sys
-sys.path.insert(0, _os.path.join(ROOT, 'tests')); from t3 import route
+import asyncio, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from helpers import ROOT, route
 from playwright.async_api import async_playwright
 
 URL = 'file://' + ROOT + '/dist/index.html'
@@ -127,6 +125,6 @@ async def main():
         await sheets(b, ids)
         await locks(b)
         await b.close()
-    print('ci_check:', 'all passed' if not fails else f'{len(fails)} failed')
+    print('check_site:', 'all passed' if not fails else f'{len(fails)} failed')
     sys.exit(1 if fails else 0)
 asyncio.run(main())

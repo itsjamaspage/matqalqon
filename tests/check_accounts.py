@@ -1,18 +1,16 @@
 # Accounts on the website: sign up, sign in, profile, require-login gate, progress sync, admin panel, live locks.
 # Serves dist/ over http, swaps config.js for test values and @supabase/supabase-js for tests/supabase_mock.js.
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import asyncio, os, sys, threading, functools, http.server
-sys.path.insert(0, _os.path.join(ROOT, 'tests')); from t3 import route as cdn
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from helpers import ROOT, route as cdn
 from playwright.async_api import async_playwright
 PORT = 8765; BASE = f'http://127.0.0.1:{PORT}/'
-MOCK = open(_os.path.join(ROOT, 'tests', 'supabase_mock.js')).read()
+MOCK = open(os.path.join(ROOT, 'tests', 'supabase_mock.js')).read()
 CONF = "window.MQ_CONFIG={supabaseUrl:'https://test.supabase.co',supabaseAnonKey:'anon-test'};"
 
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    h = functools.partial(Quiet, directory=_os.path.join(ROOT, 'dist'))
+    h = functools.partial(Quiet, directory=os.path.join(ROOT, 'dist'))
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), h); threading.Thread(target=srv.serve_forever, daemon=True).start(); return srv
 
 async def route(r):

@@ -1,7 +1,8 @@
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-import asyncio, sys
-sys.path.insert(0, _os.path.join(ROOT,'tests')); from t3 import route
+# Typed values (0,8  1/3  pi/2), curve layers (focus, hide, drag aside) and a RU/EN translation audit.
+# Prints results only; the strict versions of these checks are in tests/check_site.py.
+import asyncio, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from helpers import ROOT, route
 from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:

@@ -1,7 +1,8 @@
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-import asyncio, sys
-sys.path.insert(0, _os.path.join(ROOT,'tests')); from t3 import route
+# Glossary popovers, the "why" sheet, 5 worked examples, voice questions (mocked) and screenshot paste.
+# Prints results only; the strict versions of these checks are in tests/check_site.py.
+import asyncio, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from helpers import ROOT, route
 from playwright.async_api import async_playwright
 MOCK = r"""(()=>{ window.__spoken=[];
  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{ getVoices:()=>[{name:'Microsoft Madina Online (Natural)',lang:'uz-UZ'},{name:'Google русский',lang:'ru-RU'},{name:'Google US English',lang:'en-US'}],

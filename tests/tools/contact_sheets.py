@@ -1,7 +1,8 @@
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-import asyncio, sys
-sys.path.insert(0, _os.path.join(ROOT,'tests')); from t3 import route
+# Contact sheets of all 32 scenes to .shots/, to check new scenes by eye. Needs Pillow (pip install pillow).
+# Prints results only; the strict versions of these checks are in tests/check_site.py.
+import asyncio, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from helpers import ROOT, route
 from playwright.async_api import async_playwright
 from PIL import Image
 async def main():

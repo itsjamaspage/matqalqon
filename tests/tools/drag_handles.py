@@ -1,7 +1,8 @@
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-import asyncio, sys, json
-sys.path.insert(0, _os.path.join(ROOT,'tests')); from t3 import route
+# Drags every handle in every scene with the mouse and prints which values moved.
+# Prints results only; the strict versions of these checks are in tests/check_site.py.
+import asyncio, os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from helpers import ROOT, route
 from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:

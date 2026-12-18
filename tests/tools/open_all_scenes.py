@@ -1,19 +1,9 @@
-import os as _os
-ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-_os.makedirs(_os.path.join(ROOT, ".shots"), exist_ok=True)
+# Opens every scene (or the ids given) and prints JavaScript errors; optional screenshots to .shots/.
+# Usage: python3 tests/tools/open_all_scenes.py [ids,comma,separated] [ids,to,screenshot]
 import asyncio, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from helpers import ROOT, route
 from playwright.async_api import async_playwright
-NM=_os.path.join(ROOT,'node_modules')+'/'
-async def route(r):
-    u=r.request.url
-    if 'cdn.jsdelivr.net/npm/three@0.187.0/' in u:
-        p=NM+'three/'+u.split('three@0.187.0/')[1]
-        await (r.fulfill(path=p, content_type='application/javascript') if os.path.exists(p) else r.abort())
-    elif '/KaTeX/0.16.9/' in u:
-        p=NM+'katex/dist/'+u.split('/KaTeX/0.16.9/')[1]
-        await (r.fulfill(path=p) if os.path.exists(p) else r.abort())
-    elif u.startswith('file://'): await r.continue_()
-    else: await r.abort()
 async def main(ids, shots, w=1440, h=860, lang='uz'):
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
