@@ -55,9 +55,9 @@ settings/config.js, settings/locks.json ─────────────�
 - **Scene contract (`app/scenes.js`):**
   ```js
   SC.key = {
-    params: [{k, l, min, max, step, v, opts?, show?(P)}],
+    params: [{k, l, min, max, step, v, opts?, show?(P), view?}],   // view: changing it re-aims the camera (2D/3D)
     play: {k, from?, to?, dur, ease?: 'exp'} | null,   // null → Play rotates the camera
-    cam: [x,y,z], tgt: [x,y,z], zoom?,                 // camera direction; distance is auto-fitted
+    cam: [x,y,z] | P => [x,y,z], tgt: same, zoom?,     // camera direction (may depend on the params, e.g. 2D top view); distance is auto-fitted
     init(K, P), update(K, P), read(P) → [[label, value, fraction|null], ...],
     tick?(K, P, dt, t), post?(K, P)                    // per-frame animation; after first update
   }
@@ -76,7 +76,7 @@ settings/config.js, settings/locks.json ─────────────�
 
 ## Data
 
-- `TOPICS[i] = {id, ch, pg, les:[quiz lesson ids], sc, col, t, sub, why, hist, uses[4], th[4], ex[5]:{q, s[], a}}`, where every text field is `{uz, ru, en}`. `t … th` and examples 1–3 come from `T(...)`; `hist`, `uses` and examples 4–5 from `M(...)`, both in `content/topics/chN.py`.
+- `TOPICS[i] = {id, ch, pg, les:[quiz lesson ids], sc, col, plan:[{n, pg, t}], t, sub, why, hist, uses[4], th[4], ex[5]:{q, s[], a}}`, where every text field is `{uz, ru, en}`. `t … th` and examples 1–3 come from `T(...)`; `hist`, `uses` and examples 4–5 from `M(...)`, both in `content/topics/chN.py`; `plan` (the subsections) from `content/topics/plan.py`.
 - `les` links a textbook section to the syllabus quiz lessons (`S1-A12` … `S2-A18`) used by Practice.
 
 ## Glossary of code names

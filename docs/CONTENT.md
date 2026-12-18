@@ -1,6 +1,6 @@
 # Editing content
 
-All topics are in `content/topics/`, one file per chapter (`ch1.py` … `ch7.py`). In each file, a topic's `T(...)` is followed by its `M(...)`.
+All topics are in `content/topics/`, one file per chapter (`ch1.py` … `ch7.py`). In each file, a topic's `T(...)` is followed by its `M(...)`. Each topic's plan (subsection numbers, titles, textbook pages) is in `content/topics/plan.py`; keep it in step with the book.
 
 ## A topic's text: `T(...)`
 
