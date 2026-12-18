@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatQalqon — Maxfiylik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#1d2433;--mut:#6b7385;--line:#e2e5eb;--acc2:#0e8a73}
+*{box-sizing:border-box}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:#f4f5f8;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+.top{width:100%;max-width:720px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top b{font-size:20px}.top small{display:block;color:var(--mut);font-size:12px}
+.top a.bk{margin-left:auto;color:var(--acc2);text-decoration:none;font-weight:700;font-size:14px}
+#langs{display:flex;gap:4px}#langs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 8px;font:700 12px Outfit,sans-serif;color:var(--mut);cursor:pointer}#langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{width:100%;max-width:720px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;line-height:1.55;font-size:15.5px}
+h1{font-size:24px;margin:0 0 4px}.date{color:var(--mut);font-size:13px;margin:0 0 18px}
+h2{font-size:17px;margin:22px 0 6px}ul{margin:6px 0;padding-left:22px}li{margin:3px 0}p{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="top"><span id="brand"></span><div><b>MatQalqon</b><small id="sub"></small></div><a class="bk" id="back" href="index.html"></a></div>
+<div class="top" style="margin:-4px 0 12px"><div id="langs"></div></div>
+<main id="doc"></main>
+<script type="module">
+/*COMMON*/
+// The privacy policy. Keep it true: it must match what app/account.js, app/web/ and supabase/schema.sql store.
+const L = {
+  uz: { sub: 'Hisob (Calculus) · 3D', title: 'Maxfiylik siyosati', date: 'Yangilangan: 2026-yil 18-dekabr', doc: [
+    ['MatQalqon nima', ["MatQalqon — matematik analiz bo'yicha bepul o'quv sayti, universitet talabalari uchun. Hisobsiz ham foydalanish mumkin; hisob faqat natijalarni saqlash va o'qituvchi uchun kerak."]],
+    ["Qanday ma'lumot saqlanadi", ["Google bilan kirganingizda Google bizga ismingiz, email manzilingiz va profil rasmingiz havolasini beradi. Biz quyidagilarni saqlaymiz:",
+      ['ism va familiya (o\'zingiz o\'zgartira olasiz), email, guruh (ixtiyoriy);', "rol (talaba, o'qituvchi, admin);", "mashq natijalari: ko'rilgan mavzular, tugatilgan darslar, XP;", 'oxirgi tashrif vaqti va hisob ochilgan sana.']]],
+    ['Nima uchun', ["Natijalaringizni har qanday qurilmada ko'rsatish, o'qituvchiga guruhning o'zlashtirishini ko'rsatish va mavzularni dars bo'yicha ochish uchun. Boshqa maqsadda ishlatilmaydi."]],
+    ["Kim ko'radi", ["Siz o'zingizning ma'lumotlaringizni ko'rasiz. O'qituvchi va adminlar barcha talabalarning ismi, emaili, guruhi va natijalarini ko'radi. Boshqa talabalar sizning ma'lumotlaringizni ko'ra olmaydi: bu ma'lumotlar bazasida tekshiriladi."]],
+    ["Qayerda saqlanadi", ["Ma'lumotlar Supabase xizmatida (Yevropa, Frankfurt) saqlanadi. Sayt GitHub Pages'da joylashgan. Kirish Google orqali bo'ladi. Shriftlar va kutubxonalar Google Fonts, jsDelivr va cdnjs'dan yuklanadi: ular, har qanday sayt kabi, IP manzilingizni ko'radi."]],
+    ['Nima qilmaymiz', ["Ma'lumotlarni sotmaymiz va hech kimga bermaymiz. Reklama yo'q. Kuzatuvchi (tracking) cookie'lar yo'q."]],
+    ['Brauzeringizda', ["Til, natijalar va sozlamalar brauzeringizning localStorage'ida saqlanadi. Kirish sessiyasi ham shu yerda saqlanadi. «Chiqish» tugmasi natijalarni shu qurilmadan o'chiradi."]],
+    ['AI yordamchi', ["ChatGPT, Gemini va boshqa AI havolalari o'sha xizmatni ochadi: savolingiz faqat siz havolani bossangiz o'sha xizmatga yuboriladi va uning qoidalariga bo'ysunadi."]],
+    ["Hisobni o'chirish", ["Hisobingiz va natijalaringizni o'chirish uchun o'qituvchingizga yozing. Hisob o'chirilganda profil va natijalar ham o'chadi."]] ] },
+  ru: { sub: 'Математический анализ · 3D', title: 'Политика конфиденциальности', date: 'Обновлено: 18 декабря 2026 г.', doc: [
+    ['Что такое MatQalqon', ['MatQalqon — бесплатный учебный сайт по математическому анализу для студентов университета. Им можно пользоваться без аккаунта; аккаунт нужен только чтобы сохранять результаты и для преподавателя.']],
+    ['Какие данные хранятся', ['Когда вы входите через Google, Google передаёт нам ваше имя, email и ссылку на фото профиля. Мы храним:',
+      ['имя и фамилию (их можно изменить), email, группу (необязательно);', 'роль (студент, преподаватель, админ);', 'результаты практики: просмотренные темы, пройденные уроки, XP;', 'время последнего визита и дату создания аккаунта.']]],
+    ['Зачем', ['Чтобы показывать ваши результаты на любом устройстве, показывать преподавателю успеваемость группы и открывать темы по занятиям. Ни для чего другого данные не используются.']],
+    ['Кто видит', ['Вы видите свои данные. Преподаватели и админы видят имя, email, группу и результаты всех студентов. Другие студенты ваши данные видеть не могут: это проверяет база данных.']],
+    ['Где хранятся', ['Данные хранятся в сервисе Supabase (Европа, Франкфурт). Сайт размещён на GitHub Pages. Вход выполняется через Google. Шрифты и библиотеки загружаются с Google Fonts, jsDelivr и cdnjs: они, как и любой сайт, видят ваш IP-адрес.']],
+    ['Чего мы не делаем', ['Не продаём и никому не передаём данные. Нет рекламы. Нет отслеживающих cookie.']],
+    ['В вашем браузере', ['Язык, результаты и настройки хранятся в localStorage вашего браузера, там же хранится сессия входа. Кнопка «Выйти» удаляет результаты с этого устройства.']],
+    ['AI-помощник', ['Ссылки на ChatGPT, Gemini и другие AI открывают этот сервис: ваш вопрос отправляется туда, только если вы сами нажмёте ссылку, и подчиняется его правилам.']],
+    ['Удаление аккаунта', ['Чтобы удалить аккаунт и результаты, напишите преподавателю. При удалении аккаунта удаляются и профиль, и результаты.']] ] },
+  en: { sub: 'Calculus · 3D', title: 'Privacy policy', date: 'Updated: 18 December 2026', doc: [
+    ['What MatQalqon is', ['MatQalqon is a free calculus learning site for university students. You can use it without an account; an account only keeps your progress and lets your teacher see it.']],
+    ['What we store', ['When you sign in with Google, Google gives us your name, email address and a link to your profile picture. We store:',
+      ['your full name (you can change it), email, and group (optional);', 'your role (student, teacher, admin);', 'practice progress: topics viewed, lessons finished, XP;', 'the time of your last visit and the date the account was made.']]],
+    ['Why', ['To show your progress on any device, to show your teacher how the group is doing, and to open topics class by class. It is used for nothing else.']],
+    ['Who can see it', ['You see your own data. Teachers and admins see every student\'s name, email, group and progress. Other students cannot see your data: the database enforces this.']],
+    ['Where it is kept', ['Data is stored with Supabase (Europe, Frankfurt). The site is hosted on GitHub Pages. Sign-in goes through Google. Fonts and libraries load from Google Fonts, jsDelivr and cdnjs, which, like any website, see your IP address.']],
+    ['What we do not do', ['We do not sell or share your data. There are no ads and no tracking cookies.']],
+    ['In your browser', ['Your language, progress and settings are kept in your browser\'s localStorage, and so is your sign-in session. "Sign out" removes your progress from that device.']],
+    ['The AI helper', ['Links to ChatGPT, Gemini and other AI services open that service: your question goes there only if you click the link, and their rules apply.']],
+    ['Deleting your account', ['To delete your account and progress, write to your teacher. Deleting an account also deletes its profile and progress.']] ] } };
+
+function render() {
+  const d = L[LANG]; document.title = 'MatQalqon — ' + d.title;
+  $('brand').innerHTML = BRAND; $('sub').textContent = d.sub; $('back').textContent = t('back');
+  const m = $('doc'); m.textContent = '';
+  const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+  m.append(el('h1', d.title), Object.assign(el('p', d.date), { className: 'date' }));
+  for (const [h, parts] of d.doc) {
+    m.append(el('h2', h));
+    for (const p of parts) {
+      if (Array.isArray(p)) { const ul = el('ul'); p.forEach(x => ul.append(el('li', x))); m.append(ul); } else m.append(el('p', p));
+    }
+  }
+}
+langBar(render); render();
+</script>
+</body>
+</html>

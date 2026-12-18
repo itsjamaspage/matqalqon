@@ -34,7 +34,7 @@ def page(name):
     open(WWW + '/' + name, 'w').write(t)
     print('apk', name, len(t))
 
-for name in ('index.html', 'login.html', 'admin.html'):
+for name in ('index.html', 'login.html', 'admin.html', 'privacy.html'):
     page(name)
 shutil.copy(os.path.join(ROOT, 'settings', 'config.js'), WWW + '/config.js')
 print('fonts', len(faces))

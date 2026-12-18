@@ -124,6 +124,12 @@ async def main():
         await pg.goto('file://' + ROOT + '/dist/login.html'); await pg.wait_for_timeout(600)
         txt = await pg.inner_text('#card')
         check('app copy: no Google button, link to the website', await pg.locator('#go').count() == 0 and await pg.locator('a[href="https://itsjamaspage.github.io/matqalqon/login.html"]').count() == 1, txt[:80])
+        # 10. privacy policy (Google needs its link): three languages, linked from the sign-in page
+        await pg.goto(BASE + 'login.html'); await pg.wait_for_timeout(400)
+        check('privacy link on sign-in page', await pg.locator('a[href="privacy.html"]').count() == 1)
+        for lang, word in (('uz', 'Maxfiylik siyosati'), ('ru', 'Политика конфиденциальности'), ('en', 'Privacy policy')):
+            await pg.evaluate(f"localStorage.setItem('matqalqon-lang','{lang}')"); await pg.goto(BASE + 'privacy.html'); await pg.wait_for_timeout(300)
+            txt = await pg.inner_text('#doc'); check(f'privacy page in {lang}', word in txt and txt.count('\n') > 15 and 'undefined' not in txt, txt[:40])
         check('no page errors', not errs, str(errs[:3]))
         await b.close()
     srv.shutdown()

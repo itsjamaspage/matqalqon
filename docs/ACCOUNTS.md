@@ -6,6 +6,7 @@ The website copy has accounts, run on a free Supabase project. Hosting stays fre
 |---|---|
 | `index.html` | The app. The 👤 button in the left panel opens sign-in, or your profile once you're signed in. Teachers and admins also get ⚙ **Admin**. |
 | `login.html` | **Continue with Google**: one button signs in, and the first time also creates the account, with the name from Google. There are no passwords. When you're signed in, it shows your profile: check your name, add your group, or sign out. In the Android app it links to the website instead, because Google does not allow sign-in inside apps. |
+| `privacy.html` | The privacy policy (uz/ru/en): what is stored, why, who sees it, where it is kept, how to have it deleted. Linked from the sign-in page; Google's consent screen needs its address. |
 | `admin.html` | Teachers and admins only. **Students:** every account with group, role, topics explored, quiz lessons done, XP, last visit and join date; search, filters, sorting, CSV download. **Topics:** open or lock each topic, a whole chapter, or the next one; students see it at once. **Settings:** "only signed-in users can use the site". |
 
 Roles:
@@ -80,7 +81,7 @@ Guests can still use every open topic unless you turn on "only signed-in users".
 - `app/account.js` is built into `index.html`.
   - It loads `@supabase/supabase-js` (jsdelivr, pinned in `build/build_site.py`) only when `config.js` is filled in.
   - It reads `site_config`, signs the 🔑 button in by role, subscribes to live changes, and syncs `progress` (the same object the app keeps in localStorage).
-- `app/web/login.html` and `app/web/admin.html`, plus `app/web/common.js`, are written to `dist/` by `python3 build/build_site.py`.
+- `app/web/login.html`, `app/web/admin.html` and `app/web/privacy.html`, plus `app/web/common.js`, are written to `dist/` by `python3 build/build_site.py`.
 - **Database** (`supabase/schema.sql`):
   - Tables: `profiles` (one per account, made by a trigger at the first sign-in, with `full_name` from Google), `site_config` (one row: open topics and the sign-in requirement) and `progress` (one row per user).
   - Helper functions `my_role()`, `is_staff()` and `is_admin()` are used by the policies.
