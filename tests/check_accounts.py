@@ -1,4 +1,4 @@
-# Accounts on the website: sign up, sign in, profile, require-login gate, progress sync, admin panel, live locks.
+# Accounts on the website: Google sign-in (faked), profile, require-login gate, progress sync, admin panel, live locks.
 # Serves dist/ over http, swaps config.js for test values and @supabase/supabase-js for tests/supabase_mock.js.
 import asyncio, os, sys, threading, functools, http.server
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from helpers import ROOT, route as cdn
@@ -16,7 +16,7 @@ def serve():
 async def route(r):
     u = r.request.url
     if '@supabase/supabase-js' in u: await r.fulfill(body=MOCK, content_type='application/javascript')
-    elif u.startswith(BASE) and u.split('?')[0].endswith('/config.js'): await r.fulfill(body=CONF, content_type='application/javascript')
+    elif (u.startswith(BASE) or u.startswith('file://')) and u.split('?')[0].endswith('/config.js'): await r.fulfill(body=CONF, content_type='application/javascript')
     elif u.startswith(BASE): await r.continue_()
     else: await cdn(r)
 
@@ -41,13 +41,20 @@ async def main():
         await pg.click('#keyB'); await pg.wait_for_timeout(500)
         check('key button sends guest to sign in', 'login.html?next=teacher' in pg.url, pg.url)
 
-        # 2. sign up (validation, then success) -> profile
-        await pg.goto(BASE + 'login.html?mode=signup'); await pg.wait_for_timeout(500)
-        await pg.fill('#nm', 'A'); await pg.fill('#em', 'ali@example.com'); await pg.fill('#pw', 'secret123'); await pg.click('#go'); await pg.wait_for_timeout(200)
-        check('short name rejected', 'full name' in await pg.inner_text('#msg'))
-        await pg.fill('#nm', 'Ali  Valiyev'); await pg.fill('#gr', 'KI-21'); await pg.click('#go'); await pg.wait_for_timeout(500)
-        txt = await pg.inner_text('#card'); check('profile after sign up', 'Ali Valiyev' in txt and 'Student' in txt, txt[:80])
+        # 2. sign in with Google (faked) -> back on login.html, profile from the Google name
+        await pg.goto(BASE + 'login.html'); await pg.wait_for_timeout(500)
+        check('only Google sign-in offered', await pg.locator('input[type=password]').count() == 0 and 'Continue with Google' in await pg.inner_text('#go'))
+        await pg.screenshot(path=ROOT + '/.shots/login-google.png')
+        await pg.click('#go'); await pg.wait_for_timeout(1200)
+        check('back from Google, URL cleaned', pg.url == BASE + 'login.html', pg.url)
+        txt = await pg.inner_text('#card'); check('profile after Google sign-in', 'Ali Valiyev' in txt and 'ali@gmail.com' in txt and 'Student' in txt, txt[:80])
+        check('asks for the group', 'add your group' in txt)
         check('no admin link for a student', await pg.locator('a[href="admin.html"]').count() == 0)
+        await pg.fill('#nm', 'A'); await pg.click('#sv'); await pg.wait_for_timeout(200)
+        check('short name rejected', 'full name' in await pg.inner_text('#msg'))
+        await pg.fill('#nm', 'Ali  Valiyev'); await pg.fill('#gr', 'KI-21'); await pg.click('#sv'); await pg.wait_for_timeout(400)
+        pf = (await mock())['profiles'][0]; check('name and group saved', pf['full_name'] == 'Ali Valiyev' and pf['student_group'] == 'KI-21', str(pf))
+        check('group hint gone', 'add your group' not in await pg.inner_text('#card'))
         await pg.screenshot(path=ROOT + '/.shots/login-profile.png')
 
         # 3. app as a student: name chip, progress saved to the account
@@ -63,20 +70,25 @@ async def main():
         await pg.goto(BASE + 'admin.html'); await pg.wait_for_timeout(700)
         check('admin page refuses student', 'teacher and admins only' in await pg.inner_text('#main'))
 
-        # 5. sign out, sign in with a wrong then right password
+        # 5. sign out; a refused Google sign-in shows the reason; ?next=admin survives the round trip
         await pg.goto(BASE + 'login.html'); await pg.wait_for_timeout(500); await pg.click('#so'); await pg.wait_for_timeout(300)
         check('signed out clears local progress', await pg.evaluate("localStorage.getItem('matqalqon-v1')") is None)
-        await pg.fill('#em', 'ali@example.com'); await pg.fill('#pw', 'wrongpass'); await pg.click('#go'); await pg.wait_for_timeout(300)
-        check('wrong password message', 'Wrong email or password' in await pg.inner_text('#msg'))
-        await pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('__mock')); s.profiles[0].role='admin'; localStorage.setItem('__mock', JSON.stringify(s));})()")
-        await pg.fill('#pw', 'secret123'); await pg.click('#go'); await pg.wait_for_timeout(500)
+        await pg.evaluate("localStorage.setItem('__mockGoogle', JSON.stringify({error:'Access denied by the user'}))")
+        await pg.click('#go'); await pg.wait_for_timeout(1200)
+        check('Google error shown', 'Access denied' in await pg.inner_text('#msg') and 'error' not in pg.url, pg.url)
+        await pg.evaluate("(()=>{localStorage.removeItem('__mockGoogle'); const s=JSON.parse(localStorage.getItem('__mock')); s.profiles[0].role='admin'; localStorage.setItem('__mock', JSON.stringify(s));})()")
+        await pg.goto(BASE + 'login.html?next=admin'); await pg.wait_for_timeout(500)
+        await pg.click('#go'); await pg.wait_for_timeout(1500)
+        check('same Google account, same profile', len((await mock())['profiles']) == 1)
+        check('?next=admin returns to the admin panel', pg.url.startswith(BASE + 'admin.html'), pg.url)
+        await pg.goto(BASE + 'login.html'); await pg.wait_for_timeout(500)
         check('admin sees admin link', await pg.locator('a[href="admin.html"]').count() == 1)
 
         # 6. admin panel: users, role change, topic toggle, require login
-        await pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('__mock')); s.users.push({id:'u2',email:'bob@example.com',password:'x'}); s.profiles.push({id:'u2',email:'bob@example.com',full_name:'Bob <b>Bold</b>',student_group:'KI-22',role:'student',created_at:new Date().toISOString(),last_seen:null}); s.progress.push({user_id:'u2',data:{seen:{'1.1':1,'2.1':1},done:{'x':1},xp:30}}); localStorage.setItem('__mock', JSON.stringify(s));})()")
+        await pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('__mock')); s.users.push({id:'u2',email:'bob@example.com'}); s.profiles.push({id:'u2',email:'bob@example.com',full_name:'Bob <b>Bold</b>',student_group:'KI-22',role:'student',created_at:new Date().toISOString(),last_seen:null}); s.progress.push({user_id:'u2',data:{seen:{'1.1':1,'2.1':1},done:{'x':1},xp:30}}); localStorage.setItem('__mock', JSON.stringify(s));})()")
         await pg.goto(BASE + 'admin.html'); await pg.wait_for_timeout(800)
         body = await pg.inner_text('#main')
-        check('admin lists users', 'Bob <b>Bold</b>' in body and 'ali@example.com' in body, body[:120])
+        check('admin lists users', 'Bob <b>Bold</b>' in body and 'ali@gmail.com' in body, body[:120])
         check('names are escaped', await pg.evaluate("[...document.querySelectorAll('#main td b b')].length") == 0)
         await pg.screenshot(path=ROOT + '/.shots/admin-students.png', full_page=True)
         await pg.select_option('select.rs[data-id="u2"]', 'teacher'); await pg.wait_for_timeout(300)
@@ -108,6 +120,10 @@ async def main():
         await pg.screenshot(path=ROOT + '/.shots/gate.png')
         await pg.evaluate("__mockPush({require_login:false, open:['1.1','2.1','2.2','2.3','2.4']})"); await pg.wait_for_timeout(300)
         check('live update removes gate and applies locks', await pg.locator('#acctGate').count() == 0 and await pg.locator('.ti.locked').count() == 27)
+        # 9. the Android copy (file://): Google refuses sign-in in app WebViews, so the page links to the website
+        await pg.goto('file://' + ROOT + '/dist/login.html'); await pg.wait_for_timeout(600)
+        txt = await pg.inner_text('#card')
+        check('app copy: no Google button, link to the website', await pg.locator('#go').count() == 0 and await pg.locator('a[href="https://itsjamaspage.github.io/matqalqon/login.html"]').count() == 1, txt[:80])
         check('no page errors', not errs, str(errs[:3]))
         await b.close()
     srv.shutdown()

@@ -37,6 +37,8 @@ function query(table) {
     then(res, rej) { return Promise.resolve().then(run).then(res, rej); } };
   return b;
 }
+// returning from Google is a full page load, even when only the #fragment differs
+const back = url => setTimeout(() => { history.replaceState(null, '', url); location.reload(); }, 0);
 export function createClient() {
   const listeners = [];
   return {
@@ -46,17 +48,20 @@ export function createClient() {
     auth: {
       getSession: async () => ({ data: { session: load().session } }),
       onAuthStateChange: cb => { listeners.push(cb); return { data: { subscription: { unsubscribe() {} } } }; },
-      signUp: async ({ email, password, options }) => store(s => {
-        if (s.users.find(u => u.email === email)) return { data: { user: { identities: [] }, session: null }, error: null };
-        const id = 'u' + (s.users.length + 1), user = { id, email };
-        s.users.push({ id, email, password }); const md = (options && options.data) || {};
-        s.profiles.push({ id, email, full_name: md.full_name || '', student_group: md.student_group || '', role: 'student', created_at: new Date().toISOString(), last_seen: null });
-        s.session = { user }; return { data: { user, session: s.session }, error: null }; }),
-      signInWithPassword: async ({ email, password }) => store(s => {
-        const u = s.users.find(x => x.email === email && x.password === password);
-        if (!u) return { data: {}, error: { message: 'Invalid login credentials', status: 400 } };
-        s.session = { user: { id: u.id, email } }; return { data: { session: s.session }, error: null }; }),
-      signOut: async () => { store(s => { s.session = null; }); return { error: null }; },
-      resetPasswordForEmail: async () => ({ data: {}, error: null }),
-      updateUser: async ({ password }) => store(s => { const u = s.users.find(x => s.session && x.id === s.session.user.id); if (u) u.password = password; return { data: {}, error: null }; }) } };
+      // Stand-in for the Google round trip: the account to "choose" is localStorage '__mockGoogle'
+      // ({email, name} or {error}). Like the real thing, a first sign-in creates the profile from the
+      // Google name (supabase/schema.sql, handle_new_user), then the browser returns to redirectTo.
+      signInWithOAuth: async ({ provider, options }) => {
+        const g = JSON.parse(localStorage.getItem('__mockGoogle') || 'null') || { email: 'ali@gmail.com', name: 'Ali Valiyev' };
+        const to = (options && options.redirectTo) || location.href.split('#')[0];
+        if (g.error) { back(to + '?error=access_denied&error_description=' + encodeURIComponent(g.error)); return { data: { provider }, error: null }; }
+        store(s => {
+          s.calls.push('oauth:' + provider);
+          let u = s.users.find(x => x.email === g.email);
+          if (!u) { u = { id: 'u' + (s.users.length + 1), email: g.email }; s.users.push(u);
+            s.profiles.push({ id: u.id, email: g.email, full_name: g.name || '', student_group: '', role: 'student', created_at: new Date().toISOString(), last_seen: null }); }
+          s.session = { user: { id: u.id, email: g.email } }; });
+        back(to + '#access_token=mock&token_type=bearer');
+        return { data: { provider, url: 'https://accounts.google.com/mock' }, error: null }; },
+      signOut: async () => { store(s => { s.session = null; }); return { error: null }; } } };
 }
