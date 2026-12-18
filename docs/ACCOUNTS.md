@@ -32,14 +32,14 @@ Guests can still use every open topic unless you turn on "only signed-in users".
      - *Audience* **External** → **Next**; *Contact information* your email → **Next**; agree → **Create**.
    - **c. Let everyone in.** **Audience** → **Publish app** → **Confirm**. Until you do this, only "test users" you list can sign in. MatQalqon asks only for name and email, so Google does not need to review it.
    - **d. The client.** **Clients** → **Create client** → *Application type* **Web application**, *Name* `MatQalqon website`:
-     - *Authorized JavaScript origins*: `https://itsjamaspage.github.io`
+     - *Authorized JavaScript origins*: `https://matqalqon.github.io`
      - *Authorized redirect URIs*: `https://zjykkrzcqdcxmgnocsfv.supabase.co/auth/v1/callback` (Supabase shows this exact address on its Google page, step e)
      - **Create**. Google shows a **Client ID** and a **Client secret**. Keep the window open.
    - **e. Supabase.** *Authentication* → *Sign In / Providers* → **Google** → switch it on, paste the Client ID and the Client secret → **Save**. The secret goes only here: never into chat or the repository.
    - **f. Turn email sign-up off.** Same page → **Email** → switch it off → **Save**. Otherwise anyone could still make a password account through the Supabase API, with any address.
    - **g. Where students come back to.** *Authentication* → *URL Configuration*:
-     - **Site URL:** `https://itsjamaspage.github.io/matqalqon/`
-     - **Redirect URLs:** add `https://itsjamaspage.github.io/matqalqon/login.html`. After Google, students land on this page.
+     - **Site URL:** `https://matqalqon.github.io/`
+     - **Redirect URLs:** add `https://matqalqon.github.io/login.html`. After Google, students land on this page.
      - If you later use your own domain, add it here and in step d.
 4. **Connect the website.**
    - In Supabase, open *Project Settings* → *API Keys*.
@@ -48,7 +48,7 @@ Guests can still use every open topic unless you turn on "only signed-in users".
    - CI checks the change and republishes the site in about 10 minutes (`docs/CI.md`).
    - Both values are public by design. **Never** paste the `service_role` or secret key anywhere in the repository.
 5. **Make yourself admin.**
-   - Open `https://itsjamaspage.github.io/matqalqon/login.html` and click **Continue with Google** with your own Google account.
+   - Open `https://matqalqon.github.io/login.html` and click **Continue with Google** with your own Google account.
    - In Supabase *SQL Editor*, run this with your email:
      ```sql
      update public.profiles set role = 'admin' where email = 'you@gmail.com';

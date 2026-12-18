@@ -15,7 +15,7 @@ The teacher can lock and unlock topics class by class.
 The website has accounts: students sign in with Google, and their progress follows them across devices. An admin panel lists every student's progress and opens topics live (Supabase, free; see `docs/ACCOUNTS.md`).
 
 - **Live (claude.ai):** https://claude.ai/artifact/7dcYYpm7DRX2BmoeR3VCv8
-- **Website:** GitHub Pages, `https://itsjamaspage.github.io/matqalqon/` (see `docs/DEPLOYMENT.md`)
+- **Website:** GitHub Pages, `https://matqalqon.github.io/` (see `docs/DEPLOYMENT.md`)
 - **Sign in (Google):** `login.html`; **admin panel:** `admin.html` (setup: `docs/ACCOUNTS.md`)
 - **Android:** GitHub Actions → *Build APK*
 

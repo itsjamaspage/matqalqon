@@ -18,8 +18,8 @@ Last updated: 2026-12-18 (Priority 2 done; Priority 3: Google sign-in built).
 
 | Thing | State |
 |---|---|
-| Repository | `itsjamaspage/matqalqon` (public). `main` holds everything merged so far. |
-| Website | Live at https://itsjamaspage.github.io/matqalqon/ on GitHub Pages. The `CI` workflow deploys it after all checks pass. Accounts are **not on yet**: `config.js` is still empty, so the site runs without them and reads locks from `locks.json`. |
+| Repository | `itsjamaspage/matqalqon` (public). `main` holds everything merged so far. **Moving** to the GitHub organization `matqalqon` as `matqalqon/matqalqon.github.io`, so no personal name is in any link. |
+| Website | Live at https://itsjamaspage.github.io/matqalqon/ on GitHub Pages; after the move, at https://matqalqon.github.io/. The `CI` workflow deploys it after all checks pass. Accounts are **not on yet**: `config.js` is still empty, so the site runs without them and reads locks from `locks.json`. |
 | CI | `.github/workflows/ci.yml`: Maths, Build and Browser tests, then Deploy website (only on `main`). Build makes `dist/` once; Browser tests check that build; Deploy publishes it. |
 | Branch rule on `main` | **On.** A pull request is required, and Maths, Build and Browser tests must pass with the branch up to date. The admin can bypass for pull requests only. |
 | Android | The `Build APK` workflow builds the site and the offline copy, then the debug APK. Not yet tested on a real phone. |
