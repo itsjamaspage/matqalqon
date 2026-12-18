@@ -34,6 +34,7 @@ Open `dist/index.html` in a browser. Use a local server (`python3 -m http.server
 ## Docs
 
 - `CLAUDE.md`: guide for Claude Code
+- `docs/CI.md`: the checks every change must pass before it goes live, and the `main` branch rule
 - `docs/ACCOUNTS.md` (sign-up, sign-in, admin panel, Supabase setup), `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/LOCKS.md`, `docs/CONTENT.md`, `docs/AI_AND_VOICE.md`, `docs/ANDROID.md`, `docs/ROADMAP.md`
 
 Author: Jamshid Khakimjonov (`itsjamaspage`).

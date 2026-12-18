@@ -89,3 +89,4 @@ if __name__ == '__main__':
             except Exception as er: ok = False; print('ERR', tid, i, er)
             if not ok: bad += 1; print('FAIL', tid, i)
     print(len(MORE), 'topics,', sum(len(m['ex']) for m in MORE.values()), 'new examples,', bad, 'failed')
+    raise SystemExit(1 if bad else 0)

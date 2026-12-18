@@ -36,7 +36,7 @@ Guests can still use every open topic unless you turn on "only signed-in users".
    - In Supabase, open *Project Settings* → *API Keys*.
    - Copy the **Project URL** (also under *Data API*) and the **publishable** key. The older "anon public" key works too.
    - On github.com, open `config.js` in the repository, click the pencil icon, paste both values between the quotes, and commit.
-   - The Pages workflow republishes in about a minute.
+   - CI checks the change and republishes the site in about 10 minutes (`docs/CI.md`).
    - Both values are public by design. **Never** paste the `service_role` or secret key anywhere in the repository.
 5. **Make yourself admin.**
    - Open `https://itsjamaspage.github.io/matqalqon/login.html` and sign up with your own email.

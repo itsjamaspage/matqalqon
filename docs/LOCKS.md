@@ -21,7 +21,7 @@ What the teacher sees: every topic as normal, a "Locked for students / Open to s
    - The 🔑 button turns on teacher mode by trying a write to `config/teacher`. The database refuses it for anyone but the owner, so students get "only for the teacher".
 2. **Website copy (works now, manual).**
    - At start the app fetches `locks.json` next to `index.html`.
-   - The teacher edits `locks.json` on github.com (pencil icon), adds or removes ids and commits. The Pages workflow redeploys in about a minute.
+   - The teacher edits `locks.json` on github.com (pencil icon), adds or removes ids and commits. CI checks it and redeploys in about 10 minutes.
    - Teacher mode in the app shows "works on the claude.ai link".
 3. **APK:** uses the list baked in at build time (and the last list cached on the device). See DEPLOYMENT §3 for an online option.
 

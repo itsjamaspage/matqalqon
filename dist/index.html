@@ -2644,7 +2644,7 @@ function parseNum(t) {
 }
 function commitNum(inp) {
   const k = inp.closest('.prm').dataset.k, q = curSc.params.find(x => x.k === k); let v = parseNum(inp.value);
-  if (!isFinite(v)) { inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 900); inp.value = fmtV(q, stage.params[k]); return; }
+  if (!isFinite(v)) { inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 900); const o = stage.params[k]; inp.value = q.step >= 1 ? String(o) : fmtN(o, 4); return; }  // keep full precision: a rejected entry must not round the value
   if (v < q.min || v > q.max) { inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 900); B.toast && B.toast(`${tx(q.l)}: ${fmtN(q.min, 2)} … ${fmtN(q.max, 2)}`); }
   v = Math.max(q.min, Math.min(q.max, v)); if (q.step >= 1) v = Math.round(v);
   stage.set(k, v); const r = inp.closest('.prm').querySelector('input[type=range]'); r.value = v; r.style.setProperty('--p', pct(q, v) + '%');
