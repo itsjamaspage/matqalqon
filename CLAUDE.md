@@ -2,6 +2,8 @@
 
 Read this first. It tells Claude Code what this project is, how it is built, and the rules for changing it.
 
+**Then read `docs/PLAN.md`:** where the project stands, the owner's working rules, and the current priority. Work on that priority only, and update `docs/PLAN.md` in the same pull request.
+
 ## What this is
 
 MatQalqon is an interactive 3D calculus explorer for first-year cybersecurity students at a university in Tashkent. It follows the Uzbek textbook *Hisob (Calculus)* by Sadaddinova et al. (32 sections, 7 chapters). The teacher projects it in class, and students use it on their phones.
@@ -9,7 +11,7 @@ MatQalqon is an interactive 3D calculus explorer for first-year cybersecurity st
 - **Languages:** Uzbek (Latin, default), Russian, English. Every visible string must exist in all three.
 - **Owner / teacher account:** Jamshid Khakimjonov ("Jama"), GitHub `itsjamaspage`.
 - **Live today:** as a public Claude artifact, https://claude.ai/artifact/7dcYYpm7DRX2BmoeR3VCv8 (slug `35b3832d-7eae-4462-a691-e26e83ecc855`).
-- **Goal of the next phase:** put it on GitHub and publish it as a normal public website, plus keep the Android app working. See `docs/DEPLOYMENT.md`.
+- **Website:** https://itsjamaspage.github.io/matqalqon/ (GitHub Pages, deployed by CI). Accounts run on Supabase once `config.js` is filled in (`docs/ACCOUNTS.md`).
 
 ## Each topic has
 
