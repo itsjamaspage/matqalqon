@@ -1,16 +1,25 @@
 name: Build APK
+# Builds the debug APK. android/app/src/main/assets/www/ is generated (not committed),
+# so this builds the website first, then the offline copy, then runs Gradle.
 on:
   push:
-    paths: ['android/**', '.github/workflows/build-apk.yml']
+    paths: ['android/**', 'app/**', 'content/**', 'build/**', 'settings/**', 'package.json', 'package-lock.json', '.github/workflows/build-apk.yml']
   workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: android
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: npm ci --no-audit --no-fund
+      - run: pip install -r requirements.txt
+      - name: Build the website, then the offline copy into android/.../assets/www
+        run: |
+          python build/build_site.py
+          python build/build_android.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,6 +28,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle assembleDebug
+        working-directory: android
       - uses: actions/upload-artifact@v4
         with:
           name: MatQalqon-apk

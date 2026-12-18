@@ -1,0 +1,148 @@
+# Chapter 3. Each topic is T(...) (title, why, theory, 3 worked examples) followed by
+# M(...) (history, 4 real-life uses, 2 more worked examples). Every example has a SymPy chk.
+from ._base import *   # SymPy, the symbols x, y, z, t, n, k, r_, th_, ph_, and T() / M()
+
+# ---------------- III. Integral calculus ----------------
+T(id='3.1', ch=3, pg=127, les=['S1-A12','S1-A13'], sc='antider', col='#ff8a3d',
+  t=("Aniqmas integral va integrallash usullari", "Неопределённый интеграл и методы интегрирования", "Indefinite integrals and methods"),
+  sub=("Hosilaning teskarisi", "Обратное к производной", "Undoing the derivative"),
+  why=("Integral — hosilaning teskarisi: tezlikdan bosib o'tilgan yo'lni, o'sish sur'atidan umumiy miqdorni topamiz. Fizika, iqtisod va muhandislikda har kuni kerak. Kiberxavfsizlikda: vaqt bo'yicha trafik tezligidan umumiy uzatilgan ma'lumot hajmini hisoblash.",
+       "Интеграл — обратное к производной: по скорости находим пройденный путь, по темпу роста — общее количество. Нужен ежедневно в физике, экономике и инженерии. В кибербезопасности: по скорости трафика во времени считают общий объём переданных данных.",
+       "An integral undoes a derivative: from speed we get distance, from a rate we get a total. Used every day in physics, economics and engineering. In cybersecurity: computing the total data sent from the traffic rate over time."),
+  th=[(r"$F'(x)=f(x)$ bo'lsa, $\int f(x)\,dx=F(x)+C$.", r"Если $F'(x)=f(x)$, то $\int f(x)\,dx=F(x)+C$.", r"If $F'(x)=f(x)$, then $\int f(x)\,dx=F(x)+C$."),
+      (r"Jadval: $\int x^n dx=\dfrac{x^{n+1}}{n+1}+C\ (n\ne-1)$, $\int\dfrac{dx}{x}=\ln|x|+C$, $\int e^x dx=e^x+C$, $\int\cos x\,dx=\sin x+C$.", r"Таблица: $\int x^n dx=\dfrac{x^{n+1}}{n+1}+C\ (n\ne-1)$, $\int\dfrac{dx}{x}=\ln|x|+C$, $\int e^x dx=e^x+C$, $\int\cos x\,dx=\sin x+C$.", r"Table: $\int x^n dx=\dfrac{x^{n+1}}{n+1}+C\ (n\ne-1)$, $\int\dfrac{dx}{x}=\ln|x|+C$, $\int e^x dx=e^x+C$, $\int\cos x\,dx=\sin x+C$."),
+      (r"O'zgaruvchini almashtirish: $\int f(g(x))g'(x)\,dx=\int f(t)\,dt$, $t=g(x)$.", r"Замена переменной: $\int f(g(x))g'(x)\,dx=\int f(t)\,dt$, $t=g(x)$.", r"Substitution: $\int f(g(x))g'(x)\,dx=\int f(t)\,dt$ with $t=g(x)$."),
+      (r"Bo'laklab integrallash: $\int u\,dv=uv-\int v\,du$.", r"Интегрирование по частям: $\int u\,dv=uv-\int v\,du$.", r"Integration by parts: $\int u\,dv=uv-\int v\,du$.")],
+  ex=[dict(q=r"$\int(3x^2+2x-5)\,dx$", s=[r"$=3\cdot\frac{x^3}{3}+2\cdot\frac{x^2}{2}-5x+C$"], a=r"$x^3+x^2-5x+C$", chk=lambda: diff(x**3+x**2-5*x, x) == 3*x**2+2*x-5),
+      dict(q=r"$\int x e^{x^2}dx$", s=[r"$t=x^2,\ dt=2x\,dx$", r"$=\frac12\int e^t dt=\frac12e^t+C$"], a=r"$\dfrac12e^{x^2}+C$", chk=lambda: simplify(diff(exp(x**2)/2, x) - x*exp(x**2)) == 0),
+      dict(q=r"$\int x\ln x\,dx$", s=[r"$u=\ln x,\ dv=x\,dx\Rightarrow du=\frac{dx}{x},\ v=\frac{x^2}{2}$", r"$=\frac{x^2}{2}\ln x-\int\frac{x^2}{2}\cdot\frac1x dx$"], a=r"$\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+C$", chk=lambda: simplify(diff(x**2/2*log(x)-x**2/4, x) - x*log(x)) == 0)])
+
+M('3.1', ("Integralni Nyuton va Leybnits hosilaning teskarisi sifatida yaratishgan. Leybnits 1675 yilda $\\int$ belgisini kiritgan — bu lotincha summa so'zining cho'zilgan S harfi. Maqsad: tezlikdan bosib o'tilgan yo'lni, o'zgarish sur'atidan umumiy miqdorni tiklash.",
+           "Интеграл Ньютон и Лейбниц создали как обратное к производной. Лейбниц в 1675 году ввёл знак $\\int$ — вытянутую букву S от латинского summa. Цель: по скорости восстановить путь, по скорости изменения — общее количество.",
+           "Newton and Leibniz created the integral as the reverse of the derivative. Leibniz introduced the sign $\\int$ in 1675, a stretched S for the Latin summa. The goal: recover distance from speed, and a total from its rate of change."),
+  [("Fizika: tezlikdan yo'l, kuchdan ish", "Физика: путь по скорости, работа по силе", "Physics: distance from speed, work from force"),
+   ("Iqtisod: marjinal xarajatdan umumiy xarajat", "Экономика: общие затраты по предельным", "Economics: total cost from marginal cost"),
+   ("Muhandislik: differensial tenglamalarni yechish", "Инженерия: решение дифференциальных уравнений", "Engineering: solving differential equations"),
+   ("Tarmoq: trafik tezligidan uzatilgan hajm", "Сети: переданный объём по скорости трафика", "Networks: data volume from traffic speed")],
+  [dict(q=r"$\int\cos3x\,dx$", s=[r"$t=3x,\ dx=\frac{dt}{3}$", r"$=\frac13\int\cos t\,dt$"], a=r"$\dfrac{\sin3x}{3}+C$", chk=lambda: simplify(diff(sin(3*x)/3, x) - cos(3*x)) == 0),
+   dict(q=r"$\int xe^x\,dx$", s=[r"$u=x,\ dv=e^xdx\Rightarrow du=dx,\ v=e^x$", r"$=xe^x-\int e^xdx$"], a=r"$(x-1)e^x+C$", chk=lambda: simplify(diff((x-1)*exp(x), x) - x*exp(x)) == 0)])
+
+T(id='3.2', ch=3, pg=136, les=['S1-A15'], sc='partial', col='#ff8a3d',
+  t=("Kasr-ratsional va irratsional funksiyalarni integrallash", "Интегрирование рациональных и иррациональных функций", "Integrating rational and irrational functions"),
+  sub=("Murakkab kasrni sodda bo'laklarga", "Сложная дробь — на простые", "A hard fraction into simple pieces"),
+  why=("Murakkab kasrni sodda kasrlar yig'indisiga ajratish — boshqaruv tizimlari, elektr zanjirlari va Laplas almashtirishining asosiy usuli. Kiberxavfsizlikda: signal filtrlari va tizimlarni modellashtirishda (masalan, tarmoq navbatlari) uchraydi.",
+       "Разложение сложной дроби на сумму простых — основной приём в системах управления, электрических цепях и преобразовании Лапласа. В кибербезопасности: встречается при моделировании фильтров сигналов и систем (например, сетевых очередей).",
+       "Splitting a hard fraction into a sum of simple ones is the main tool in control systems, electric circuits and the Laplace transform. In cybersecurity: it appears when modelling signal filters and systems such as network queues."),
+  th=[(r"To'g'ri kasr sodda kasrlarga ajratiladi: $\dfrac{A}{x-a},\ \dfrac{A}{(x-a)^k},\ \dfrac{Mx+N}{x^2+px+q}$.", r"Правильная дробь раскладывается на простые: $\dfrac{A}{x-a},\ \dfrac{A}{(x-a)^k},\ \dfrac{Mx+N}{x^2+px+q}$.", r"A proper fraction splits into simple ones: $\dfrac{A}{x-a},\ \dfrac{A}{(x-a)^k},\ \dfrac{Mx+N}{x^2+px+q}$."),
+      (r"Noma'lum koeffitsiyentlar usuli: umumiy maxrajga keltirib, $x$ darajalari oldidagi koeffitsiyentlarni tenglashtiramiz.", r"Метод неопределённых коэффициентов: приводим к общему знаменателю и приравниваем коэффициенты при степенях $x$.", r"Undetermined coefficients: bring to a common denominator and match the coefficients of each power of $x$."),
+      (r"$\int\dfrac{dx}{x-a}=\ln|x-a|+C$, $\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|+C$.", r"$\int\dfrac{dx}{x-a}=\ln|x-a|+C$, $\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|+C$.", r"$\int\dfrac{dx}{x-a}=\ln|x-a|+C$, $\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|+C$."),
+      (r"Irratsional ifoda: $\sqrt[n]{ax+b}=t$ almashtirish ildizni yo'qotadi.", r"Иррациональность: замена $\sqrt[n]{ax+b}=t$ убирает корень.", r"Irrational expressions: the substitution $\sqrt[n]{ax+b}=t$ removes the root.")],
+  ex=[dict(q=r"$\int\dfrac{dx}{x^2-1}$", s=[r"$\dfrac{1}{x^2-1}=\dfrac{1/2}{x-1}-\dfrac{1/2}{x+1}$", r"$=\frac12\ln|x-1|-\frac12\ln|x+1|+C$"], a=r"$\dfrac12\ln\left|\dfrac{x-1}{x+1}\right|+C$", chk=lambda: simplify(diff(log((x-1)/(x+1))/2, x) - 1/(x**2-1)) == 0),
+      dict(q=r"$\int\dfrac{2x+3}{x^2+3x+2}\,dx$", s=[r"$(x^2+3x+2)'=2x+3$", r"$\int\dfrac{f'}{f}dx=\ln|f|+C$"], a=r"$\ln|x^2+3x+2|+C$", chk=lambda: simplify(diff(log(x**2+3*x+2), x) - (2*x+3)/(x**2+3*x+2)) == 0),
+      dict(q=r"$\int\dfrac{dx}{1+\sqrt x}$", s=[r"$\sqrt x=t,\ x=t^2,\ dx=2t\,dt$", r"$=\int\dfrac{2t}{1+t}dt=2\int\left(1-\dfrac{1}{1+t}\right)dt=2t-2\ln(1+t)$"], a=r"$2\sqrt x-2\ln(1+\sqrt x)+C$", chk=lambda: simplify(diff(2*sqrt(x)-2*log(1+sqrt(x)), x) - 1/(1+sqrt(x))) == 0)])
+
+M('3.2', ("Kasrni sodda kasrlarga ajratib integrallash usulini Leybnits va Iogann Bernulli 1702–1703 yillarda ishlab chiqishgan. Ular har qanday ratsional funksiya integrali ko'phad, logarifm va arktangens orqali ifodalanishini ko'rsatishdi.",
+           "Метод интегрирования через разложение на простейшие дроби разработали Лейбниц и Иоганн Бернулли в 1702–1703 годах. Они показали, что интеграл любой рациональной функции выражается через многочлены, логарифмы и арктангенсы.",
+           "Leibniz and Johann Bernoulli developed integration by partial fractions in 1702–1703. They showed that the integral of any rational function can be written with polynomials, logarithms and arctangents."),
+  [("Boshqaruv tizimlari: Laplas almashtirishi", "Системы управления: преобразование Лапласа", "Control systems: the Laplace transform"),
+   ("Elektr zanjirlari: kondensator va g'altak", "Электрические цепи: конденсаторы и катушки", "Electric circuits: capacitors and coils"),
+   ("Kimyo: reaksiya tezligi tenglamalari", "Химия: уравнения скорости реакций", "Chemistry: reaction-rate equations"),
+   ("Navbatlar nazariyasi: server va tarmoq navbatlari", "Теория очередей: очереди серверов и сетей", "Queueing theory: server and network queues")],
+  [dict(q=r"$\int\dfrac{dx}{x(x+1)}$", s=[r"$\dfrac{1}{x(x+1)}=\dfrac1x-\dfrac1{x+1}$", r"$=\ln|x|-\ln|x+1|+C$"], a=r"$\ln\left|\dfrac{x}{x+1}\right|+C$", chk=lambda: simplify(diff(log(x/(x+1)), x) - 1/(x*(x+1))) == 0),
+   dict(q=r"$\int\dfrac{x\,dx}{\sqrt{x+1}}$", s=[r"$t=\sqrt{x+1},\ x=t^2-1,\ dx=2t\,dt$", r"$=\int\dfrac{(t^2-1)2t}{t}dt=2\int(t^2-1)dt=\frac23t^3-2t$"], a=r"$\dfrac23(x+1)^{3/2}-2\sqrt{x+1}+C$", chk=lambda: simplify(diff(Rational(2,3)*(x+1)**Rational(3,2)-2*sqrt(x+1), x) - x/sqrt(x+1)) == 0)])
+
+T(id='3.3', ch=3, pg=144, les=['S1-A14'], sc='trig', col='#ff8a3d',
+  t=("Trigonometrik funksiyalarni integrallash", "Интегрирование тригонометрических функций", "Integrating trigonometric functions"),
+  sub=("Aylanadan to'lqinga", "От окружности к волне", "From a circle to a wave"),
+  why=("Sinus va kosinus — har qanday tebranish: o'zgaruvchan tok, tovush, radio to'lqin. Ularning integrali signal energiyasi va o'rtacha quvvatni beradi ($\\sin^2$ ning o'rtachasi $\\tfrac12$). Kiberxavfsizlikda: qurilmaning quvvat iste'moli signalidan kalitni topishga urinadigan yon kanal hujumlarini tahlil qilishda.",
+       "Синус и косинус — любое колебание: переменный ток, звук, радиоволна. Их интеграл даёт энергию сигнала и среднюю мощность (среднее $\\sin^2$ равно $\\tfrac12$). В кибербезопасности: анализ атак по побочным каналам, где ключ пытаются найти по сигналу энергопотребления устройства.",
+       "Sine and cosine describe any oscillation: AC current, sound, radio waves. Their integrals give signal energy and average power (the average of $\\sin^2$ is $\\tfrac12$). In cybersecurity: analysing side-channel attacks that try to recover a key from a device's power-consumption signal."),
+  th=[(r"Universal almashtirish $t=\tan\frac x2$: $\sin x=\dfrac{2t}{1+t^2}$, $\cos x=\dfrac{1-t^2}{1+t^2}$, $dx=\dfrac{2\,dt}{1+t^2}$.", r"Универсальная подстановка $t=\tan\frac x2$: $\sin x=\dfrac{2t}{1+t^2}$, $\cos x=\dfrac{1-t^2}{1+t^2}$, $dx=\dfrac{2\,dt}{1+t^2}$.", r"Universal substitution $t=\tan\frac x2$: $\sin x=\dfrac{2t}{1+t^2}$, $\cos x=\dfrac{1-t^2}{1+t^2}$, $dx=\dfrac{2\,dt}{1+t^2}$."),
+      (r"Toq daraja: bitta ko'paytuvchini ajratamiz, masalan $\sin^3x=(1-\cos^2x)\sin x$, $t=\cos x$.", r"Нечётная степень: отделяем один множитель, например $\sin^3x=(1-\cos^2x)\sin x$, $t=\cos x$.", r"Odd power: split off one factor, e.g. $\sin^3x=(1-\cos^2x)\sin x$, $t=\cos x$."),
+      (r"Juft daraja: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\cos^2x=\dfrac{1+\cos2x}{2}$.", r"Чётная степень: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\cos^2x=\dfrac{1+\cos2x}{2}$.", r"Even power: $\sin^2x=\dfrac{1-\cos2x}{2}$, $\cos^2x=\dfrac{1+\cos2x}{2}$."),
+      (r"Ko'paytma: $\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$.", r"Произведение: $\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$.", r"Product: $\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$.")],
+  ex=[dict(q=r"$\int\sin^2x\,dx$", s=[r"$=\int\dfrac{1-\cos2x}{2}dx$", r"$=\dfrac x2-\dfrac{\sin2x}{4}+C$"], a=r"$\dfrac x2-\dfrac{\sin2x}{4}+C$", chk=lambda: simplify(diff(x/2-sin(2*x)/4, x) - sin(x)**2) == 0),
+      dict(q=r"$\int\sin^3x\,dx$", s=[r"$=\int(1-\cos^2x)\sin x\,dx,\ t=\cos x,\ dt=-\sin x\,dx$", r"$=-\int(1-t^2)dt=-t+\frac{t^3}{3}$"], a=r"$-\cos x+\dfrac{\cos^3x}{3}+C$", chk=lambda: simplify(diff(-cos(x)+cos(x)**3/3, x) - sin(x)**3) == 0),
+      dict(q=r"$\int\sin3x\cos x\,dx$", s=[r"$=\frac12\int(\sin4x+\sin2x)\,dx$"], a=r"$-\dfrac{\cos4x}{8}-\dfrac{\cos2x}{4}+C$", chk=lambda: simplify(diff(-cos(4*x)/8-cos(2*x)/4, x) - sin(3*x)*cos(x)) == 0)])
+
+M('3.3', ("Trigonometrik integrallarni XVIII asrda Eyler muntazam o'rgangan. Universal almashtirish $t=\\tan\\frac x2$ Eyler davridan ma'lum, keyinchalik Veyershtrass nomi bilan atala boshlagan. Sabab: astronomiya va to'lqinlar nazariyasida sinus va kosinuslardan integral olish kerak edi.",
+           "Тригонометрические интегралы систематически изучал Эйлер в XVIII веке. Универсальная подстановка $t=\\tan\\frac x2$ известна со времён Эйлера, позже её стали называть подстановкой Вейерштрасса. Причина: в астрономии и теории волн нужно было интегрировать синусы и косинусы.",
+           "Euler studied trigonometric integrals systematically in the 18th century. The universal substitution $t=\\tan\\frac x2$ was known since Euler's time and later named after Weierstrass. The reason: astronomy and wave theory needed integrals of sines and cosines."),
+  [("O'zgaruvchan tokning o'rtacha quvvati", "Средняя мощность переменного тока", "Average power of AC current"),
+   ("Tovush va radio to'lqinlar energiyasi", "Энергия звуковых и радиоволн", "Energy of sound and radio waves"),
+   ("Furye qatorlari koeffitsiyentlarini hisoblash", "Вычисление коэффициентов рядов Фурье", "Computing Fourier series coefficients"),
+   ("Yon kanal hujumlari: quvvat signalini tahlil qilish", "Атаки по побочным каналам: анализ сигнала мощности", "Side-channel attacks: analysing power traces")],
+  [dict(q=r"$\int\cos^2x\,dx$", s=[r"$=\int\dfrac{1+\cos2x}{2}dx$"], a=r"$\dfrac x2+\dfrac{\sin2x}{4}+C$", chk=lambda: simplify(diff(x/2+sin(2*x)/4, x) - cos(x)**2) == 0),
+   dict(q=r"$\int\dfrac{dx}{1+\cos x}$", s=[r"$t=\tan\frac x2:\ 1+\cos x=\dfrac{2}{1+t^2},\ dx=\dfrac{2dt}{1+t^2}$", r"$=\int dt=t$"], a=r"$\tan\dfrac x2+C$", chk=lambda: simplify(diff(tan(x/2), x) - 1/(1+cos(x))) == 0)])
+
+T(id='3.4', ch=3, pg=151, les=['S1-A16'], sc='riemann', col='#ff8a3d',
+  t=("Aniq integral va Nyuton–Leybnits formulasi", "Определённый интеграл и формула Ньютона–Лейбница", "Definite integral and Newton–Leibniz"),
+  sub=("To'rtburchaklardan aniq yuzaga", "От прямоугольников к точной площади", "From rectangles to the exact area"),
+  why=("Aniq integral — umumiy miqdor: egri chiziq ostidagi yuza, sarflangan energiya, yig'ilgan pul. Kompyuter uni Riman yig'indisi orqali, ya'ni ko'p kichik to'rtburchaklar bilan hisoblaydi. Kiberxavfsizlikda: kun davomida server orqali o'tgan umumiy trafik yoki o'rtacha yuklama.",
+       "Определённый интеграл — общее количество: площадь под кривой, затраченная энергия, накопленные деньги. Компьютер считает его через суммы Римана, то есть множеством маленьких прямоугольников. В кибербезопасности: общий трафик через сервер за сутки или средняя нагрузка.",
+       "A definite integral is a total: the area under a curve, energy used, money collected. A computer evaluates it with Riemann sums, i.e. many thin rectangles. In cybersecurity: the total traffic through a server in a day, or its average load."),
+  th=[(r"Riman yig'indisi: $\int_a^b f(x)\,dx=\lim\limits_{\max\Delta x_i\to0}\sum f(\xi_i)\Delta x_i$.", r"Сумма Римана: $\int_a^b f(x)\,dx=\lim\limits_{\max\Delta x_i\to0}\sum f(\xi_i)\Delta x_i$.", r"Riemann sum: $\int_a^b f(x)\,dx=\lim\limits_{\max\Delta x_i\to0}\sum f(\xi_i)\Delta x_i$."),
+      (r"Nyuton–Leybnits: $\int_a^b f(x)\,dx=F(b)-F(a)$.", r"Ньютон–Лейбниц: $\int_a^b f(x)\,dx=F(b)-F(a)$.", r"Newton–Leibniz: $\int_a^b f(x)\,dx=F(b)-F(a)$."),
+      (r"O'rta qiymat: $\int_a^b f\,dx=f(c)(b-a)$, $c\in[a,b]$.", r"Теорема о среднем: $\int_a^b f\,dx=f(c)(b-a)$, $c\in[a,b]$.", r"Mean value: $\int_a^b f\,dx=f(c)(b-a)$ for some $c\in[a,b]$."),
+      (r"$\left(\int_a^x f(t)\,dt\right)'=f(x)$.", r"$\left(\int_a^x f(t)\,dt\right)'=f(x)$.", r"$\left(\int_a^x f(t)\,dt\right)'=f(x)$.")],
+  ex=[dict(q=r"$\int_0^2(3x^2+1)\,dx$", s=[r"$=\left[x^3+x\right]_0^2$", r"$=(8+2)-0$"], a=r"$10$", chk=lambda: integrate(3*x**2+1, (x,0,2)) == 10),
+      dict(q=r"$\int_0^\pi\sin x\,dx$", s=[r"$=[-\cos x]_0^\pi=-\cos\pi+\cos0$", r"$=1+1$"], a=r"$2$", chk=lambda: integrate(sin(x), (x,0,pi)) == 2),
+      dict(q=(r"$f=x^2$ ning $[0;3]$ dagi o'rta qiymati", r"Среднее значение $f=x^2$ на $[0;3]$", r"Average value of $f=x^2$ on $[0;3]$"), s=[r"$\dfrac{1}{3-0}\int_0^3x^2dx=\dfrac13\cdot9$", r"$c^2=3\Rightarrow c=\sqrt3$"], a=r"$3\ \ (c=\sqrt3)$", chk=lambda: integrate(x**2, (x,0,3))/3 == 3)])
+
+M('3.4', ("Yuzani ingichka bo'laklar yig'indisi bilan topish g'oyasi Arximedga (miloddan avvalgi III asr) borib taqaladi — u parabola segmenti yuzini shunday topgan. Nyuton va Leybnits yuza bilan hosila orasidagi bog'lanishni (Nyuton–Leybnits formulasi) kashf qilishdi. Riman 1854 yilda aniq integralning qat'iy ta'rifini berdi.",
+           "Идея находить площадь суммой тонких полосок восходит к Архимеду (III век до н. э.) — так он нашёл площадь параболического сегмента. Ньютон и Лейбниц открыли связь площади с производной (формула Ньютона–Лейбница). Риман в 1854 году дал строгое определение определённого интеграла.",
+           "The idea of finding an area as a sum of thin strips goes back to Archimedes (3rd century BC), who found the area of a parabolic segment this way. Newton and Leibniz discovered the link between area and the derivative (the Newton–Leibniz formula). Riemann gave the rigorous definition of the definite integral in 1854."),
+  [("Yuza, masofa, sarflangan energiya", "Площадь, путь, затраченная энергия", "Area, distance, energy used"),
+   ("Statistika: o'rtacha qiymat va ehtimol", "Статистика: среднее значение и вероятность", "Statistics: averages and probabilities"),
+   ("Kompyuterda sonli integrallash (trapetsiya, Simpson)", "Численное интегрирование (трапеции, Симпсон)", "Numerical integration (trapezoid, Simpson)"),
+   ("Server orqali bir kunda o'tgan trafik hajmi", "Объём трафика через сервер за сутки", "Daily traffic volume through a server")],
+  [dict(q=r"$\int_1^e\dfrac{dx}{x}$", s=[r"$=[\ln x]_1^e=\ln e-\ln1$"], a=r"$1$", chk=lambda: integrate(1/x, (x,1,E)) == 1),
+   dict(q=r"$\int_0^1e^{2x}dx$", s=[r"$=\left[\frac12e^{2x}\right]_0^1=\frac12e^2-\frac12$"], a=r"$\dfrac{e^2-1}{2}\approx3{,}19$", chk=lambda: simplify(integrate(exp(2*x), (x,0,1)) - (exp(2)-1)/2) == 0)])
+
+T(id='3.5', ch=3, pg=157, les=['S1-A17'], sc='improper', col='#ff8a3d',
+  t=("Xosmas integrallar", "Несобственные интегралы", "Improper integrals"),
+  sub=("Cheksiz uzun, lekin chekli yuza", "Бесконечно длинная, но конечная площадь", "Infinitely long, yet finite area"),
+  why=("Ba'zi yuzalar cheksizgacha cho'zilsa ham chekli bo'ladi. Ehtimollar nazariyasida (normal taqsimot yuzasi 1 ga teng), radioaktiv yemirilishda va signal energiyasida shunday integrallar chiqadi. Kiberxavfsizlikda: so'rovlar orasidagi vaqtning eksponensial taqsimoti va uzoq muddatli hujum ehtimollarini hisoblashda.",
+       "Некоторые площади конечны, даже если тянутся до бесконечности. Такие интегралы появляются в теории вероятностей (площадь под нормальным распределением равна 1), радиоактивном распаде и энергии сигналов. В кибербезопасности: экспоненциальное распределение времени между запросами и вероятности долгосрочных атак.",
+       "Some areas stay finite even though they stretch to infinity. Such integrals appear in probability (the area under the normal curve is 1), radioactive decay and signal energy. In cybersecurity: the exponential distribution of time between requests and long-term attack probabilities."),
+  th=[(r"I tur: $\int_a^{\infty}f\,dx=\lim\limits_{b\to\infty}\int_a^b f\,dx$; limit chekli bo'lsa — yaqinlashadi.", r"I рода: $\int_a^{\infty}f\,dx=\lim\limits_{b\to\infty}\int_a^b f\,dx$; если предел конечен — сходится.", r"First kind: $\int_a^{\infty}f\,dx=\lim\limits_{b\to\infty}\int_a^b f\,dx$; converges if the limit is finite."),
+      (r"$\int_1^{\infty}\dfrac{dx}{x^p}$ yaqinlashadi $\iff p>1$ (qiymati $\frac{1}{p-1}$).", r"$\int_1^{\infty}\dfrac{dx}{x^p}$ сходится $\iff p>1$ (значение $\frac{1}{p-1}$).", r"$\int_1^{\infty}\dfrac{dx}{x^p}$ converges $\iff p>1$ (value $\frac{1}{p-1}$)."),
+      (r"II tur (chegaralanmagan funksiya): $\int_0^1\dfrac{dx}{x^p}$ yaqinlashadi $\iff p<1$.", r"II рода (неограниченная функция): $\int_0^1\dfrac{dx}{x^p}$ сходится $\iff p<1$.", r"Second kind (unbounded function): $\int_0^1\dfrac{dx}{x^p}$ converges $\iff p<1$."),
+      (r"Taqqoslash: $0\le f\le g$ va $\int g$ yaqinlashsa, $\int f$ ham yaqinlashadi.", r"Сравнение: если $0\le f\le g$ и $\int g$ сходится, то и $\int f$ сходится.", r"Comparison: if $0\le f\le g$ and $\int g$ converges, so does $\int f$.")],
+  ex=[dict(q=r"$\int_1^{\infty}\dfrac{dx}{x^2}$", s=[r"$=\lim\limits_{b\to\infty}\left[-\frac1x\right]_1^b=\lim\left(1-\frac1b\right)$"], a=r"$1$", chk=lambda: integrate(1/x**2, (x,1,oo)) == 1),
+      dict(q=r"$\int_0^{\infty}e^{-2x}dx$", s=[r"$=\lim\limits_{b\to\infty}\left[-\frac12e^{-2x}\right]_0^b=\lim\left(\frac12-\frac12e^{-2b}\right)$"], a=r"$\dfrac12$", chk=lambda: integrate(exp(-2*x), (x,0,oo)) == Rational(1,2)),
+      dict(q=r"$\int_0^1\dfrac{dx}{\sqrt x}$", s=[r"$=\lim\limits_{\varepsilon\to0^+}\left[2\sqrt x\right]_\varepsilon^1=\lim(2-2\sqrt\varepsilon)$"], a=r"$2$", chk=lambda: integrate(1/sqrt(x), (x,0,1)) == 2)])
+
+M('3.5', ("Cheksiz oraliqdagi integrallar XVIII asrda paydo bo'ldi: Eyler 1729–1730 yillarda gamma-funksiyani $\\int_0^\\infty$ ko'rinishida yozgan. Koshi xosmas integrallarni limit orqali aniq ta'rifladi. Laplas va Gauss ehtimollar nazariyasida $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ ni ishlatgan.",
+           "Интегралы по бесконечному промежутку появились в XVIII веке: Эйлер в 1729–1730 годах записал гамма-функцию в виде $\\int_0^\\infty$. Коши строго определил несобственные интегралы через предел. Лаплас и Гаусс использовали $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ в теории вероятностей.",
+           "Integrals over infinite intervals appeared in the 18th century: Euler wrote the gamma function as $\\int_0^\\infty$ in 1729–1730. Cauchy defined improper integrals precisely through limits. Laplace and Gauss used $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ in probability theory."),
+  [("Ehtimollar: normal va eksponensial taqsimot", "Вероятность: нормальное и экспоненциальное распределения", "Probability: normal and exponential distributions"),
+   ("Fizika: radioaktiv yemirilish, zaryadning to'liq energiyasi", "Физика: радиоактивный распад, полная энергия заряда", "Physics: radioactive decay, total energy of a charge"),
+   ("Signal energiyasi va Laplas almashtirishi", "Энергия сигнала и преобразование Лапласа", "Signal energy and the Laplace transform"),
+   ("So'rovlar orasidagi vaqt modeli (DDoS ni aniqlash)", "Модель времени между запросами (обнаружение DDoS)", "Modelling time between requests (DDoS detection)")],
+  [dict(q=r"$\int_1^{\infty}\dfrac{dx}{x}$", s=[r"$=\lim\limits_{b\to\infty}[\ln x]_1^b=\lim\ln b$"], a=(r"$\infty$ — uzoqlashadi", r"$\infty$ — расходится", r"$\infty$: diverges"), chk=lambda: integrate(1/x, (x,1,oo)) == oo),
+   dict(q=r"$\int_0^{\infty}\dfrac{dx}{1+x^2}$", s=[r"$=\lim\limits_{b\to\infty}[\arctan x]_0^b=\dfrac\pi2-0$"], a=r"$\dfrac\pi2$", chk=lambda: integrate(1/(1+x**2), (x,0,oo)) == pi/2)])
+
+T(id='3.6', ch=3, pg=163, les=['S1-A18'], sc='revolve', col='#ff8a3d',
+  t=("Aniq integralning tatbiqlari", "Приложения определённого интеграла", "Applications of the definite integral"),
+  sub=("Yuza, hajm, yoy uzunligi", "Площадь, объём, длина дуги", "Area, volume, arc length"),
+  why=("Aniq integral bilan idishlar hajmi, detallarning yuzasi, kabel uzunligi va bajarilgan ish hisoblanadi. 3D modellash va muhandislik dasturlari shu formulalardan foydalanadi. Kiberxavfsizlikda: masalan, ma'lumotlar markazidagi sovutish tizimi yoki antennaning shakli bo'yicha hisob-kitoblar.",
+       "Определённым интегралом считают объём сосудов, площадь деталей, длину кабеля и совершённую работу. Программы 3D-моделирования и инженерные пакеты используют эти формулы. В кибербезопасности: например, расчёты охлаждения дата-центра или формы антенны.",
+       "Definite integrals give the volume of containers, the area of parts, cable length and work done. 3D modelling and engineering software use these formulas. In cybersecurity: for example, data-centre cooling or antenna-shape calculations."),
+  th=[(r"Yuza: $S=\int_a^b(f(x)-g(x))\,dx$, $f\ge g$.", r"Площадь: $S=\int_a^b(f(x)-g(x))\,dx$, $f\ge g$.", r"Area: $S=\int_a^b(f(x)-g(x))\,dx$ with $f\ge g$."),
+      (r"Aylanish jismi hajmi ($Ox$ atrofida): $V=\pi\int_a^b f^2(x)\,dx$.", r"Объём тела вращения (вокруг $Ox$): $V=\pi\int_a^b f^2(x)\,dx$.", r"Volume of revolution (about $Ox$): $V=\pi\int_a^b f^2(x)\,dx$."),
+      (r"Yoy uzunligi: $L=\int_a^b\sqrt{1+(f'(x))^2}\,dx$.", r"Длина дуги: $L=\int_a^b\sqrt{1+(f'(x))^2}\,dx$.", r"Arc length: $L=\int_a^b\sqrt{1+(f'(x))^2}\,dx$."),
+      (r"Ish: $A=\int_a^b F(x)\,dx$.", r"Работа: $A=\int_a^b F(x)\,dx$.", r"Work: $A=\int_a^b F(x)\,dx$.")],
+  ex=[dict(q=(r"$y=x$ va $y=x^2$ orasidagi yuza", r"Площадь между $y=x$ и $y=x^2$", r"Area between $y=x$ and $y=x^2$"), s=[r"$x=x^2\Rightarrow x=0,\ 1$", r"$S=\int_0^1(x-x^2)dx=\frac12-\frac13$"], a=r"$\dfrac16$", chk=lambda: integrate(x-x**2, (x,0,1)) == Rational(1,6)),
+      dict(q=(r"$y=\sqrt x,\ 0\le x\le4$ ni $Ox$ atrofida aylantirish: $V$", r"Вращение $y=\sqrt x,\ 0\le x\le4$ вокруг $Ox$: $V$", r"Rotate $y=\sqrt x,\ 0\le x\le4$ about $Ox$: $V$"), s=[r"$V=\pi\int_0^4(\sqrt x)^2dx=\pi\int_0^4x\,dx=\pi\cdot\frac{16}{2}$"], a=r"$8\pi$", chk=lambda: pi*integrate(x, (x,0,4)) == 8*pi),
+      dict(q=(r"$y=x^{3/2},\ 0\le x\le4$ yoy uzunligi", r"Длина дуги $y=x^{3/2},\ 0\le x\le4$", r"Arc length of $y=x^{3/2},\ 0\le x\le4$"), s=[r"$y'=\frac32\sqrt x,\ 1+y'^2=1+\frac94x$", r"$L=\int_0^4\sqrt{1+\frac94x}\,dx=\frac{8}{27}\left(1+\frac94x\right)^{3/2}\Big|_0^4$"], a=r"$\dfrac{8}{27}\left(10\sqrt{10}-1\right)\approx9{,}07$", chk=lambda: simplify(integrate(sqrt(1+Rational(9,4)*x), (x,0,4)) - Rational(8,27)*(10*sqrt(10)-1)) == 0)])
+
+M('3.6', ("Arximed shar hajmi va yuzasini integral g'oyasi bilan topgan. Kepler 1615 yilda vino bochkalari hajmini o'lchash uchun ularni yupqa qatlamlarga bo'lib hisoblagan («Vino bochkalari stereometriyasi»). Nyuton–Leybnits formulasidan keyin hajm, yoy uzunligi va ish uchun umumiy formulalar paydo bo'ldi.",
+           "Архимед нашёл объём и площадь шара с помощью идеи интеграла. Кеплер в 1615 году, чтобы измерять объём винных бочек, делил их на тонкие слои («Стереометрия винных бочек»). После формулы Ньютона–Лейбница появились общие формулы для объёма, длины дуги и работы.",
+           "Archimedes found the volume and surface of a sphere using the idea of an integral. In 1615 Kepler measured wine barrels by slicing them into thin layers ('Stereometry of wine barrels'). After the Newton–Leibniz formula came general formulas for volume, arc length and work."),
+  [("3D modellash, 3D printer: jism hajmi", "3D-моделирование, 3D-печать: объём тела", "3D modelling and printing: volume of a solid"),
+   ("Muhandislik: idish, quvur va detallar hajmi va yuzasi", "Инженерия: объём и площадь сосудов, труб и деталей", "Engineering: volume and area of tanks, pipes and parts"),
+   ("Kabel va yo'l uzunligi (yoy uzunligi)", "Длина кабеля и дороги (длина дуги)", "Cable and road length (arc length)"),
+   ("Fizika: o'zgaruvchan kuch bajargan ish", "Физика: работа переменной силы", "Physics: work done by a varying force")],
+  [dict(q=(r"$y=4-x^2$ va $Ox$ o'qi orasidagi yuza", r"Площадь между $y=4-x^2$ и осью $Ox$", r"Area between $y=4-x^2$ and the $x$-axis"), s=[r"$4-x^2=0\Rightarrow x=\pm2$", r"$S=\int_{-2}^{2}(4-x^2)dx=16-\frac{16}{3}$"], a=r"$\dfrac{32}{3}$", chk=lambda: integrate(4-x**2, (x,-2,2)) == Rational(32,3)),
+   dict(q=(r"$y=x,\ 0\le x\le3$ ni $Ox$ atrofida aylantirish (konus): $V$", r"Вращение $y=x,\ 0\le x\le3$ вокруг $Ox$ (конус): $V$", r"Rotate $y=x,\ 0\le x\le3$ about $Ox$ (a cone): $V$"), s=[r"$V=\pi\int_0^3x^2dx=\pi\cdot\dfrac{27}{3}$"], a=r"$9\pi$", chk=lambda: pi*integrate(x**2, (x,0,3)) == 9*pi)])

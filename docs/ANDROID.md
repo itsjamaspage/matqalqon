@@ -1,7 +1,7 @@
 # Android app
 
 - **Setup:** plain Java WebView, `applicationId uz.matqalqon.app`, minSdk 24, compileSdk 34, AGP 8.5.2, Gradle 8.9.
-- **Loads:** `file:///android_asset/www/index.html`, written by `python3 src/build_apk.py`. three.js and the app module are bundled into one classic script with esbuild, because WebView cannot load ES modules from `file://`. Fonts and KaTeX are local.
+- **Loads:** `file:///android_asset/www/index.html`, written by `python3 build/build_android.py` (generated, not committed; the `Build APK` workflow runs it before Gradle). three.js and the app module are bundled into one classic script with esbuild, because WebView cannot load ES modules from `file://`. Fonts and KaTeX are local.
 - **JS bridge `Android`:**
   - `copy(text)`: clipboard, for providers without `?q=`;
   - `speak(text, lang)` / `stopSpeak()`: TextToSpeech;

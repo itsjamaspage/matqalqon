@@ -1,4 +1,4 @@
-// A tiny in-browser stand-in for @supabase/supabase-js, used by tests/t12.py.
+// A tiny in-browser stand-in for @supabase/supabase-js, used by tests/check_accounts.py.
 // State lives in localStorage ('__mock') so it survives page loads; role rules follow supabase/schema.sql loosely.
 const K = '__mock';
 const load = () => JSON.parse(localStorage.getItem(K) || 'null') || { users: [], profiles: [], progress: [], cfg: { id: 1, open: ['1.1', '2.1', '2.2'], require_login: false }, session: null, calls: [] };

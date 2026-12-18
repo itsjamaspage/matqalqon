@@ -1,0 +1,130 @@
+# The CI gate: one strict check of the built site. Exits 1 on any failure (the scripts in tests/tools/ only print).
+# Covers: every scene loads and every drag handle moves its value (all topics unlocked for the test),
+# typed values, readouts and mission sheets in uz/ru/en without undefined/NaN, 5 examples per topic,
+# glossary popovers, teacher locks (mocked claude.ai db), and no JavaScript errors anywhere.
+import asyncio, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from helpers import ROOT, route
+from playwright.async_api import async_playwright
+
+URL = 'file://' + ROOT + '/dist/index.html'
+ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+BAD = re.compile(r'(?<!is )(?<!are )\bundefined\b|\bNaN\b|\[object Object\]')   # "f(a) is undefined" is maths, not a bug
+fails = []
+def check(name, ok, extra=''):
+    if not ok: fails.append(name); print('FAIL', name, extra)
+    return ok
+
+async def page(b, init=None, hash_=''):
+    pg = await b.new_page(viewport={'width': 1440, 'height': 860}); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    if init: await pg.add_init_script(init)
+    await pg.route('**/*', route)
+    await pg.goto(URL + hash_); await pg.wait_for_timeout(1500)
+    return pg, errs
+
+async def scenes_and_handles(b):
+    # matqalqon-locks holds section ids, so open them all by id once MQ3 is up
+    pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','uz');")
+    check('app starts (window.MQ3)', await pg.evaluate('!!window.MQ3'), str(errs[:2]))
+    ids = await pg.evaluate('MQ3.TOPICS.map(t => t.id)')
+    check('32 topics', len(ids) == 32, str(len(ids)))
+    await pg.close()   # reopen with every topic unlocked before the app starts
+    pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','uz'); localStorage.setItem('matqalqon-locks', JSON.stringify({open: %s}));" % json.dumps(ids))
+    handles = 0
+    for i, tid in enumerate(ids):
+        e0 = len(errs)
+        await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(250)
+        check(f'{tid} is unlocked for the test', not await pg.evaluate("document.body.classList.contains('tlocked')"))
+        txt = await pg.inner_text('#reads') + ' ' + await pg.inner_text('#params')
+        check(f'{tid} readouts shown', len(txt.strip()) > 0)
+        check(f'{tid} readouts have no undefined/NaN', not BAD.search(txt), txt[:120])
+        hs = await pg.evaluate('MQ3.stage.handlePts()')
+        check(f'{tid} has drag handles', len(hs) > 0)
+        for j in range(len(hs)):
+            moved = inside = False
+            for attempt in range(3):      # the camera may still be settling: re-read positions and retry
+                await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(300 + 300 * attempt)
+                h = (await pg.evaluate('MQ3.stage.handlePts()'))[j]
+                if not h['inside']: break
+                inside = True
+                before = json.dumps(await pg.evaluate('MQ3.stage.params'))
+                await pg.mouse.move(h['x'], h['y']); await pg.wait_for_timeout(50); await pg.mouse.down()
+                for s_ in range(1, 6): await pg.mouse.move(h['x'] + s_ * 9, h['y'] - s_ * 7); await pg.wait_for_timeout(16)
+                await pg.mouse.up()
+                for _ in range(10):
+                    await pg.wait_for_timeout(50)
+                    if json.dumps(await pg.evaluate('MQ3.stage.params')) != before: moved = True; break
+                if moved: break
+            if inside:
+                handles += 1
+                check(f'{tid} handle {j + 1} changes a value when dragged', moved)
+        check(f'{tid} no JavaScript errors', len(errs) == e0, str(errs[e0:e0 + 2]))
+    print(f'scenes: {len(ids)} topics, {handles} handles dragged')
+    # typed values (section 2.4, parameter d)
+    await pg.evaluate(f"MQ3.select({ids.index('2.4')})"); await pg.wait_for_timeout(300)
+    num = pg.locator('.prm[data-k="d"] .num')
+    for typed, want in (('0,25', 0.25), ('1/3', 1 / 3), ('pi/10', 3.14159265 / 10)):
+        await num.fill(typed); await num.press('Enter'); await pg.wait_for_timeout(150)
+        got = await pg.evaluate('MQ3.stage.params.d')
+        check(f'typed value {typed}', abs(got - want) < 1e-3, str(got))
+    await num.fill('abc'); await num.press('Enter'); await pg.wait_for_timeout(150)
+    check('typed nonsense is rejected', abs(await pg.evaluate('MQ3.stage.params.d') - 3.14159265 / 10) < 1e-3)
+    # glossary popover
+    await pg.evaluate(f"MQ3.select({ids.index('2.5')})"); await pg.wait_for_timeout(300)
+    check('glossary ? buttons exist', await pg.locator('.qm').count() > 0)
+    await pg.hover('#reads .qm >> nth=0'); await pg.wait_for_timeout(150)
+    check('glossary popover has text', len((await pg.inner_text('#gpop')).strip()) > 10)
+    check('no JavaScript errors (scenes)', not errs, str(errs[:3]))
+    await pg.close()
+    return ids
+
+async def sheets(b, ids):
+    for lang in ('uz', 'ru', 'en'):
+        pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','%s'); localStorage.setItem('matqalqon-locks', JSON.stringify({open: %s}));" % (lang, json.dumps(ids)))
+        for i, tid in enumerate(ids):
+            await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(60)
+            for m in ('why', 'th', 'ex', 'pr'):
+                await pg.click(f'.ms[data-m="{m}"]')
+                if m == 'ex':
+                    check(f'{lang} {tid} has 5 worked examples', await pg.locator('.exc').count() == 5)
+                    await pg.evaluate("document.querySelectorAll('.exc .al').forEach(b => b.click())")
+                txt = await pg.inner_text('#sheet')
+                check(f'{lang} {tid} {m} sheet has text', len(txt.strip()) > 40)
+                check(f'{lang} {tid} {m} sheet has no undefined/NaN', not BAD.search(txt), (BAD.search(txt) or [''])[0])
+                await pg.click('#shX')
+        check(f'no JavaScript errors (sheets, {lang})', not errs, str(errs[:3]))
+        await pg.close()
+    print('sheets: 32 topics x 4 missions x 3 languages')
+
+CLAUDE_DB = r"""(()=>{ window.__writes=[]; const subs={}, store={};
+ const doc=p=>({ set: async d=>{ if(!%s && p.startsWith('config/')) throw {code:'permission-denied'}; store[p]=d; window.__writes.push(p); (subs[p]||[]).forEach(f=>f({exists:true,data:()=>d,metadata:{}})); },
+   onSnapshot: f=>{ (subs[p]=subs[p]||[]).push(f); if(store[p]) f({exists:true,data:()=>store[p],metadata:{}}); return ()=>{}; }, get: async()=>({exists:!!store[p],data:()=>store[p],metadata:{}}) });
+ window.__push=open=>{ store['config/locks']={open}; (subs['config/locks']||[]).forEach(f=>f({exists:true,data:()=>({open}),metadata:{}})); };
+ window.claude={use:async n=>n==='db'?{doc}:(n==='user'?{id:async()=>'u1'}:null)}; })();"""
+
+async def locks(b):
+    pg, errs = await page(b, CLAUDE_DB % 'false', '#4.1')
+    check('student: chapters IV-VII locked by default', await pg.locator('.ti.locked').count() == 16, str(await pg.locator('.ti.locked').count()))
+    check('student: locked topic shows the lock card', await pg.evaluate("document.body.classList.contains('tlocked')"))
+    await pg.click('#keyB'); await pg.wait_for_timeout(300)
+    check('student cannot turn on teacher mode', not await pg.evaluate("document.body.classList.contains('teacher')"))
+    await pg.evaluate("__push(MQ3.TOPICS.map(t => t.id).slice(0, 17))"); await pg.wait_for_timeout(300)
+    check('student receives a live unlock', not await pg.evaluate("document.body.classList.contains('tlocked')"))
+    check('no JavaScript errors (student locks)', not errs, str(errs[:3])); await pg.close()
+    pg, errs = await page(b, CLAUDE_DB % 'true', '#4.1')
+    await pg.click('#keyB'); await pg.wait_for_timeout(300)
+    check('teacher mode turns on for the owner', await pg.evaluate("document.body.classList.contains('teacher')"))
+    await pg.click('#nextB'); await pg.wait_for_timeout(300)
+    check('"open next topic" saves the lock list', 'config/locks' in await pg.evaluate('__writes'))
+    check('no JavaScript errors (teacher locks)', not errs, str(errs[:3])); await pg.close()
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=ARGS)
+        ids = await scenes_and_handles(b)
+        await sheets(b, ids)
+        await locks(b)
+        await b.close()
+    print('check_site:', 'all passed' if not fails else f'{len(fails)} failed')
+    sys.exit(1 if fails else 0)
+asyncio.run(main())

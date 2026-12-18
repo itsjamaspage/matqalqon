@@ -35,7 +35,7 @@ Guests can still use every open topic unless you turn on "only signed-in users".
 4. **Connect the website.**
    - In Supabase, open *Project Settings* → *API Keys*.
    - Copy the **Project URL** (also under *Data API*) and the **publishable** key. The older "anon public" key works too.
-   - On github.com, open `config.js` in the repository, click the pencil icon, paste both values between the quotes, and commit.
+   - On github.com, open `settings/config.js` in the repository, click the pencil icon, paste both values between the quotes, and commit.
    - CI checks the change and republishes the site in about 10 minutes (`docs/CI.md`).
    - Both values are public by design. **Never** paste the `service_role` or secret key anywhere in the repository.
 5. **Make yourself admin.**
@@ -68,15 +68,15 @@ Guests can still use every open topic unless you turn on "only signed-in users".
 ## How it fits together
 
 - `config.js` (`window.MQ_CONFIG`) is loaded by every page.
-  - When it is empty, the website works exactly as before: no accounts, and locks come from `locks.json`.
+  - When it is empty, the website works exactly as before: no accounts, and locks come from `settings/locks.json`.
   - Inside claude.ai the artifact keeps using `claude.use('db')`, and accounts are skipped.
-- `src/account.js` is built into `index.html`.
-  - It loads `@supabase/supabase-js` (jsdelivr, pinned in `build3d.py`) only when `config.js` is filled in.
+- `app/account.js` is built into `index.html`.
+  - It loads `@supabase/supabase-js` (jsdelivr, pinned in `build/build_site.py`) only when `config.js` is filled in.
   - It reads `site_config`, signs the 🔑 button in by role, subscribes to live changes, and syncs `progress` (the same object the app keeps in localStorage).
-- `src/web/login.html` and `src/web/admin.html`, plus `src/web/common.js`, are written to `dist/` by `python3 src/build3d.py`.
+- `app/web/login.html` and `app/web/admin.html`, plus `app/web/common.js`, are written to `dist/` by `python3 build/build_site.py`.
 - **Database** (`supabase/schema.sql`):
   - Tables: `profiles` (one per account, made by a trigger at sign-up), `site_config` (one row: open topics and the sign-in requirement) and `progress` (one row per user).
   - Helper functions `my_role()`, `is_staff()` and `is_admin()` are used by the policies.
   - A trigger blocks role changes by anyone but an admin, and nobody can change their own role.
-- `tests/t12.py` runs the whole flow against a fake Supabase (`tests/supabase_mock.js`): sign-up, sign-in, the gate, progress sync, the admin panel and live locks.
+- `tests/check_accounts.py` runs the whole flow against a fake Supabase (`tests/supabase_mock.js`): sign-up, sign-in, the gate, progress sync, the admin panel and live locks.
 - The schema was tested on PostgreSQL with each role. Run it again after editing: it is safe to run more than once.

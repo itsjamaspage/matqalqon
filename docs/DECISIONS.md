@@ -1,0 +1,83 @@
+# Decisions: what we use and why
+
+Every tool, library and service in MatQalqon, with what it is, why it is here, what else could have been used, and what we expect from it. If you add or replace one, add or update its entry in the same pull request.
+
+The constraints behind most choices:
+- Students open it on **phones**, often on slow mobile internet; the teacher **projects** it in class.
+- It must also run **inside claude.ai** as an artifact (one HTML file, no server) and **offline on Android**.
+- One teacher maintains it, with Claude's help. Fewer moving parts beat clever ones.
+- **The maths must be right.** A wrong answer in a textbook tool is worse than a missing one.
+
+---
+
+## three.js (3D scenes)
+- **What:** a JavaScript library that draws 3D graphics with WebGL.
+- **Why:** each topic is a 3D scene you can rotate, with draggable points. three.js has orbit controls, HTML labels (`CSS2DRenderer`) and everything for curves and surfaces. It is the most widely used WebGL library, so answers and examples are easy to find.
+- **Alternatives:** Babylon.js (larger, aimed at games); Plotly or JSXGraph (plotting, but no free 3D scene building or custom drag handles); raw WebGL (far more code).
+- **Expected result:** 32 smooth scenes on a mid-range phone. Pinned to 0.187.0.
+
+## KaTeX (formulas)
+- **What:** renders LaTeX formulas (`$\int_a^b f(x)\,dx$`) in the browser.
+- **Why:** it is fast and renders without layout jumps, which matters on phones. Content is written in LaTeX, the language the textbook's formulas are naturally written in.
+- **Alternatives:** MathJax (more complete, but slower and heavier); images of formulas (cannot be translated or resized).
+- **Expected result:** every formula sharp at any zoom, in all three languages. Pinned to 0.16.9 everywhere (web, APK, tests).
+
+## SymPy (checking the maths)
+- **What:** a Python library for symbolic maths (algebra, limits, derivatives, integrals).
+- **Why:** every worked example carries `chk=lambda: ...`, and every quiz question a machine check, that SymPy evaluates. A typo in an answer fails CI instead of reaching students.
+- **Alternatives:** checking by hand (does not scale, and misses mistakes); Mathematica or Maple (paid, not usable in CI); numeric checks only (miss sign and exact-value errors).
+- **Expected result:** `tests/check_maths.py` prints `160 worked examples, 0 failed` and `FAILS: 0` for 225 quiz questions on every change.
+
+## Python for content and build
+- **What:** the textbook content (`content/`) is Python data, and the build scripts (`build/`) are Python.
+- **Why:** SymPy is Python, so a topic's text and the check for its answers live side by side in one file. The build then needs no extra language: it imports the content and writes HTML.
+- **Alternatives:** JSON or YAML content (cannot hold a SymPy check next to the answer); Markdown files (same); a JavaScript build (would need a second copy of the maths checks).
+- **Expected result:** editing a topic means editing one chapter file; the build and the check read the same data.
+
+## No framework, one self-contained HTML file
+- **What:** the website is plain HTML, CSS and JavaScript, built into one file, `dist/index.html`. No React, Vue or bundler on the web.
+- **Why:** a claude.ai artifact must be a single file. One file also loads in one request on slow mobile internet and is trivial to host. The app grew from a single-file quiz page; a framework would mean rewriting it with no gain for students.
+- **Alternatives:** React/Vue/Svelte with Vite (better for large teams, but needs a toolchain and cannot be one artifact file without extra work).
+- **Expected result:** `dist/index.html` loads only KaTeX, three.js and (with accounts) supabase-js from CDNs, plus `config.js` and Google Fonts.
+
+## Playwright (browser tests)
+- **What:** drives a real headless Chromium from Python.
+- **Why:** the risk is in the browser: a scene that throws, a handle that does not drag, an `undefined` in Russian. Playwright clicks, drags and reads the page like a student. It runs WebGL without a GPU (SwiftShader), so it works in CI. Tests serve three.js and KaTeX from `node_modules`, so they need no network.
+- **Alternatives:** Selenium (slower, more setup); Puppeteer (JavaScript only; our tests share Python with the build); unit tests only (would miss most real bugs here).
+- **Expected result:** `tests/check_site.py` and `tests/check_accounts.py` fail CI on any broken scene, handle, sheet, lock or account flow.
+
+## esbuild (Android bundle)
+- **What:** a very fast JavaScript bundler.
+- **Why:** the Android WebView loads files from `file://`, where ES modules (`import`) do not work. `build/build_android.py` uses esbuild to turn three.js and the app module into one classic script. It is used only for the APK.
+- **Alternatives:** Rollup or webpack (slower, more configuration); a local web server inside the APK with `WebViewAssetLoader` (would remove the need for a bundle, but changes the app; see `docs/ANDROID.md`).
+- **Expected result:** the APK runs fully offline, identical to the website.
+
+## Android: a WebView wrapper
+- **What:** a small Android app (`android/`) whose screen is a WebView showing the offline copy, plus a bridge for voice and the clipboard.
+- **Why:** one codebase for web and phone. Students without stable internet still get every scene and example.
+- **Alternatives:** a native app (would duplicate all 32 scenes); a PWA (offline caching is less reliable on cheap phones and cannot add the voice bridge); Capacitor or Cordova (more tooling for the same WebView).
+- **Expected result:** a debug APK from the `Build APK` workflow. Still to be tested on a real phone (`docs/PLAN.md`).
+
+## GitHub Pages (website hosting)
+- **What:** free static hosting from the GitHub repository.
+- **Why:** the site is static files, the code is already on GitHub, and CI can deploy only after every check passes.
+- **Alternatives:** Netlify or Vercel (also free, but one more account and service); a VPS (costs money and needs upkeep).
+- **Expected result:** https://itsjamaspage.github.io/matqalqon/ updates a few minutes after a green merge to `main`.
+
+## CI builds the site; built files are not committed
+- **What:** `dist/` and `android/app/src/main/assets/www/` are generated by CI, not stored in git.
+- **Why:** committed build output shows every change twice in a pull request, and someone always forgets to rebuild. Now the `Build` job makes the site once, `Browser tests` checks those exact files, and `Deploy website` publishes them.
+- **Alternatives:** commit the build and have CI check it matches (what we did before; noisy and easy to get wrong).
+- **Expected result:** pull requests show only real source changes.
+
+## Supabase, with row-level security (accounts)
+- **What:** a hosted Postgres database with sign-up / sign-in, used directly from the browser.
+- **Why:** the website needs accounts, saved progress and live teacher locks, but has no server of its own. Supabase gives auth and a database on a free plan. Permissions are enforced in the database with **row-level security** (`supabase/schema.sql`), so a student cannot read others' progress or unlock topics even by editing the page.
+- **Alternatives:** Firebase (similar, but NoSQL rules and Google lock-in); our own server (needs hosting and maintenance); no accounts (progress stays on one device).
+- **Expected result:** accounts are optional: with `settings/config.js` empty the site works as before. The `Keep Supabase awake` workflow stops the free project from pausing. Setup: `docs/ACCOUNTS.md`.
+
+## The `claude.ai` copy
+- **What:** the same single file, published as a Claude artifact.
+- **Why:** inside claude.ai the app can use `window.claude.use(...)`: Claude for the AI helper, and a shared database for teacher locks, with no setup.
+- **Alternatives:** none needed; it is the same build.
+- **Expected result:** every use of `window.claude` handles `null`, so the website and the APK work without it (`docs/AI_AND_VOICE.md`, `docs/LOCKS.md`).

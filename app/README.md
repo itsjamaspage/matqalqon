@@ -1,0 +1,18 @@
+# app/ — what runs in the browser
+
+- `kit.js` the 3D stage (three.js): camera, auto-fit, drawing helpers, drag handles, curve layers.
+- `scenes.js` the 32 scenes, `SC.<key> = {params, play, init, update, read}`.
+- `interact.js` adds drag handles and curve layers to each scene: `ext('<key>', {...})`.
+- `glossary.js` the "?" next to each readout: symbol → name and meaning in uz/ru/en.
+- `app.js` the explorer: topic list, sliders and typed values, missions, teacher locks, presenter mode.
+- `account.js` website accounts (Supabase), only when `settings/config.js` is filled in.
+- `voice.js` voice questions, read-aloud, screenshot paste and drop.
+- `shell.html` markup and CSS of the 3-column explorer.
+- `quiz/template.html` the first version (the quiz game). It is the base page that `build/build_site.py` builds on.
+- `web/` the account pages `login.html` and `admin.html`, and `common.js` which both include.
+
+**Why one folder:** everything here ends up in the built pages. The JS files are joined into one module by `build/build_site.py` (their `import`/`export` lines are removed), so they share one scope.
+
+**Does not belong here:** content (topics, examples, quiz questions → `content/`), build scripts (→ `build/`), settings (→ `settings/`).
+
+After any change here, run `python3 tests/check_site.py` (and `tests/check_accounts.py` for `account.js` or `web/`).

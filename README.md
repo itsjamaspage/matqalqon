@@ -22,20 +22,25 @@ The website has accounts: students sign up and sign in, and their progress follo
 ## Quick start
 
 ```bash
-npm install
+npm ci
 pip install -r requirements.txt && playwright install chromium
-python3 src/more4.py      # verify the maths
-python3 src/build3d.py    # build dist/index.html
-python3 tests/t3.py       # smoke test all scenes
-python3 tests/t12.py      # accounts: sign up, sign in, admin panel (fake Supabase)
+python3 tests/check_maths.py      # verify the maths (160 examples, 225 quiz questions)
+python3 build/build_site.py       # build dist/ (the website)
+python3 tests/check_site.py       # all scenes, handles, sheets in 3 languages, locks
+python3 tests/check_accounts.py   # accounts: sign up, sign in, admin panel (fake Supabase)
 ```
 Open `dist/index.html` in a browser. Use a local server (`python3 -m http.server -d dist`) so `locks.json`, `config.js` and the import map load.
+
+## Layout
+
+`app/` runs in the browser · `content/` the textbook (topics and quiz, with SymPy checks) · `build/` the build scripts · `settings/` the teacher's settings (`locks.json`, `config.js`) · `tests/` the CI checks · `supabase/` the accounts database · `android/` the Android app · `docs/` the documentation. Each folder has a short README; the full picture is in `docs/ARCHITECTURE.md`.
 
 ## Docs
 
 - `docs/PLAN.md`: current status, priorities and the working rules (start here)
 - `CLAUDE.md`: guide for Claude Code
 - `docs/CI.md`: the checks every change must pass before it goes live, and the `main` branch rule
+- `docs/DECISIONS.md`: every tool and service, why we use it, and the alternatives
 - `docs/ACCOUNTS.md` (sign-up, sign-in, admin panel, Supabase setup), `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/LOCKS.md`, `docs/CONTENT.md`, `docs/AI_AND_VOICE.md`, `docs/ANDROID.md`, `docs/ROADMAP.md`
 
 Author: Jamshid Khakimjonov (`itsjamaspage`).
