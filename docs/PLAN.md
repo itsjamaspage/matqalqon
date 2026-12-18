@@ -2,7 +2,7 @@
 
 The single place for "where are we and what's next". Update it in the same pull request as the work it describes.
 
-Last updated: 2026-12-18 (Priority 3: Google and Supabase set up; config.js filled in).
+Last updated: 2026-12-18 (Priority 4 started: the teacher's review of the live site).
 
 ## How we work (the owner's rules)
 
@@ -54,7 +54,7 @@ What was done:
 
 **What the owner does after merging:** nothing in the settings. To change open topics or Supabase keys, edit `settings/locks.json` or `settings/config.js` (they moved from the root).
 
-### Priority 3: Accounts go live. **NOW**
+### Priority 3: Accounts go live. **LIVE; owner checks left**
 Already built and tested against a fake Supabase (`docs/ACCOUNTS.md`, `tests/check_accounts.py`).
 
 **Decision (2026-12-18): Google sign-in only, no passwords.** The owner wanted confirmed email addresses. That needed a mail service with a domain of our own, and daromadchi.uz is not used for this project. Google sign-in gives confirmed addresses with no emails to send at all. Why, and the alternatives: `docs/DECISIONS.md`.
@@ -72,7 +72,29 @@ Already built and tested against a fake Supabase (`docs/ACCOUNTS.md`, `tests/che
 - [ ] End-to-end test on the live site: Google sign-in works on a phone, the profile saves the group, the admin panel lists the student, opening a topic reaches the student live.
 - [ ] To test from a Claude session, the session's network must allow `zjykkrzcqdcxmgnocsfv.supabase.co` (environment settings).
 
-### Priority 4: Later
+### Priority 4: The teacher's review. **NOW**
+The owner showed the live site to the teacher on 2026-12-18. What the teacher asked for, with times in the recording: `docs/TEACHER_REVIEW.md`. The owner asked for this before Priority 3's last checks, which are the owner's own clicks.
+
+Step 1: the layout (this PR)
+- [x] Each topic's plan (reja) from the textbook: 100 subsections with page numbers in `content/topics/plan.py`; shown at the top of Theory and under the selected topic in the list (review #1).
+- [x] The four missions above the readouts (#2).
+- [x] Theory and the other missions open beside the scene on screens wider than 980 px, so the drawing stays visible; phones keep the full-screen sheet (#3).
+- [x] "Mashq" renamed "Amaliy mashq" (#4). Textbook author fixed to S. S. Sadaddinova.
+
+Step 2: topic 1.1 as the model for all topics (this PR too)
+- [x] Type z = a + bi, or drag z (it snaps to tenths); |z|, arg z, z̄, the trigonometric form follow as exact values: √13, π/3 (60°), arctg(2/3) ≈ 33,69° by the textbook's formula (1.2) (#6, #9).
+- [x] 2D first (flat, with integer grid and ticks, like the textbook figure), then a 3D button; the camera moves with it (#7).
+- [x] One step at a time along the plan: 1.1.1 z on the plane (a, b, z̄) → 1.1.2 r and φ → 1.1.4 z·w turns z by θ → 1.1.4 zⁿ (Muavr) → 1.1.5 e^{iφ} (the helix in 3D) (#5).
+- [x] Textbook example 1.1.4 (z = √3 − i = 2(cos 11π/6 + i sin 11π/6)) in "5 examples", with a SymPy check.
+- [ ] Theory per step: each step's own text from the textbook beside the drawing (#5). Typing the modulus and argument directly (#6).
+
+Step 3: the same for the other topics, then
+- [ ] Type your own sequence in 2.1, and your own function wherever a scene has a fixed one (#8).
+- [ ] "Why do we need it?" rewritten short and mathematical, without unverified claims (#10).
+- [ ] Practice by subsection at textbook level, with points (#11); this joins the problem generator below.
+- [ ] A short bonus animation of a real use at the end of each topic (#12).
+
+### Priority 5: Later
 - **Problem generator** (the teacher's top request): 10–20 new, randomised, SymPy-verified practice problems per topic, mixing multiple choice and typed answers. Includes all 10 rows of the integral table (`docs/ROADMAP.md`).
 - Test the APK on a real phone: voice dialog, read-aloud, camera/gallery picker.
 - The teacher checks the history texts (`M(...)` in `content/topics/ch*.py`) against the textbook.

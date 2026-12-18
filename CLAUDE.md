@@ -6,7 +6,7 @@ Read this first. It tells Claude Code what this project is, how it is built, and
 
 ## What this is
 
-MatQalqon is an interactive 3D calculus explorer for first-year cybersecurity students at a university in Tashkent. It follows the Uzbek textbook *Hisob (Calculus)* by Sadaddinova et al. (32 sections, 7 chapters). The teacher projects it in class, and students use it on their phones.
+MatQalqon is an interactive 3D calculus explorer for first-year cybersecurity students at a university in Tashkent. It follows the Uzbek textbook *Hisob (Calculus)* by S. S. Sadaddinova (TATU, 2023) (32 sections, 7 chapters). The teacher projects it in class, and students use it on their phones.
 
 - **Languages:** Uzbek (Latin, default), Russian, English. Every visible string must exist in all three.
 - **Owner / teacher account:** Jamshid Khakimjonov ("Jama"), GitHub `itsjamaspage`.
