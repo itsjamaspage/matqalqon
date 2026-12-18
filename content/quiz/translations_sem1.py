@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Semester I translations. Keys match uz_strings.json. EN decimals: {,} is converted to . by build.
+# Semester I translations. Keys match .build/uz_strings.json (build/extract_quiz_strings.py). EN decimals: {,} is converted to . by build.
 RU = {
 "S1-A12|title": r"Неопределённый интеграл",
 "S1-A12|c0|t": r"Интеграл — обратная операция к производной",

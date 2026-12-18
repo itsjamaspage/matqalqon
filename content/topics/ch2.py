@@ -1,34 +1,6 @@
-from sympy import *
-x, y, z, t, n, k = symbols('x y z t n k', real=True)
-I_ = I
-
-CH = {
- 1: ("Kompleks sonlar", "Комплексные числа", "Complex numbers"),
- 2: ("Differensial hisob", "Дифференциальное исчисление", "Differential calculus"),
- 3: ("Integral hisob", "Интегральное исчисление", "Integral calculus"),
- 4: ("Sonli va funksional qatorlar", "Числовые и функциональные ряды", "Number and function series"),
- 5: ("Ko'p o'zgaruvchili funksiyalar", "Функции многих переменных", "Functions of several variables"),
- 6: ("Ikki va uch karrali integrallar", "Двойные и тройные интегралы", "Double and triple integrals"),
- 7: ("Egri chiziqli va sirt integrallari", "Криволинейные и поверхностные интегралы", "Line and surface integrals"),
-}
-
-TOPICS = []
-def T(**kw): TOPICS.append(kw)
-
-# ---------------- I. Complex numbers ----------------
-T(id='1.1', ch=1, pg=6, les=[], sc='complex', col='#7c5cff',
-  t=("Kompleks son", "Комплексное число", "Complex number"),
-  sub=("Tekislikdagi son va burilish", "Число на плоскости и поворот", "A number on a plane, and a turn"),
-  why=("Kompleks son — tekislikdagi nuqta va shu bilan birga burilish. O'zgaruvchan tok zanjirlari, tovush va radio signallari, Furye almashtirishi (FFT) aynan kompleks sonlarda hisoblanadi. Kiberxavfsizlikda: Wi-Fi va mobil aloqa signallarini tahlil qilish hamda katta sonlarni tez ko'paytirish (FFT) uchun kerak.",
-       "Комплексное число — это точка на плоскости и одновременно поворот. Цепи переменного тока, звук и радиосигналы, преобразование Фурье (FFT) считаются именно в комплексных числах. В кибербезопасности: анализ сигналов Wi-Fi и мобильной связи и быстрое умножение больших чисел (FFT).",
-       "A complex number is a point on a plane and, at the same time, a rotation. AC circuits, sound and radio signals and the Fourier transform (FFT) are all computed with complex numbers. In cybersecurity: analysing Wi-Fi and mobile signals and multiplying huge numbers fast (FFT)."),
-  th=[(r"Algebraik shakl: $z=a+bi$, bunda $i^2=-1$; $a=\mathrm{Re}\,z$, $b=\mathrm{Im}\,z$.", r"Алгебраическая форма: $z=a+bi$, где $i^2=-1$; $a=\mathrm{Re}\,z$, $b=\mathrm{Im}\,z$.", r"Algebraic form: $z=a+bi$ with $i^2=-1$; $a=\mathrm{Re}\,z$, $b=\mathrm{Im}\,z$."),
-      (r"Modul va argument: $|z|=r=\sqrt{a^2+b^2}$, $\tan\varphi=\dfrac{b}{a}$.", r"Модуль и аргумент: $|z|=r=\sqrt{a^2+b^2}$, $\tan\varphi=\dfrac{b}{a}$.", r"Modulus and argument: $|z|=r=\sqrt{a^2+b^2}$, $\tan\varphi=\dfrac{b}{a}$."),
-      (r"Trigonometrik va ko'rsatkichli shakl: $z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi}$ (Eyler formulasi).", r"Тригонометрическая и показательная форма: $z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi}$ (формула Эйлера).", r"Trigonometric and exponential form: $z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi}$ (Euler's formula)."),
-      (r"Ko'paytirishda modullar ko'paytiriladi, argumentlar qo'shiladi. Muavr formulasi: $z^n=r^n(\cos n\varphi+i\sin n\varphi)$.", r"При умножении модули перемножаются, аргументы складываются. Формула Муавра: $z^n=r^n(\cos n\varphi+i\sin n\varphi)$.", r"When multiplying, moduli multiply and arguments add. De Moivre: $z^n=r^n(\cos n\varphi+i\sin n\varphi)$.")],
-  ex=[dict(q=r"$(2+3i)(1-i)$", s=[r"$=2-2i+3i-3i^2$", r"$i^2=-1\Rightarrow -3i^2=3$", r"$=2+3+i$"], a=r"$5+i$", chk=lambda: expand((2+3*I)*(1-I)) == 5+I),
-      dict(q=(r"$z=3+4i$: $|z|$ va $\arg z$", r"$z=3+4i$: $|z|$ и $\arg z$", r"$z=3+4i$: $|z|$ and $\arg z$"), s=[r"$|z|=\sqrt{3^2+4^2}=\sqrt{25}$", r"$\tan\varphi=\frac43$"], a=r"$|z|=5,\ \varphi=\arctan\frac43\approx 53{,}13^\circ$", chk=lambda: Abs(3+4*I) == 5 and abs(float(atan(Rational(4,3))*180/pi) - 53.13) < 0.01),
-      dict(q=r"$(1+i)^8$", s=[r"$1+i=\sqrt2\,e^{i\pi/4}$", r"$(1+i)^8=(\sqrt2)^8 e^{i\cdot 8\pi/4}=16e^{2\pi i}$", r"$e^{2\pi i}=1$"], a=r"$16$", chk=lambda: expand((1+I)**8) == 16)])
+# Chapter 2. Each topic is T(...) (title, why, theory, 3 worked examples) followed by
+# M(...) (history, 4 real-life uses, 2 more worked examples). Every example has a SymPy chk.
+from ._base import *   # SymPy, the symbols x, y, z, t, n, k, r_, th_, ph_, and T() / M()
 
 # ---------------- II. Differential calculus ----------------
 T(id='2.1', ch=2, pg=22, les=[], sc='seq', col='#1aa58b',
@@ -45,6 +17,16 @@ T(id='2.1', ch=2, pg=22, les=[], sc='seq', col='#1aa58b',
       dict(q=r"$\lim\limits_{x\to2}\dfrac{x^2-4}{x-2}$", s=[r"$\frac00$", r"$\dfrac{(x-2)(x+2)}{x-2}=x+2$", r"$x\to2:\ 2+2$"], a=r"$4$", chk=lambda: limit((x**2-4)/(x-2), x, 2) == 4),
       dict(q=r"$\lim\limits_{n\to\infty}\left(\sqrt{n^2+n}-n\right)$", s=[r"$=\dfrac{(\sqrt{n^2+n}-n)(\sqrt{n^2+n}+n)}{\sqrt{n^2+n}+n}=\dfrac{n}{\sqrt{n^2+n}+n}$", r"$=\dfrac{1}{\sqrt{1+\frac1n}+1}\to\dfrac1{1+1}$"], a=r"$\dfrac12$", chk=lambda: limit(sqrt(n**2+n)-n, n, oo) == Rational(1,2))])
 
+M('2.1', ("Limit g'oyasi qadimda paydo bo'lgan: Arximed doira yuzini ko'pburchaklar bilan yaqinlashtirgan. XVII asrda Nyuton va Leybnits «cheksiz kichik» miqdorlardan foydalanishgan, lekin ular aniq ta'riflanmagan edi. Hisobni qat'iy asosga qo'yish uchun Koshi (1821) limit ta'rifini berdi, Veyershtrass (1860-yillar) uni hozirgi $\\varepsilon$–$\\delta$ ko'rinishiga keltirdi.",
+           "Идея предела появилась ещё в древности: Архимед приближал площадь круга многоугольниками. В XVII веке Ньютон и Лейбниц использовали «бесконечно малые», но точного определения не было. Чтобы поставить анализ на строгую основу, Коши (1821) дал определение предела, а Вейерштрасс (1860-е) привёл его к нынешнему виду $\\varepsilon$–$\\delta$.",
+           "The idea is ancient: Archimedes approximated the area of a circle with polygons. In the 17th century Newton and Leibniz used 'infinitely small' quantities without a precise definition. To put calculus on solid ground, Cauchy (1821) defined the limit and Weierstrass (1860s) gave it today's $\\varepsilon$–$\\delta$ form."),
+  [("Kompyuterda ildiz, logarifm va sinusni taqribiy hisoblash", "Приближённое вычисление корней, логарифмов и синусов в компьютере", "Computing roots, logarithms and sines approximately in a computer"),
+   ("Iteratsion algoritmlar qachon to'xtashini aniqlash", "Когда останавливать итерационный алгоритм", "Deciding when an iterative algorithm can stop"),
+   ("Moliya: murakkab foizning chegaraviy qiymati", "Финансы: предельное значение сложных процентов", "Finance: the limiting value of compound interest"),
+   ("Fizika va muhandislikda barqaror holatni topish", "Нахождение установившегося режима в физике и технике", "Finding steady states in physics and engineering")],
+  [dict(q=r"$\lim\limits_{x\to\infty}\dfrac{2x^2-3}{5x^2+x}$", s=[r"$=\lim\dfrac{2-\frac{3}{x^2}}{5+\frac1x}$"], a=r"$\dfrac25$", chk=lambda: limit((2*x**2-3)/(5*x**2+x), x, oo) == Rational(2,5)),
+   dict(q=r"$\lim\limits_{x\to3}\dfrac{x^2-9}{x^2-x-6}$", s=[r"$\frac00$", r"$=\dfrac{(x-3)(x+3)}{(x-3)(x+2)}=\dfrac{x+3}{x+2}$", r"$x\to3:\ \dfrac{6}{5}$"], a=r"$\dfrac65$", chk=lambda: limit((x**2-9)/(x**2-x-6), x, 3) == Rational(6,5))])
+
 T(id='2.2', ch=2, pg=40, les=[], sc='remark', col='#1aa58b',
   t=("Ajoyib limitlar", "Замечательные пределы", "Remarkable limits"),
   sub=(r"sin x / x va e soni", r"sin x / x и число e", r"sin x / x and the number e"),
@@ -58,6 +40,16 @@ T(id='2.2', ch=2, pg=40, les=[], sc='remark', col='#1aa58b',
   ex=[dict(q=r"$\lim\limits_{x\to0}\dfrac{\sin5x}{x}$", s=[r"$=\lim 5\cdot\dfrac{\sin5x}{5x}$", r"$\dfrac{\sin5x}{5x}\to1$"], a=r"$5$", chk=lambda: limit(sin(5*x)/x, x, 0) == 5),
       dict(q=r"$\lim\limits_{x\to\infty}\left(1+\dfrac2x\right)^x$", s=[r"$=\lim\left[\left(1+\dfrac2x\right)^{x/2}\right]^2$", r"$\left(1+\dfrac2x\right)^{x/2}\to e$"], a=r"$e^2$", chk=lambda: limit((1+2/x)**x, x, oo) == exp(2)),
       dict(q=r"$\lim\limits_{x\to0}\dfrac{1-\cos x}{x^2}$", s=[r"$1-\cos x=2\sin^2\frac x2$", r"$=\lim\dfrac{2\sin^2\frac x2}{x^2}=\dfrac12\lim\left(\dfrac{\sin\frac x2}{\frac x2}\right)^2$"], a=r"$\dfrac12$", chk=lambda: limit((1-cos(x))/x**2, x, 0) == Rational(1,2))])
+
+M('2.2', ("$e$ sonini 1683 yilda Yakob Bernulli murakkab foizni o'rganayotganda topdi: foiz tobora tez-tez qo'shilsa, $(1+\\frac1n)^n$ qayerga intiladi? Eyler bu songa $e$ nomini berdi (1730-yillar). $\\frac{\\sin x}{x}\\to1$ limiti esa sinus hosilasini topish uchun kerak bo'ldi — usiz $(\\sin x)'=\\cos x$ ni isbotlab bo'lmaydi.",
+           "Число $e$ нашёл Якоб Бернулли в 1683 году, изучая сложные проценты: к чему стремится $(1+\\frac1n)^n$, если проценты начислять всё чаще? Эйлер дал этому числу имя $e$ (1730-е годы). Предел $\\frac{\\sin x}{x}\\to1$ понадобился, чтобы найти производную синуса — без него не доказать $(\\sin x)'=\\cos x$.",
+           "Jacob Bernoulli found $e$ in 1683 while studying compound interest: where does $(1+\\frac1n)^n$ go if interest is added more and more often? Euler gave the number its name $e$ (1730s). The limit $\\frac{\\sin x}{x}\\to1$ was needed to find the derivative of sine; without it you cannot prove $(\\sin x)'=\\cos x$."),
+  [("Bank: uzluksiz murakkab foiz", "Банк: непрерывные сложные проценты", "Banking: continuously compounded interest"),
+   ("Aholining o'sishi, radioaktiv yemirilish, dori organizmdan chiqishi", "Рост населения, радиоактивный распад, выведение лекарства", "Population growth, radioactive decay, how a drug leaves the body"),
+   ("Mayatnik va muhandislikda kichik burchak: $\\sin x\\approx x$", "Маятник и малые углы в технике: $\\sin x\\approx x$", "Pendulums and small angles in engineering: $\\sin x\\approx x$"),
+   ("Axborot nazariyasi va entropiya (natural logarifm)", "Теория информации и энтропия (натуральный логарифм)", "Information theory and entropy (natural logarithm)")],
+  [dict(q=r"$\lim\limits_{x\to0}\dfrac{\sin3x}{\sin7x}$", s=[r"$=\lim\dfrac{\frac{\sin3x}{3x}\cdot3x}{\frac{\sin7x}{7x}\cdot7x}=\dfrac{3x}{7x}$"], a=r"$\dfrac37$", chk=lambda: limit(sin(3*x)/sin(7*x), x, 0) == Rational(3,7)),
+   dict(q=r"$\lim\limits_{x\to\infty}\left(1-\dfrac3x\right)^x$", s=[r"$=\lim\left[\left(1+\dfrac{-3}{x}\right)^{x/(-3)}\right]^{-3}$", r"$\to e^{-3}$"], a=r"$e^{-3}$", chk=lambda: limit((1-3/x)**x, x, oo) == exp(-3))])
 
 T(id='2.3', ch=2, pg=45, les=[], sc='infsmall', col='#1aa58b',
   t=("Cheksiz kichik va cheksiz katta funksiyalar", "Бесконечно малые и бесконечно большие", "Infinitesimals and infinitely large functions"),
@@ -73,6 +65,16 @@ T(id='2.3', ch=2, pg=45, les=[], sc='infsmall', col='#1aa58b',
       dict(q=r"$\lim\limits_{x\to0}\dfrac{\ln(1+4x)}{e^{2x}-1}$", s=[r"$\ln(1+4x)\sim4x,\ e^{2x}-1\sim2x$", r"$=\dfrac{4x}{2x}$"], a=r"$2$", chk=lambda: limit(log(1+4*x)/(exp(2*x)-1), x, 0) == 2),
       dict(q=r"$\lim\limits_{x\to0}\dfrac{1-\cos2x}{x^2}$", s=[r"$1-\cos2x\sim\dfrac{(2x)^2}{2}=2x^2$", r"$=\dfrac{2x^2}{x^2}$"], a=r"$2$", chk=lambda: limit((1-cos(2*x))/x**2, x, 0) == 2)])
 
+M('2.3', ("Nyuton va Leybnits XVII asrda «cheksiz kichik» miqdorlar bilan hisoblashgan, ammo bu tanqidga uchradi (Berkli 1734 yilda ularni «o'lgan miqdorlarning arvohlari» deb atadi). Koshi ularni nolga intiluvchi o'zgaruvchi deb ta'rifladi. Taqqoslash g'oyasidan Baxman (1894) va Landau O-belgini yaratdi — bugun u algoritmlar tezligini baholashda ishlatiladi.",
+           "Ньютон и Лейбниц в XVII веке считали с «бесконечно малыми», но это критиковали (Беркли в 1734 году назвал их «призраками исчезнувших величин»). Коши определил их как переменные, стремящиеся к нулю. Из идеи сравнения Бахман (1894) и Ландау создали O-нотацию — сегодня ею оценивают скорость алгоритмов.",
+           "Newton and Leibniz computed with 'infinitely small' quantities in the 17th century, which drew criticism (Berkeley in 1734 called them 'ghosts of departed quantities'). Cauchy defined them as variables tending to zero. From the idea of comparing them, Bachmann (1894) and Landau created big-O notation, used today to rate how fast algorithms are."),
+  [("Algoritm murakkabligi: $O(n)$, $O(n^2)$, $O(2^n)$", "Сложность алгоритмов: $O(n)$, $O(n^2)$, $O(2^n)$", "Algorithm complexity: $O(n)$, $O(n^2)$, $O(2^n)$"),
+   ("Muhandislik hisoblarida tez taqribiy formulalar", "Быстрые приближённые формулы в инженерных расчётах", "Quick approximate formulas in engineering calculations"),
+   ("O'lchash xatolarini baholash", "Оценка погрешностей измерений", "Estimating measurement errors"),
+   ("Fizikada kichik tebranishlar nazariyasi", "Теория малых колебаний в физике", "The theory of small oscillations in physics")],
+  [dict(q=r"$\lim\limits_{x\to0}\dfrac{\arcsin2x}{\tan6x}$", s=[r"$\arcsin2x\sim2x,\ \tan6x\sim6x$", r"$=\dfrac{2x}{6x}$"], a=r"$\dfrac13$", chk=lambda: limit(asin(2*x)/tan(6*x), x, 0) == Rational(1,3)),
+   dict(q=r"$\lim\limits_{x\to0}\dfrac{e^{3x}-1}{\ln(1+x)}$", s=[r"$e^{3x}-1\sim3x,\ \ln(1+x)\sim x$", r"$=\dfrac{3x}{x}$"], a=r"$3$", chk=lambda: limit((exp(3*x)-1)/log(1+x), x, 0) == 3)])
+
 T(id='2.4', ch=2, pg=49, les=[], sc='cont', col='#1aa58b',
   t=("Uzluksizlik va uzilish nuqtalari", "Непрерывность и точки разрыва", "Continuity and discontinuities"),
   sub=("Qalamni ko'tarmasdan chizish", "Нарисовать, не отрывая карандаш", "Drawing without lifting the pencil"),
@@ -86,6 +88,16 @@ T(id='2.4', ch=2, pg=49, les=[], sc='cont', col='#1aa58b',
   ex=[dict(q=r"$f(x)=\dfrac{x^2-1}{x-1},\ x=1$", s=[r"$f(1)$ —", r"$\lim\limits_{x\to1}\dfrac{(x-1)(x+1)}{x-1}=2$"], a=(r"bartaraf qilinadigan uzilish ($f(1)=2$ deb olsak, uzluksiz)", r"устранимый разрыв (если положить $f(1)=2$, будет непрерывна)", r"removable discontinuity (setting $f(1)=2$ makes it continuous)"), chk=lambda: limit((x**2-1)/(x-1), x, 1) == 2),
       dict(q=r"$f(x)=\dfrac{|x|}{x},\ x=0$", s=[r"$f(0-0)=-1$", r"$f(0+0)=1$"], a=(r"I tur uzilish (sakrash 2 ga teng)", r"разрыв I рода (скачок равен 2)", r"jump discontinuity (jump of 2)"), chk=lambda: limit(Abs(x)/x, x, 0, '-') == -1 and limit(Abs(x)/x, x, 0, '+') == 1),
       dict(q=r"$f(x)=\dfrac{1}{x-3},\ x=3$", s=[r"$f(3-0)=-\infty$", r"$f(3+0)=+\infty$"], a=(r"II tur uzilish", r"разрыв II рода", r"discontinuity of the second kind"), chk=lambda: limit(1/(x-3), x, 3, '+') == oo and limit(1/(x-3), x, 3, '-') == -oo)])
+
+M('2.4', ("Uzluksizlikning aniq ta'rifini Bolsano (1817) va Koshi (1821) berdi. Sabab: «agar funksiya ishorasini o'zgartirsa, u nolga aylanadi» degan intuitiv fikrni isbotlash kerak edi — bu oraliq qiymat haqidagi teorema bo'lib, tenglama ildizi borligini ko'rsatadi. Veyershtrass keyinroq hech qayerda hosilasi yo'q uzluksiz funksiya qurib, intuitsiyaga ishonib bo'lmasligini ko'rsatdi.",
+           "Точное определение непрерывности дали Больцано (1817) и Коши (1821). Причина: нужно было доказать интуитивную мысль «если функция меняет знак, она обращается в ноль» — это теорема о промежуточном значении, показывающая, что у уравнения есть корень. Позже Вейерштрасс построил непрерывную функцию без производной нигде и показал, что интуиции доверять нельзя.",
+           "Bolzano (1817) and Cauchy (1821) gave the precise definition of continuity. The reason: they needed to prove the intuitive idea 'if a function changes sign, it must hit zero', the intermediate value theorem, which shows an equation has a root. Later Weierstrass built a continuous function with no derivative anywhere, showing that intuition alone can't be trusted."),
+  [("Tenglama ildizini topish (bo'lish usuli, bisection)", "Поиск корня уравнения (метод деления пополам)", "Finding roots of equations (bisection method)"),
+   ("Raqamli signal: 0/1 sakrashlari, impulslar", "Цифровой сигнал: скачки 0/1, импульсы", "Digital signals: 0/1 jumps and pulses"),
+   ("Narx va tariflardagi keskin sakrashlar (soliq pog'onalari)", "Резкие скачки цен и тарифов (налоговые ступени)", "Sudden jumps in prices and tariffs (tax brackets)"),
+   ("Monitoring: grafikdagi uzilish — nosozlik yoki hujum belgisi", "Мониторинг: разрыв на графике — признак сбоя или атаки", "Monitoring: a break in a graph can mean a failure or an attack")],
+  [dict(q=r"$f(x)=\dfrac{\sin x}{x},\ x=0$", s=[r"$f(0)$ —", r"$\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$"], a=(r"bartaraf qilinadigan uzilish ($f(0)=1$ desak, uzluksiz)", r"устранимый разрыв (если положить $f(0)=1$, непрерывна)", r"removable discontinuity (setting $f(0)=1$ makes it continuous)"), chk=lambda: limit(sin(x)/x, x, 0) == 1),
+   dict(q=r"$f(x)=\begin{cases}x+1,&x<2\\x^2,&x\ge2\end{cases}$", s=[r"$f(2-0)=2+1=3$", r"$f(2+0)=2^2=4$"], a=(r"I tur uzilish, sakrash $=1$", r"разрыв I рода, скачок $=1$", r"jump discontinuity, jump $=1$"), chk=lambda: (x+1).subs(x,2) == 3 and (x**2).subs(x,2) == 4)])
 
 T(id='2.5', ch=2, pg=57, les=[], sc='deriv', col='#1aa58b',
   t=("Hosila", "Производная", "The derivative"),
@@ -101,6 +113,16 @@ T(id='2.5', ch=2, pg=57, les=[], sc='deriv', col='#1aa58b',
       dict(q=r"$y=\dfrac{e^{2x}}{x},\ y'=?$", s=[r"$\left(\frac uv\right)'=\dfrac{u'v-uv'}{v^2}$", r"$=\dfrac{2e^{2x}\cdot x-e^{2x}\cdot1}{x^2}$"], a=r"$y'=\dfrac{e^{2x}(2x-1)}{x^2}$", chk=lambda: simplify(diff(exp(2*x)/x, x) - exp(2*x)*(2*x-1)/x**2) == 0),
       dict(q=r"$y=\ln(x^2+1),\ y''=?$", s=[r"$y'=\dfrac{2x}{x^2+1}$", r"$y''=\dfrac{2(x^2+1)-2x\cdot2x}{(x^2+1)^2}$"], a=r"$y''=\dfrac{2(1-x^2)}{(x^2+1)^2}$", chk=lambda: simplify(diff(log(x**2+1), x, 2) - 2*(1-x**2)/(x**2+1)**2) == 0)])
 
+M('2.5', ("Hosilani 1660–1680-yillarda Nyuton («flyuksiya», harakat tezligi uchun) va Leybnits (urinma masalasi uchun, 1684 yilda nashr qilgan) bir-biridan mustaqil yaratdi. Leybnitsning $\\frac{dy}{dx}$ belgisi bugun ham ishlatiladi. Maqsad: jismning har bir paytdagi tezligini va egri chiziqqa urinmani topish edi.",
+           "Производную в 1660–1680-е годы независимо создали Ньютон («флюксия», для скорости движения) и Лейбниц (для задачи о касательной, опубликовал в 1684 году). Обозначение Лейбница $\\frac{dy}{dx}$ используется до сих пор. Цель: найти скорость тела в каждый момент и касательную к кривой.",
+           "Newton ('fluxions', for the speed of motion) and Leibniz (for the tangent problem, published 1684) created the derivative independently in the 1660s–1680s. Leibniz's notation $\\frac{dy}{dx}$ is still used today. The goal was to find a body's speed at each instant and the tangent to a curve."),
+  [("Fizika: tezlik va tezlanish", "Физика: скорость и ускорение", "Physics: velocity and acceleration"),
+   ("Iqtisod: marjinal xarajat va daromad", "Экономика: предельные издержки и доход", "Economics: marginal cost and revenue"),
+   ("Sun'iy intellekt: neyron tarmoqni gradient bilan o'qitish", "ИИ: обучение нейросети по градиенту", "AI: training neural networks with gradients"),
+   ("Monitoring: trafik yoki yuklama o'sish sur'ati", "Мониторинг: скорость роста трафика или нагрузки", "Monitoring: how fast traffic or load is growing")],
+  [dict(q=r"$y=\sin(x^2),\ y'=?$", s=[r"$(f(g))'=f'(g)\,g'$", r"$=\cos(x^2)\cdot2x$"], a=r"$y'=2x\cos(x^2)$", chk=lambda: simplify(diff(sin(x**2), x) - 2*x*cos(x**2)) == 0),
+   dict(q=(r"$s(t)=t^3+2t$ (m). $t=2$ s dagi tezlik?", r"$s(t)=t^3+2t$ (м). Скорость при $t=2$ с?", r"$s(t)=t^3+2t$ (m). Speed at $t=2$ s?"), s=[r"$v=s'(t)=3t^2+2$", r"$v(2)=12+2$"], a=r"$14$ m/s", chk=lambda: diff(t**3+2*t, t).subs(t,2) == 14)])
+
 T(id='2.6', ch=2, pg=80, les=[], sc='lagrange', col='#1aa58b',
   t=("Differensial. Roll, Lagranj, Koshi teoremalari", "Дифференциал. Теоремы Ролля, Лагранжа, Коши", "The differential. Rolle, Lagrange, Cauchy"),
   sub=("Taqribiy hisob va o'rta tezlik", "Приближённый расчёт и средняя скорость", "Approximation and average speed"),
@@ -114,6 +136,16 @@ T(id='2.6', ch=2, pg=80, les=[], sc='lagrange', col='#1aa58b',
   ex=[dict(q=r"$\sqrt{4{,}02}\approx\ ?$", s=[r"$f=\sqrt x,\ x=4,\ dx=0{,}02$", r"$dy=\dfrac{1}{2\sqrt x}dx=\dfrac{0{,}02}{4}=0{,}005$", r"$\sqrt{4{,}02}\approx2+0{,}005$"], a=r"$\approx2{,}005$", chk=lambda: abs(float(sqrt(Rational(402,100))) - 2.005) < 1e-4),
       dict(q=(r"$f=x^2,\ [1;3]$ — Lagranj teoremasidagi $c$", r"$f=x^2,\ [1;3]$ — точка $c$ из теоремы Лагранжа", r"$f=x^2,\ [1;3]$: the point $c$ in Lagrange's theorem"), s=[r"$\dfrac{f(3)-f(1)}{3-1}=\dfrac{9-1}{2}=4$", r"$f'(c)=2c=4$"], a=r"$c=2$", chk=lambda: solve(Eq(2*x, Rational(9-1,2)), x) == [2]),
       dict(q=(r"$f=x^2-4x+3,\ [1;3]$ — Roll teoremasidagi $c$", r"$f=x^2-4x+3,\ [1;3]$ — точка $c$ из теоремы Ролля", r"$f=x^2-4x+3,\ [1;3]$: the point $c$ in Rolle's theorem"), s=[r"$f(1)=0=f(3)$", r"$f'(c)=2c-4=0$"], a=r"$c=2$", chk=lambda: (x**2-4*x+3).subs(x,1) == 0 == (x**2-4*x+3).subs(x,3) and solve(2*x-4, x) == [2])])
+
+M('2.6', ("$dx$, $dy$ belgilarini Leybnits kiritgan. Roll 1691 yilda ko'phadlar uchun teoremasini isbotladi, Lagranj 1797 yilda o'rta qiymat teoremasini yozdi, Koshi esa 1823 yilda uni umumlashtirdi. Bu teoremalar hosiladan funksiya haqida xulosa chiqarishga, masalan xatoni baholashga imkon berdi.",
+           "Обозначения $dx$, $dy$ ввёл Лейбниц. Ролль в 1691 году доказал свою теорему для многочленов, Лагранж в 1797 году записал теорему о среднем значении, а Коши в 1823 году обобщил её. Эти теоремы позволили делать выводы о функции по её производной, например оценивать погрешность.",
+           "Leibniz introduced the symbols $dx$ and $dy$. Rolle proved his theorem for polynomials in 1691, Lagrange stated the mean value theorem in 1797, and Cauchy generalised it in 1823. These theorems let you draw conclusions about a function from its derivative, for example to bound an error."),
+  [("Kalkulyatorsiz taqribiy hisob: $\\sqrt{4{,}02}$, $1{,}01^{10}$", "Приближённый расчёт без калькулятора: $\\sqrt{4{,}02}$, $1{,}01^{10}$", "Approximation without a calculator: $\\sqrt{4.02}$, $1.01^{10}$"),
+   ("O'lchash va asboblar xatosini baholash", "Оценка погрешности измерений и приборов", "Estimating measurement and instrument error"),
+   ("Yo'ldagi o'rtacha tezlik kameralari", "Камеры средней скорости на дорогах", "Average-speed cameras on roads"),
+   ("Sonli usullarda xatoliklar chegarasi", "Оценки ошибок в численных методах", "Error bounds in numerical methods")],
+  [dict(q=r"$(2{,}01)^3\approx\ ?$", s=[r"$f=x^3,\ x=2,\ dx=0{,}01$", r"$dy=3x^2dx=12\cdot0{,}01=0{,}12$"], a=r"$\approx8{,}12\ \ (2{,}01^3=8{,}120601)$", chk=lambda: Rational(201,100)**3 == Rational(8120601,1000000)),
+   dict(q=(r"$f=\sqrt x,\ [1;4]$ — Lagranj teoremasidagi $c$", r"$f=\sqrt x,\ [1;4]$ — точка $c$ из теоремы Лагранжа", r"$f=\sqrt x,\ [1;4]$: the point $c$ in Lagrange's theorem"), s=[r"$\dfrac{f(4)-f(1)}{4-1}=\dfrac{2-1}{3}=\dfrac13$", r"$f'(c)=\dfrac{1}{2\sqrt c}=\dfrac13\Rightarrow\sqrt c=\dfrac32$"], a=r"$c=\dfrac94$", chk=lambda: solve(Eq(1/(2*sqrt(x)), Rational(1,3)), x) == [Rational(9,4)])])
 
 T(id='2.7', ch=2, pg=90, les=[], sc='lhopital', col='#1aa58b',
   t=("Lopital qoidasi", "Правило Лопиталя", "L'Hôpital's rule"),
@@ -129,6 +161,16 @@ T(id='2.7', ch=2, pg=90, les=[], sc='lhopital', col='#1aa58b',
       dict(q=r"$\lim\limits_{x\to\infty}\dfrac{\ln x}{x}$", s=[r"$\frac\infty\infty\Rightarrow\lim\dfrac{1/x}{1}$"], a=r"$0$", chk=lambda: limit(log(x)/x, x, oo) == 0),
       dict(q=r"$\lim\limits_{x\to\infty}\dfrac{x^2}{e^x}$", s=[r"$\Rightarrow\lim\dfrac{2x}{e^x}$", r"$\Rightarrow\lim\dfrac{2}{e^x}$"], a=r"$0$", chk=lambda: limit(x**2/exp(x), x, oo) == 0)])
 
+M('2.7', ("Qoida 1696 yilda Gilyom de Lopitalning birinchi matematik analiz darsligida chop etilgan, lekin uni aslida uning ustozi Iogann Bernulli topgan — Lopital unga dars uchun pul to'lab, kashfiyotlarini nashr qilish huquqini olgan edi. Maqsad: $\\frac00$ kabi «aniqmas» ifodalar limitini oson topish.",
+           "Правило опубликовано в 1696 году в первом учебнике анализа Гийома де Лопиталя, но на самом деле его открыл его учитель Иоганн Бернулли — Лопиталь платил ему за уроки и получил право публиковать его открытия. Цель: легко находить пределы неопределённостей вида $\\frac00$.",
+           "The rule was published in 1696 in Guillaume de l'Hôpital's first calculus textbook, but it was actually found by his teacher Johann Bernoulli: l'Hôpital paid him for lessons and the right to publish his discoveries. The goal: an easy way to find limits of indeterminate forms like $\\frac00$."),
+  [("Algoritmlarni taqqoslash: qaysi biri tezroq o'sadi", "Сравнение алгоритмов: что растёт быстрее", "Comparing algorithms: which grows faster"),
+   ("Fizika va muhandislikda chegaraviy holatlar", "Предельные случаи в физике и технике", "Limiting cases in physics and engineering"),
+   ("Ehtimollar va statistikada taqsimotlarning «dumlari»", "«Хвосты» распределений в вероятности и статистике", "The tails of distributions in probability and statistics"),
+   ("Kriptografiya: bruteforce $2^n$ va polinomial vaqt", "Криптография: перебор $2^n$ против полиномиального времени", "Cryptography: $2^n$ brute force versus polynomial time")],
+  [dict(q=r"$\lim\limits_{x\to0}\dfrac{x-\sin x}{x^3}$", s=[r"$\frac00\Rightarrow\lim\dfrac{1-\cos x}{3x^2}$", r"$\frac00\Rightarrow\lim\dfrac{\sin x}{6x}=\dfrac16$"], a=r"$\dfrac16$", chk=lambda: limit((x-sin(x))/x**3, x, 0) == Rational(1,6)),
+   dict(q=r"$\lim\limits_{x\to0^+}x\ln x$", s=[r"$0\cdot\infty=\lim\dfrac{\ln x}{1/x}$", r"$\frac\infty\infty\Rightarrow\lim\dfrac{1/x}{-1/x^2}=\lim(-x)$"], a=r"$0$", chk=lambda: limit(x*log(x), x, 0, '+') == 0)])
+
 T(id='2.8', ch=2, pg=94, les=[], sc='study', col='#1aa58b',
   t=("Funksiyani hosila yordamida tekshirish", "Исследование функции с помощью производной", "Studying a function with derivatives"),
   sub=("O'sish, ekstremum, qavariqlik", "Рост, экстремум, выпуклость", "Growth, extrema, concavity"),
@@ -143,6 +185,16 @@ T(id='2.8', ch=2, pg=94, les=[], sc='study', col='#1aa58b',
       dict(q=(r"$f=x^3-3x$ ning $[0;2]$ dagi eng katta va eng kichik qiymati", r"Наибольшее и наименьшее значение $f=x^3-3x$ на $[0;2]$", r"Largest and smallest value of $f=x^3-3x$ on $[0;2]$"), s=[r"$x=1\in[0;2]$: $f(1)=-2$", r"$f(0)=0,\ f(2)=8-6=2$"], a=r"$\max=2\ (x=2),\ \min=-2\ (x=1)$", chk=lambda: [(x**3-3*x).subs(x,v) for v in (0,1,2)] == [0,-2,2]),
       dict(q=(r"$f=\dfrac{x^2}{x-1}$: asimptotalar", r"$f=\dfrac{x^2}{x-1}$: асимптоты", r"$f=\dfrac{x^2}{x-1}$: asymptotes"), s=[r"$x\to1:\ f\to\infty\Rightarrow x=1$", r"$k=\lim\dfrac{x}{x-1}=1,\ b=\lim\left(\dfrac{x^2}{x-1}-x\right)=\lim\dfrac{x}{x-1}=1$"], a=r"$x=1,\ \ y=x+1$", chk=lambda: limit(x**2/(x-1)/x, x, oo) == 1 and limit(x**2/(x-1)-x, x, oo) == 1)])
 
+M('2.8', ("Eng katta va eng kichik qiymatni topish usulini Ferma 1630-yillarda, hosila rasmiy paydo bo'lishidan oldin topgan. Nyuton va Leybnits hosila bilan buni umumiy usulga aylantirishdi. Sabab: optika, mexanika va astronomiyada eng qisqa yo'l, eng katta masofa kabi masalalar.",
+           "Способ находить наибольшее и наименьшее значения Ферма нашёл в 1630-х годах, ещё до появления производной. Ньютон и Лейбниц с помощью производной превратили его в общий метод. Причина — задачи оптики, механики и астрономии: кратчайший путь, наибольшее расстояние и т. п.",
+           "Fermat found a way to locate maxima and minima in the 1630s, before the derivative formally existed. Newton and Leibniz turned it into a general method with the derivative. The reason: problems in optics, mechanics and astronomy, such as the shortest path or greatest distance."),
+  [("Biznes: eng katta foyda, eng kam xarajat", "Бизнес: наибольшая прибыль, наименьшие затраты", "Business: maximum profit, minimum cost"),
+   ("Muhandislik: eng kam material bilan eng mustahkam konstruksiya", "Инженерия: наиболее прочная конструкция из наименьшего материала", "Engineering: the strongest structure from the least material"),
+   ("Grafiklarni tahlil qilish: o'sish, cho'qqi, burilish", "Анализ графиков: рост, пики, перегибы", "Reading graphs: growth, peaks, turning points"),
+   ("Xavfsizlik va tezlik o'rtasidagi eng yaxshi muvozanat", "Лучший баланс между безопасностью и скоростью", "The best balance between security and speed")],
+  [dict(q=(r"$f=xe^{-x}$: ekstremum", r"$f=xe^{-x}$: экстремум", r"$f=xe^{-x}$: extremum"), s=[r"$f'=e^{-x}-xe^{-x}=e^{-x}(1-x)=0\Rightarrow x=1$", r"$f'$: $+\to-$"], a=r"$\max f(1)=\dfrac1e$", chk=lambda: solve(diff(x*exp(-x), x), x) == [1] and (x*exp(-x)).subs(x,1) == exp(-1)),
+   dict(q=(r"$f=x^4-2x^2$: egilish nuqtalari", r"$f=x^4-2x^2$: точки перегиба", r"$f=x^4-2x^2$: inflection points"), s=[r"$f'=4x^3-4x,\ f''=12x^2-4$", r"$12x^2-4=0\Rightarrow x^2=\dfrac13$"], a=r"$x=\pm\dfrac{1}{\sqrt3}$", chk=lambda: set(solve(diff(x**4-2*x**2, x, 2), x)) == {1/sqrt(3), -1/sqrt(3)})])
+
 T(id='2.9', ch=2, pg=118, les=[], sc='interp', col='#1aa58b',
   t=("Lagranj interpolyatsion formulasi", "Интерполяционная формула Лагранжа", "Lagrange interpolation"),
   sub=("Nuqtalardan egri chiziq", "Кривая через точки", "A curve through points"),
@@ -156,3 +208,13 @@ T(id='2.9', ch=2, pg=118, les=[], sc='interp', col='#1aa58b',
   ex=[dict(q=r"$(0;1),\ (1;3),\ (2;7)$", s=[r"$L=1\cdot\frac{(x-1)(x-2)}{2}+3\cdot\frac{x(x-2)}{-1}+7\cdot\frac{x(x-1)}{2}$", r"$=\frac{x^2-3x+2}{2}-3x^2+6x+\frac{7x^2-7x}{2}$"], a=r"$L(x)=x^2+x+1$", chk=lambda: expand(interpolate([(0,1),(1,3),(2,7)], x)) == x**2+x+1),
       dict(q=r"$(1;2),\ (3;8):\ L(2)=?$", s=[r"$L=2\cdot\frac{x-3}{-2}+8\cdot\frac{x-1}{2}=3x-1$"], a=r"$L(2)=5$", chk=lambda: interpolate([(1,2),(3,8)], x).subs(x,2) == 5),
       dict(q=(r"Shamir: ulushlar $(1;5),(2;8),(3;13)$. Sir $L(0)=?$", r"Шамир: доли $(1;5),(2;8),(3;13)$. Секрет $L(0)=?$", r"Shamir: shares $(1;5),(2;8),(3;13)$. Secret $L(0)=?$"), s=[r"$L(0)=5\frac{(0-2)(0-3)}{(1-2)(1-3)}+8\frac{(0-1)(0-3)}{(2-1)(2-3)}+13\frac{(0-1)(0-2)}{(3-1)(3-2)}$", r"$=15-24+13$"], a=r"$4$", chk=lambda: interpolate([(1,5),(2,8),(3,13)], x).subs(x,0) == 4)])
+
+M('2.9', ("Formulani Lagranj 1795 yilda nashr qilgan (undan oldin Uoring 1779 va Eyler topgan). Astronomlar jadvallardagi o'lchovlar orasidagi qiymatlarni topishi kerak edi. 1979 yilda Adi Shamir shu formulaga asoslanib sirni bir necha kishi orasida bo'lish sxemasini yaratdi.",
+           "Формулу опубликовал Лагранж в 1795 году (до него её нашли Уоринг в 1779 году и Эйлер). Астрономам нужно было находить значения между измерениями в таблицах. В 1979 году Ади Шамир на основе этой формулы создал схему разделения секрета между несколькими людьми.",
+           "Lagrange published the formula in 1795 (Waring in 1779 and Euler had found it earlier). Astronomers needed values between the measurements in their tables. In 1979 Adi Shamir built a scheme for splitting a secret among several people on this formula."),
+  [("Shamir sirni bo'lish sxemasi (kalitlarni xavfsiz saqlash)", "Схема разделения секрета Шамира (безопасное хранение ключей)", "Shamir's secret sharing (storing keys safely)"),
+   ("Yetishmayotgan ma'lumotni to'ldirish (sensorlar, ob-havo)", "Заполнение пропусков в данных (датчики, погода)", "Filling gaps in data (sensors, weather)"),
+   ("Kompyuter grafikasi va animatsiyada silliq egri chiziqlar", "Гладкие кривые в графике и анимации", "Smooth curves in graphics and animation"),
+   ("Xatolarni tuzatuvchi kodlar (Rid–Solomon: QR-kod, disklar)", "Коды с исправлением ошибок (Рида–Соломона: QR-коды, диски)", "Error-correcting codes (Reed–Solomon: QR codes, discs)")],
+  [dict(q=r"$(-1;2),\ (0;1),\ (1;2)$", s=[r"$L=2\cdot\frac{x(x-1)}{2}+1\cdot\frac{(x+1)(x-1)}{-1}+2\cdot\frac{(x+1)x}{2}$", r"$=x^2-x-x^2+1+x^2+x$"], a=r"$L(x)=x^2+1$", chk=lambda: expand(interpolate([(-1,2),(0,1),(1,2)], x)) == x**2+1),
+   dict(q=(r"Shamir (2 ulush): $(1;7),\ (2;10)$. Sir?", r"Шамир (2 доли): $(1;7),\ (2;10)$. Секрет?", r"Shamir (2 shares): $(1;7),\ (2;10)$. Secret?"), s=[r"$L(x)=7\frac{x-2}{-1}+10\frac{x-1}{1}=3x+4$", r"$L(0)=4$"], a=r"$4$", chk=lambda: interpolate([(1,7),(2,10)], x).subs(x,0) == 4)])

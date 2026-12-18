@@ -1,7 +1,14 @@
-# Offline Android copy: local fonts, local KaTeX, three.js bundled into a classic script (WebView file:// cannot load ES modules)
+# Offline Android copy: local fonts, local KaTeX, three.js bundled into a classic script (WebView file:// cannot load ES modules).
+# Reads dist/ (run build/build_site.py first) and node_modules/ (npm ci); writes android/app/src/main/assets/www/.
+# www/ is generated, not committed: the Build APK workflow runs both builds before Gradle.
 import re, os, shutil, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.join(ROOT, '.build')
 WWW = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'www'); NM = os.path.join(ROOT, 'node_modules')
+# KaTeX: the same version the website loads from cdnjs (0.16.9, pinned in package.json)
+KX = os.path.join(NM, 'katex', 'dist')
+for f in ('katex.min.js', 'katex.min.css', 'contrib/auto-render.min.js'):
+    os.makedirs(os.path.dirname(f'{WWW}/katex/{f}'), exist_ok=True); shutil.copy(f'{KX}/{f}', f'{WWW}/katex/{f}')
+shutil.copytree(f'{KX}/fonts', f'{WWW}/katex/fonts', dirs_exist_ok=True)
 # fonts
 os.makedirs(WWW + '/fonts', exist_ok=True)
 faces = []
@@ -29,5 +36,5 @@ def page(name):
 
 for name in ('index.html', 'login.html', 'admin.html'):
     page(name)
-shutil.copy(os.path.join(ROOT, 'config.js'), WWW + '/config.js')
+shutil.copy(os.path.join(ROOT, 'settings', 'config.js'), WWW + '/config.js')
 print('fonts', len(faces))

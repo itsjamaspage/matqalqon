@@ -1,7 +1,8 @@
-import json,sys,copy,re
-sys.path.insert(0,'.')
-from content import LESSONS
-from content2 import ADD
+# For translators: writes every Uzbek quiz string with its key to .build/uz_strings.json.
+# The keys are the ones content/quiz/translations_*.py use. Not part of the normal build.
+import json,sys,copy,re,os
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,ROOT)
+from content.quiz import LESSONS, ADD
 def fix(v): return v.replace('\\"','"')
 def pure_math(s): return re.fullmatch(r'\s*\$[^$]*\$\s*', s) is not None
 out={}
@@ -20,5 +21,6 @@ for L in LESSONS:
                 for j,o in enumerate(q['o']):
                     if not pure_math(o): out[f"{k}|{grp}{i}|o{j}"]=o
 out={k:fix(v) for k,v in out.items()}
-json.dump(out,open('uz_strings.json','w'),ensure_ascii=False,indent=0)
+os.makedirs(os.path.join(ROOT,'.build'),exist_ok=True)
+json.dump(out,open(os.path.join(ROOT,'.build','uz_strings.json'),'w'),ensure_ascii=False,indent=0)
 print(len(out), sum(len(v) for v in out.values()))

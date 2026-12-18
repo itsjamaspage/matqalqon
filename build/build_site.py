@@ -1,11 +1,14 @@
-import json, re, sys, os, io, contextlib
+# Builds the website into dist/: index.html (one self-contained file), login.html, admin.html,
+# plus copies of settings/config.js and settings/locks.json. build/build_android.py starts from dist/.
+#   content/topics  -> TOPICS (32 topics with examples, history, uses)   content/quiz -> DATA_ALL
+#   app/quiz/template.html is the base page; app/shell.html replaces its home screen;
+#   app/*.js are joined into one <script type="module"> (see docs/ARCHITECTURE.md).
+import json, re, sys, os, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE); LEGACY = os.path.join(HERE, 'legacy')
-sys.path.insert(0, HERE); sys.path.insert(0, LEGACY)
-os.chdir(LEGACY)
-with contextlib.redirect_stdout(io.StringIO()):
-    import build as OLD            # builds lesson data for uz/ru/en (DATA_ALL)
-from more4 import TOPICS, CH, MORE
+ROOT = os.path.dirname(HERE); APP = os.path.join(ROOT, 'app'); DIST = os.path.join(ROOT, 'dist')
+sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
+import quiz_data as OLD        # quiz lessons for uz/ru/en (DATA_ALL)
+from content.topics import TOPICS, CH, MORE
 L3 = ('uz', 'ru', 'en')
 SUPA_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm'   # keep in step with package.json
 SUPA = '"@supabase/supabase-js":"' + SUPA_URL + '"'
@@ -27,7 +30,7 @@ for t in TOPICS:
 chs = {k: dict(zip(L3, v)) for k, v in CH.items()}
 
 def body(path):
-    s = open(os.path.join(HERE, path)).read()
+    s = open(os.path.join(APP, path)).read()
     s = re.sub(r"^import .*?;\s*$", '', s, flags=re.M)
     s = re.sub(r"^export (const|function|let) ", r"\1 ", s, flags=re.M)
     return s
@@ -37,7 +40,7 @@ mod = ("import * as THREE from 'three';\nimport { OrbitControls } from 'three/ad
 mod = mod.replace('/*TOPICS*/null', json.dumps(out, ensure_ascii=False)).replace('/*CHS*/null', json.dumps(chs, ensure_ascii=False)).replace('/*OPEN*/null', json.dumps([t['id'] for t in out if t['ch'] <= 3]))
 mod = mod.replace('</', '<\\/')
 
-t = open('template.html').read()
+t = open(os.path.join(APP, 'quiz', 'template.html')).read()
 def rep(a, b, cnt=1):
     global t
     n = t.count(a); assert n == cnt, (n, a[:80]); t = t.replace(a, b)
@@ -48,7 +51,7 @@ rep('<title>MatQalqon</title>', '<title>MatQalqon — Hisob 3D</title>\n<script 
 # body: swap the Duolingo header + map for the 3D shell
 t = re.sub(r'<header id="top">.*?</header>', '', t, count=1, flags=re.S)
 mascot = re.search(r'<section class="hero">\s*(<svg.*?</svg>)', t, flags=re.S).group(1)
-t = re.sub(r'<main id="home">.*?</main>', lambda m: open(os.path.join(HERE, 'shell.html')).read() + '<div class="hero hidden">' + mascot + '</div>', t, count=1, flags=re.S)
+t = re.sub(r'<main id="home">.*?</main>', lambda m: open(os.path.join(APP, 'shell.html')).read() + '<div class="hero hidden">' + mascot + '</div>', t, count=1, flags=re.S)
 # script: AI opener usable from the explorer, topic context, home hook, bridge
 rep("""$('aiBtn').onclick = () => {
   $('ai').style.display = 'block'; $('aiQ').value = ''; $('aiMsg').textContent = ''; chatLog = []; $('chat').innerHTML = ''; PHOTO = false;
@@ -68,8 +71,8 @@ rep("  if (!R) return '';\n  const st = R.steps[R.i], L = R.L;",
 rep("  if (DB && UPATH) { const copy", "  if (window.MQB && MQB.onSave) MQB.onSave(S);\n  if (DB && UPATH) { const copy")
 rep('function home(){', 'function home(){ stats(); if (window.MQB && MQB.onHome) MQB.onHome(); }\nfunction homeOld(){')
 rep("'.opt','#ans','.prov a','#aiAsk','#aiQ','.tag','.prb','.cy','.txt'];", "'.opt','#ans','.prov a','#aiAsk','#aiQ','#lesson .tag','.prb','.cy','.txt'];")
-rep(".node.done','.node[data-id$=\"~1\"]','.node[data-id$=\"~2\"]','.node[data-id$=\"~p\"]','.topic h4','#quit','.lp','#aiBtn','.hearts','#go','canvas',",
-    ".node.done','.node[data-id$=\"~1\"]','.node[data-id$=\"~2\"]','.node[data-id$=\"~p\"]','.topic h4','#quit','.lp','#aiBtn','.hearts','#go','#lesson canvas',") if False else None
+# hover tips (TIPSEL): point 'canvas' at the lesson canvas only, not the 3D scene, and give the old
+# home-screen selectors names that match nothing (#nope1-6), since the 3D shell replaced that screen
 t = t.replace("'#go','canvas',", "'#go','#lesson canvas',")
 t = t.replace("'.st:nth-of-type(1)','.st:nth-of-type(2)','.hero svg','.prog','.prac','.unit',", "'#nope1','#nope2','#nope3','#nope4','#nope5','#nope6',")
 rep("async function onPhoto(input){\n  const f = input.files && input.files[0]; input.value = '';\n  if (!f) return;",
@@ -81,19 +84,18 @@ t = t[:i] + "window.MQB = { get LANG(){return LANG}, get T(){return T}, get DATA
 t = t.replace('/*DATA*/null', json.dumps(OLD.ALL, ensure_ascii=False).replace('</', '<\\/'))
 i = t.rindex('</body>')
 t = t[:i] + '<script type="module">\n' + mod + '\n</script>\n' + t[i:]
-os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
-open(os.path.join(ROOT, 'dist', 'index.html'), 'w').write(t)
-print('built index3d.html', len(t), 'topics', len(out))
+os.makedirs(DIST, exist_ok=True)
+open(os.path.join(DIST, 'index.html'), 'w').write(t)
+print('built index.html', len(t), 'topics', len(out))
 
 # account pages (sign up / sign in / profile, admin) and the website settings file
-import shutil
 mini = [dict(id=x['id'], ch=x['ch'], t=x['t']) for x in out]
-common = open(os.path.join(HERE, 'web', 'common.js')).read()
+common = open(os.path.join(APP, 'web', 'common.js')).read()
 for name in ('login.html', 'admin.html'):
-    w = open(os.path.join(HERE, 'web', name)).read()
+    w = open(os.path.join(APP, 'web', name)).read()
     for a, b in (('/*COMMON*/', common), ('/*TOPICS*/null', json.dumps(mini, ensure_ascii=False)), ('/*CHS*/null', json.dumps(chs, ensure_ascii=False)), ('/*SUPA*/', SUPA)):
         w = w.replace(a, b)
-    open(os.path.join(ROOT, 'dist', name), 'w').write(w)
+    open(os.path.join(DIST, name), 'w').write(w)
 for f in ('config.js', 'locks.json'):
-    shutil.copy(os.path.join(ROOT, f), os.path.join(ROOT, 'dist', f))
+    shutil.copy(os.path.join(ROOT, 'settings', f), os.path.join(DIST, f))
 print('built login.html, admin.html')

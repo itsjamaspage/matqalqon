@@ -1,4 +1,4 @@
-// ===== shared by login.html and admin.html (inlined by build3d.py) =====
+// ===== shared by login.html and admin.html (inlined by build/build_site.py) =====
 const CONF = window.MQ_CONFIG || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

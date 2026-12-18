@@ -1,4 +1,6 @@
-from topics1 import *
+# Chapter 3. Each topic is T(...) (title, why, theory, 3 worked examples) followed by
+# M(...) (history, 4 real-life uses, 2 more worked examples). Every example has a SymPy chk.
+from ._base import *   # SymPy, the symbols x, y, z, t, n, k, r_, th_, ph_, and T() / M()
 
 # ---------------- III. Integral calculus ----------------
 T(id='3.1', ch=3, pg=127, les=['S1-A12','S1-A13'], sc='antider', col='#ff8a3d',
@@ -15,6 +17,16 @@ T(id='3.1', ch=3, pg=127, les=['S1-A12','S1-A13'], sc='antider', col='#ff8a3d',
       dict(q=r"$\int x e^{x^2}dx$", s=[r"$t=x^2,\ dt=2x\,dx$", r"$=\frac12\int e^t dt=\frac12e^t+C$"], a=r"$\dfrac12e^{x^2}+C$", chk=lambda: simplify(diff(exp(x**2)/2, x) - x*exp(x**2)) == 0),
       dict(q=r"$\int x\ln x\,dx$", s=[r"$u=\ln x,\ dv=x\,dx\Rightarrow du=\frac{dx}{x},\ v=\frac{x^2}{2}$", r"$=\frac{x^2}{2}\ln x-\int\frac{x^2}{2}\cdot\frac1x dx$"], a=r"$\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+C$", chk=lambda: simplify(diff(x**2/2*log(x)-x**2/4, x) - x*log(x)) == 0)])
 
+M('3.1', ("Integralni Nyuton va Leybnits hosilaning teskarisi sifatida yaratishgan. Leybnits 1675 yilda $\\int$ belgisini kiritgan — bu lotincha summa so'zining cho'zilgan S harfi. Maqsad: tezlikdan bosib o'tilgan yo'lni, o'zgarish sur'atidan umumiy miqdorni tiklash.",
+           "Интеграл Ньютон и Лейбниц создали как обратное к производной. Лейбниц в 1675 году ввёл знак $\\int$ — вытянутую букву S от латинского summa. Цель: по скорости восстановить путь, по скорости изменения — общее количество.",
+           "Newton and Leibniz created the integral as the reverse of the derivative. Leibniz introduced the sign $\\int$ in 1675, a stretched S for the Latin summa. The goal: recover distance from speed, and a total from its rate of change."),
+  [("Fizika: tezlikdan yo'l, kuchdan ish", "Физика: путь по скорости, работа по силе", "Physics: distance from speed, work from force"),
+   ("Iqtisod: marjinal xarajatdan umumiy xarajat", "Экономика: общие затраты по предельным", "Economics: total cost from marginal cost"),
+   ("Muhandislik: differensial tenglamalarni yechish", "Инженерия: решение дифференциальных уравнений", "Engineering: solving differential equations"),
+   ("Tarmoq: trafik tezligidan uzatilgan hajm", "Сети: переданный объём по скорости трафика", "Networks: data volume from traffic speed")],
+  [dict(q=r"$\int\cos3x\,dx$", s=[r"$t=3x,\ dx=\frac{dt}{3}$", r"$=\frac13\int\cos t\,dt$"], a=r"$\dfrac{\sin3x}{3}+C$", chk=lambda: simplify(diff(sin(3*x)/3, x) - cos(3*x)) == 0),
+   dict(q=r"$\int xe^x\,dx$", s=[r"$u=x,\ dv=e^xdx\Rightarrow du=dx,\ v=e^x$", r"$=xe^x-\int e^xdx$"], a=r"$(x-1)e^x+C$", chk=lambda: simplify(diff((x-1)*exp(x), x) - x*exp(x)) == 0)])
+
 T(id='3.2', ch=3, pg=136, les=['S1-A15'], sc='partial', col='#ff8a3d',
   t=("Kasr-ratsional va irratsional funksiyalarni integrallash", "Интегрирование рациональных и иррациональных функций", "Integrating rational and irrational functions"),
   sub=("Murakkab kasrni sodda bo'laklarga", "Сложная дробь — на простые", "A hard fraction into simple pieces"),
@@ -28,6 +40,16 @@ T(id='3.2', ch=3, pg=136, les=['S1-A15'], sc='partial', col='#ff8a3d',
   ex=[dict(q=r"$\int\dfrac{dx}{x^2-1}$", s=[r"$\dfrac{1}{x^2-1}=\dfrac{1/2}{x-1}-\dfrac{1/2}{x+1}$", r"$=\frac12\ln|x-1|-\frac12\ln|x+1|+C$"], a=r"$\dfrac12\ln\left|\dfrac{x-1}{x+1}\right|+C$", chk=lambda: simplify(diff(log((x-1)/(x+1))/2, x) - 1/(x**2-1)) == 0),
       dict(q=r"$\int\dfrac{2x+3}{x^2+3x+2}\,dx$", s=[r"$(x^2+3x+2)'=2x+3$", r"$\int\dfrac{f'}{f}dx=\ln|f|+C$"], a=r"$\ln|x^2+3x+2|+C$", chk=lambda: simplify(diff(log(x**2+3*x+2), x) - (2*x+3)/(x**2+3*x+2)) == 0),
       dict(q=r"$\int\dfrac{dx}{1+\sqrt x}$", s=[r"$\sqrt x=t,\ x=t^2,\ dx=2t\,dt$", r"$=\int\dfrac{2t}{1+t}dt=2\int\left(1-\dfrac{1}{1+t}\right)dt=2t-2\ln(1+t)$"], a=r"$2\sqrt x-2\ln(1+\sqrt x)+C$", chk=lambda: simplify(diff(2*sqrt(x)-2*log(1+sqrt(x)), x) - 1/(1+sqrt(x))) == 0)])
+
+M('3.2', ("Kasrni sodda kasrlarga ajratib integrallash usulini Leybnits va Iogann Bernulli 1702–1703 yillarda ishlab chiqishgan. Ular har qanday ratsional funksiya integrali ko'phad, logarifm va arktangens orqali ifodalanishini ko'rsatishdi.",
+           "Метод интегрирования через разложение на простейшие дроби разработали Лейбниц и Иоганн Бернулли в 1702–1703 годах. Они показали, что интеграл любой рациональной функции выражается через многочлены, логарифмы и арктангенсы.",
+           "Leibniz and Johann Bernoulli developed integration by partial fractions in 1702–1703. They showed that the integral of any rational function can be written with polynomials, logarithms and arctangents."),
+  [("Boshqaruv tizimlari: Laplas almashtirishi", "Системы управления: преобразование Лапласа", "Control systems: the Laplace transform"),
+   ("Elektr zanjirlari: kondensator va g'altak", "Электрические цепи: конденсаторы и катушки", "Electric circuits: capacitors and coils"),
+   ("Kimyo: reaksiya tezligi tenglamalari", "Химия: уравнения скорости реакций", "Chemistry: reaction-rate equations"),
+   ("Navbatlar nazariyasi: server va tarmoq navbatlari", "Теория очередей: очереди серверов и сетей", "Queueing theory: server and network queues")],
+  [dict(q=r"$\int\dfrac{dx}{x(x+1)}$", s=[r"$\dfrac{1}{x(x+1)}=\dfrac1x-\dfrac1{x+1}$", r"$=\ln|x|-\ln|x+1|+C$"], a=r"$\ln\left|\dfrac{x}{x+1}\right|+C$", chk=lambda: simplify(diff(log(x/(x+1)), x) - 1/(x*(x+1))) == 0),
+   dict(q=r"$\int\dfrac{x\,dx}{\sqrt{x+1}}$", s=[r"$t=\sqrt{x+1},\ x=t^2-1,\ dx=2t\,dt$", r"$=\int\dfrac{(t^2-1)2t}{t}dt=2\int(t^2-1)dt=\frac23t^3-2t$"], a=r"$\dfrac23(x+1)^{3/2}-2\sqrt{x+1}+C$", chk=lambda: simplify(diff(Rational(2,3)*(x+1)**Rational(3,2)-2*sqrt(x+1), x) - x/sqrt(x+1)) == 0)])
 
 T(id='3.3', ch=3, pg=144, les=['S1-A14'], sc='trig', col='#ff8a3d',
   t=("Trigonometrik funksiyalarni integrallash", "Интегрирование тригонометрических функций", "Integrating trigonometric functions"),
@@ -43,6 +65,16 @@ T(id='3.3', ch=3, pg=144, les=['S1-A14'], sc='trig', col='#ff8a3d',
       dict(q=r"$\int\sin^3x\,dx$", s=[r"$=\int(1-\cos^2x)\sin x\,dx,\ t=\cos x,\ dt=-\sin x\,dx$", r"$=-\int(1-t^2)dt=-t+\frac{t^3}{3}$"], a=r"$-\cos x+\dfrac{\cos^3x}{3}+C$", chk=lambda: simplify(diff(-cos(x)+cos(x)**3/3, x) - sin(x)**3) == 0),
       dict(q=r"$\int\sin3x\cos x\,dx$", s=[r"$=\frac12\int(\sin4x+\sin2x)\,dx$"], a=r"$-\dfrac{\cos4x}{8}-\dfrac{\cos2x}{4}+C$", chk=lambda: simplify(diff(-cos(4*x)/8-cos(2*x)/4, x) - sin(3*x)*cos(x)) == 0)])
 
+M('3.3', ("Trigonometrik integrallarni XVIII asrda Eyler muntazam o'rgangan. Universal almashtirish $t=\\tan\\frac x2$ Eyler davridan ma'lum, keyinchalik Veyershtrass nomi bilan atala boshlagan. Sabab: astronomiya va to'lqinlar nazariyasida sinus va kosinuslardan integral olish kerak edi.",
+           "Тригонометрические интегралы систематически изучал Эйлер в XVIII веке. Универсальная подстановка $t=\\tan\\frac x2$ известна со времён Эйлера, позже её стали называть подстановкой Вейерштрасса. Причина: в астрономии и теории волн нужно было интегрировать синусы и косинусы.",
+           "Euler studied trigonometric integrals systematically in the 18th century. The universal substitution $t=\\tan\\frac x2$ was known since Euler's time and later named after Weierstrass. The reason: astronomy and wave theory needed integrals of sines and cosines."),
+  [("O'zgaruvchan tokning o'rtacha quvvati", "Средняя мощность переменного тока", "Average power of AC current"),
+   ("Tovush va radio to'lqinlar energiyasi", "Энергия звуковых и радиоволн", "Energy of sound and radio waves"),
+   ("Furye qatorlari koeffitsiyentlarini hisoblash", "Вычисление коэффициентов рядов Фурье", "Computing Fourier series coefficients"),
+   ("Yon kanal hujumlari: quvvat signalini tahlil qilish", "Атаки по побочным каналам: анализ сигнала мощности", "Side-channel attacks: analysing power traces")],
+  [dict(q=r"$\int\cos^2x\,dx$", s=[r"$=\int\dfrac{1+\cos2x}{2}dx$"], a=r"$\dfrac x2+\dfrac{\sin2x}{4}+C$", chk=lambda: simplify(diff(x/2+sin(2*x)/4, x) - cos(x)**2) == 0),
+   dict(q=r"$\int\dfrac{dx}{1+\cos x}$", s=[r"$t=\tan\frac x2:\ 1+\cos x=\dfrac{2}{1+t^2},\ dx=\dfrac{2dt}{1+t^2}$", r"$=\int dt=t$"], a=r"$\tan\dfrac x2+C$", chk=lambda: simplify(diff(tan(x/2), x) - 1/(1+cos(x))) == 0)])
+
 T(id='3.4', ch=3, pg=151, les=['S1-A16'], sc='riemann', col='#ff8a3d',
   t=("Aniq integral va Nyuton–Leybnits formulasi", "Определённый интеграл и формула Ньютона–Лейбница", "Definite integral and Newton–Leibniz"),
   sub=("To'rtburchaklardan aniq yuzaga", "От прямоугольников к точной площади", "From rectangles to the exact area"),
@@ -56,6 +88,16 @@ T(id='3.4', ch=3, pg=151, les=['S1-A16'], sc='riemann', col='#ff8a3d',
   ex=[dict(q=r"$\int_0^2(3x^2+1)\,dx$", s=[r"$=\left[x^3+x\right]_0^2$", r"$=(8+2)-0$"], a=r"$10$", chk=lambda: integrate(3*x**2+1, (x,0,2)) == 10),
       dict(q=r"$\int_0^\pi\sin x\,dx$", s=[r"$=[-\cos x]_0^\pi=-\cos\pi+\cos0$", r"$=1+1$"], a=r"$2$", chk=lambda: integrate(sin(x), (x,0,pi)) == 2),
       dict(q=(r"$f=x^2$ ning $[0;3]$ dagi o'rta qiymati", r"Среднее значение $f=x^2$ на $[0;3]$", r"Average value of $f=x^2$ on $[0;3]$"), s=[r"$\dfrac{1}{3-0}\int_0^3x^2dx=\dfrac13\cdot9$", r"$c^2=3\Rightarrow c=\sqrt3$"], a=r"$3\ \ (c=\sqrt3)$", chk=lambda: integrate(x**2, (x,0,3))/3 == 3)])
+
+M('3.4', ("Yuzani ingichka bo'laklar yig'indisi bilan topish g'oyasi Arximedga (miloddan avvalgi III asr) borib taqaladi — u parabola segmenti yuzini shunday topgan. Nyuton va Leybnits yuza bilan hosila orasidagi bog'lanishni (Nyuton–Leybnits formulasi) kashf qilishdi. Riman 1854 yilda aniq integralning qat'iy ta'rifini berdi.",
+           "Идея находить площадь суммой тонких полосок восходит к Архимеду (III век до н. э.) — так он нашёл площадь параболического сегмента. Ньютон и Лейбниц открыли связь площади с производной (формула Ньютона–Лейбница). Риман в 1854 году дал строгое определение определённого интеграла.",
+           "The idea of finding an area as a sum of thin strips goes back to Archimedes (3rd century BC), who found the area of a parabolic segment this way. Newton and Leibniz discovered the link between area and the derivative (the Newton–Leibniz formula). Riemann gave the rigorous definition of the definite integral in 1854."),
+  [("Yuza, masofa, sarflangan energiya", "Площадь, путь, затраченная энергия", "Area, distance, energy used"),
+   ("Statistika: o'rtacha qiymat va ehtimol", "Статистика: среднее значение и вероятность", "Statistics: averages and probabilities"),
+   ("Kompyuterda sonli integrallash (trapetsiya, Simpson)", "Численное интегрирование (трапеции, Симпсон)", "Numerical integration (trapezoid, Simpson)"),
+   ("Server orqali bir kunda o'tgan trafik hajmi", "Объём трафика через сервер за сутки", "Daily traffic volume through a server")],
+  [dict(q=r"$\int_1^e\dfrac{dx}{x}$", s=[r"$=[\ln x]_1^e=\ln e-\ln1$"], a=r"$1$", chk=lambda: integrate(1/x, (x,1,E)) == 1),
+   dict(q=r"$\int_0^1e^{2x}dx$", s=[r"$=\left[\frac12e^{2x}\right]_0^1=\frac12e^2-\frac12$"], a=r"$\dfrac{e^2-1}{2}\approx3{,}19$", chk=lambda: simplify(integrate(exp(2*x), (x,0,1)) - (exp(2)-1)/2) == 0)])
 
 T(id='3.5', ch=3, pg=157, les=['S1-A17'], sc='improper', col='#ff8a3d',
   t=("Xosmas integrallar", "Несобственные интегралы", "Improper integrals"),
@@ -71,6 +113,16 @@ T(id='3.5', ch=3, pg=157, les=['S1-A17'], sc='improper', col='#ff8a3d',
       dict(q=r"$\int_0^{\infty}e^{-2x}dx$", s=[r"$=\lim\limits_{b\to\infty}\left[-\frac12e^{-2x}\right]_0^b=\lim\left(\frac12-\frac12e^{-2b}\right)$"], a=r"$\dfrac12$", chk=lambda: integrate(exp(-2*x), (x,0,oo)) == Rational(1,2)),
       dict(q=r"$\int_0^1\dfrac{dx}{\sqrt x}$", s=[r"$=\lim\limits_{\varepsilon\to0^+}\left[2\sqrt x\right]_\varepsilon^1=\lim(2-2\sqrt\varepsilon)$"], a=r"$2$", chk=lambda: integrate(1/sqrt(x), (x,0,1)) == 2)])
 
+M('3.5', ("Cheksiz oraliqdagi integrallar XVIII asrda paydo bo'ldi: Eyler 1729–1730 yillarda gamma-funksiyani $\\int_0^\\infty$ ko'rinishida yozgan. Koshi xosmas integrallarni limit orqali aniq ta'rifladi. Laplas va Gauss ehtimollar nazariyasida $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ ni ishlatgan.",
+           "Интегралы по бесконечному промежутку появились в XVIII веке: Эйлер в 1729–1730 годах записал гамма-функцию в виде $\\int_0^\\infty$. Коши строго определил несобственные интегралы через предел. Лаплас и Гаусс использовали $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ в теории вероятностей.",
+           "Integrals over infinite intervals appeared in the 18th century: Euler wrote the gamma function as $\\int_0^\\infty$ in 1729–1730. Cauchy defined improper integrals precisely through limits. Laplace and Gauss used $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ in probability theory."),
+  [("Ehtimollar: normal va eksponensial taqsimot", "Вероятность: нормальное и экспоненциальное распределения", "Probability: normal and exponential distributions"),
+   ("Fizika: radioaktiv yemirilish, zaryadning to'liq energiyasi", "Физика: радиоактивный распад, полная энергия заряда", "Physics: radioactive decay, total energy of a charge"),
+   ("Signal energiyasi va Laplas almashtirishi", "Энергия сигнала и преобразование Лапласа", "Signal energy and the Laplace transform"),
+   ("So'rovlar orasidagi vaqt modeli (DDoS ni aniqlash)", "Модель времени между запросами (обнаружение DDoS)", "Modelling time between requests (DDoS detection)")],
+  [dict(q=r"$\int_1^{\infty}\dfrac{dx}{x}$", s=[r"$=\lim\limits_{b\to\infty}[\ln x]_1^b=\lim\ln b$"], a=(r"$\infty$ — uzoqlashadi", r"$\infty$ — расходится", r"$\infty$: diverges"), chk=lambda: integrate(1/x, (x,1,oo)) == oo),
+   dict(q=r"$\int_0^{\infty}\dfrac{dx}{1+x^2}$", s=[r"$=\lim\limits_{b\to\infty}[\arctan x]_0^b=\dfrac\pi2-0$"], a=r"$\dfrac\pi2$", chk=lambda: integrate(1/(1+x**2), (x,0,oo)) == pi/2)])
+
 T(id='3.6', ch=3, pg=163, les=['S1-A18'], sc='revolve', col='#ff8a3d',
   t=("Aniq integralning tatbiqlari", "Приложения определённого интеграла", "Applications of the definite integral"),
   sub=("Yuza, hajm, yoy uzunligi", "Площадь, объём, длина дуги", "Area, volume, arc length"),
@@ -85,45 +137,12 @@ T(id='3.6', ch=3, pg=163, les=['S1-A18'], sc='revolve', col='#ff8a3d',
       dict(q=(r"$y=\sqrt x,\ 0\le x\le4$ ni $Ox$ atrofida aylantirish: $V$", r"Вращение $y=\sqrt x,\ 0\le x\le4$ вокруг $Ox$: $V$", r"Rotate $y=\sqrt x,\ 0\le x\le4$ about $Ox$: $V$"), s=[r"$V=\pi\int_0^4(\sqrt x)^2dx=\pi\int_0^4x\,dx=\pi\cdot\frac{16}{2}$"], a=r"$8\pi$", chk=lambda: pi*integrate(x, (x,0,4)) == 8*pi),
       dict(q=(r"$y=x^{3/2},\ 0\le x\le4$ yoy uzunligi", r"Длина дуги $y=x^{3/2},\ 0\le x\le4$", r"Arc length of $y=x^{3/2},\ 0\le x\le4$"), s=[r"$y'=\frac32\sqrt x,\ 1+y'^2=1+\frac94x$", r"$L=\int_0^4\sqrt{1+\frac94x}\,dx=\frac{8}{27}\left(1+\frac94x\right)^{3/2}\Big|_0^4$"], a=r"$\dfrac{8}{27}\left(10\sqrt{10}-1\right)\approx9{,}07$", chk=lambda: simplify(integrate(sqrt(1+Rational(9,4)*x), (x,0,4)) - Rational(8,27)*(10*sqrt(10)-1)) == 0)])
 
-# ---------------- IV. Series ----------------
-T(id='4.1', ch=4, pg=184, les=['S2-A13','S2-A14','S2-A15'], sc='series', col='#e5487f',
-  t=("Sonli qatorlar", "Числовые ряды", "Number series"),
-  sub=("Cheksiz yig'indi chekli bo'lishi mumkin", "Бесконечная сумма может быть конечной", "An infinite sum can be finite"),
-  why=("Cheksiz ko'p qo'shiluvchining yig'indisi chekli son bo'lishi mumkin — kompyuter $\\pi$, $e$ va logarifmlarni aynan shunday hisoblaydi. Kiberxavfsizlikda: hujumchi har urinishda $p$ ehtimol bilan muvaffaqiyat qozonsa, birinchi muvaffaqiyat ehtimollari geometrik qator bo'ladi; qatorlar algoritm qadamlarini sanashda ham kerak.",
-       "Сумма бесконечного числа слагаемых может быть конечным числом — именно так компьютер считает $\\pi$, $e$ и логарифмы. В кибербезопасности: если атакующий на каждой попытке успешен с вероятностью $p$, вероятности первого успеха образуют геометрический ряд; ряды нужны и для подсчёта шагов алгоритмов.",
-       "A sum of infinitely many terms can be a finite number; this is how computers calculate $\\pi$, $e$ and logarithms. In cybersecurity: if an attacker succeeds with probability $p$ on each try, the probabilities of the first success form a geometric series; series also count the steps of algorithms."),
-  th=[(r"Qismiy yig'indi $S_n=a_1+\dots+a_n$; qator yaqinlashadi, agar $S_n\to S$ (chekli). Zaruriy shart: $a_n\to0$.", r"Частичная сумма $S_n=a_1+\dots+a_n$; ряд сходится, если $S_n\to S$ (конечно). Необходимое условие: $a_n\to0$.", r"Partial sum $S_n=a_1+\dots+a_n$; the series converges if $S_n\to S$ (finite). Necessary condition: $a_n\to0$."),
-      (r"Geometrik: $\sum\limits_{n=0}^\infty q^n=\dfrac1{1-q}$, $|q|<1$. $\sum\dfrac1{n^p}$ yaqinlashadi $\iff p>1$ (garmonik qator uzoqlashadi).", r"Геометрический: $\sum\limits_{n=0}^\infty q^n=\dfrac1{1-q}$, $|q|<1$. $\sum\dfrac1{n^p}$ сходится $\iff p>1$ (гармонический ряд расходится).", r"Geometric: $\sum\limits_{n=0}^\infty q^n=\dfrac1{1-q}$, $|q|<1$. $\sum\dfrac1{n^p}$ converges $\iff p>1$ (the harmonic series diverges)."),
-      (r"Dalamber: $\lim\dfrac{a_{n+1}}{a_n}=l$; Koshi: $\lim\sqrt[n]{a_n}=l$. $l<1$ yaqinlashadi, $l>1$ uzoqlashadi.", r"Даламбер: $\lim\dfrac{a_{n+1}}{a_n}=l$; Коши: $\lim\sqrt[n]{a_n}=l$. $l<1$ сходится, $l>1$ расходится.", r"Ratio (d'Alembert): $\lim\dfrac{a_{n+1}}{a_n}=l$; root (Cauchy): $\lim\sqrt[n]{a_n}=l$. $l<1$ converges, $l>1$ diverges."),
-      (r"Leybnits: ishorasi almashinuvchi qatorda $|a_n|$ kamayib $0$ ga intilsa, qator yaqinlashadi.", r"Лейбниц: знакочередующийся ряд с $|a_n|$, убывающими к $0$, сходится.", r"Leibniz: an alternating series whose $|a_n|$ decrease to $0$ converges.")],
-  ex=[dict(q=r"$\sum\limits_{n=0}^\infty\left(\dfrac13\right)^n$", s=[r"$q=\frac13,\ |q|<1$", r"$S=\dfrac{1}{1-\frac13}$"], a=r"$\dfrac32$", chk=lambda: summation(Rational(1,3)**n, (n,0,oo)) == Rational(3,2)),
-      dict(q=r"$\sum\limits_{n=1}^\infty\dfrac{1}{n(n+1)}$", s=[r"$\dfrac{1}{n(n+1)}=\dfrac1n-\dfrac1{n+1}$", r"$S_n=1-\dfrac{1}{n+1}\to1$"], a=r"$1$", chk=lambda: summation(1/(n*(n+1)), (n,1,oo)) == 1),
-      dict(q=r"$\sum\limits_{n=1}^\infty\dfrac{n}{2^n}$", s=[r"$\dfrac{a_{n+1}}{a_n}=\dfrac{n+1}{2n}\to\dfrac12<1$", r"$\sum nq^n=\dfrac{q}{(1-q)^2},\ q=\frac12$"], a=r"$2$", chk=lambda: summation(n/2**n, (n,1,oo)) == 2)])
-
-T(id='4.2', ch=4, pg=208, les=['S2-A16','S2-A17'], sc='taylor', col='#e5487f',
-  t=("Darajali qatorlar va Teylor qatori", "Степенные ряды и ряд Тейлора", "Power series and Taylor series"),
-  sub=("Funksiyani ko'phad bilan yaqinlashtirish", "Приближение функции многочленом", "Approximating a function by a polynomial"),
-  why=("Kalkulyator va kompyuter $\\sin x$, $e^x$, $\\ln x$ ni aslida ko'phad (Teylor qatori) bilan hisoblaydi. Fizika va muhandislikdagi ko'p taqribiy formulalar shu yerdan. Kiberxavfsizlikda: kriptografik kutubxonalar va qurilmalardagi tez matematik funksiyalar hamda xatoliklarni baholash.",
-       "Калькулятор и компьютер на самом деле считают $\\sin x$, $e^x$, $\\ln x$ многочленом (рядом Тейлора). Отсюда многие приближённые формулы физики и инженерии. В кибербезопасности: быстрые математические функции в криптобиблиотеках и устройствах, оценка погрешностей.",
-       "Calculators and computers actually compute $\\sin x$, $e^x$ and $\\ln x$ with polynomials (Taylor series). Many approximate formulas in physics and engineering come from here. In cybersecurity: fast math functions in crypto libraries and devices, and error estimates."),
-  th=[(r"Darajali qator $\sum a_nx^n$; yaqinlashish radiusi $R=\lim\left|\dfrac{a_n}{a_{n+1}}\right|$, $|x|<R$ da yaqinlashadi.", r"Степенной ряд $\sum a_nx^n$; радиус сходимости $R=\lim\left|\dfrac{a_n}{a_{n+1}}\right|$, сходится при $|x|<R$.", r"Power series $\sum a_nx^n$; radius of convergence $R=\lim\left|\dfrac{a_n}{a_{n+1}}\right|$, converges for $|x|<R$."),
-      (r"Teylor: $f(x)=\sum\limits_{n=0}^\infty\dfrac{f^{(n)}(a)}{n!}(x-a)^n$; $a=0$ da — Makloren qatori.", r"Тейлор: $f(x)=\sum\limits_{n=0}^\infty\dfrac{f^{(n)}(a)}{n!}(x-a)^n$; при $a=0$ — ряд Маклорена.", r"Taylor: $f(x)=\sum\limits_{n=0}^\infty\dfrac{f^{(n)}(a)}{n!}(x-a)^n$; with $a=0$ it is the Maclaurin series."),
-      (r"$e^x=1+x+\frac{x^2}{2!}+\dots$, $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$, $\cos x=1-\frac{x^2}{2!}+\dots$", r"$e^x=1+x+\frac{x^2}{2!}+\dots$, $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$, $\cos x=1-\frac{x^2}{2!}+\dots$", r"$e^x=1+x+\frac{x^2}{2!}+\dots$, $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$, $\cos x=1-\frac{x^2}{2!}+\dots$"),
-      (r"$\dfrac1{1-x}=1+x+x^2+\dots$ va $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots$, $|x|<1$.", r"$\dfrac1{1-x}=1+x+x^2+\dots$ и $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots$, $|x|<1$.", r"$\dfrac1{1-x}=1+x+x^2+\dots$ and $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots$, $|x|<1$.")],
-  ex=[dict(q=(r"$\sum\limits_{n=1}^\infty\dfrac{x^n}{n}$: yaqinlashish radiusi", r"$\sum\limits_{n=1}^\infty\dfrac{x^n}{n}$: радиус сходимости", r"$\sum\limits_{n=1}^\infty\dfrac{x^n}{n}$: radius of convergence"), s=[r"$R=\lim\dfrac{1/n}{1/(n+1)}=\lim\dfrac{n+1}{n}$"], a=r"$R=1$", chk=lambda: limit((n+1)/n, n, oo) == 1),
-      dict(q=(r"$e^{0{,}1}\approx\ ?$ (3 ta had)", r"$e^{0{,}1}\approx\ ?$ (3 члена)", r"$e^{0{,}1}\approx\ ?$ (3 terms)"), s=[r"$e^x\approx1+x+\frac{x^2}{2}$", r"$=1+0{,}1+0{,}005$"], a=r"$\approx1{,}105\ \ (e^{0{,}1}=1{,}10517\dots)$", chk=lambda: abs(float(exp(Rational(1,10))) - 1.10517) < 1e-5),
-      dict(q=(r"$\sin x$ ning $x^5$ gacha Makloren ko'phadi", r"Многочлен Маклорена $\sin x$ до $x^5$", r"Maclaurin polynomial of $\sin x$ up to $x^5$"), s=[r"$f(0)=0,\ f'(0)=1,\ f''(0)=0,\ f'''(0)=-1,\ f^{(4)}(0)=0,\ f^{(5)}(0)=1$"], a=r"$x-\dfrac{x^3}{6}+\dfrac{x^5}{120}$", chk=lambda: series(sin(x), x, 0, 6).removeO() == x - x**3/6 + x**5/120)])
-
-T(id='4.3', ch=4, pg=224, les=['S2-A18'], sc='fourier', col='#e5487f',
-  t=("Furye qatori", "Ряд Фурье", "Fourier series"),
-  sub=("Har qanday to'lqin — sinuslar yig'indisi", "Любая волна — сумма синусов", "Any wave is a sum of sines"),
-  why=("Har qanday davriy signalni sinus va kosinuslar yig'indisiga ajratish mumkin. MP3, JPEG, Wi-Fi (OFDM) va shovqinni tozalash shunga asoslangan. Kiberxavfsizlikda: chastotalar bo'yicha tahlil qilib, yon kanal hujumlarini, yashirin signallar va steganografiyani aniqlash.",
-       "Любой периодический сигнал можно разложить в сумму синусов и косинусов. На этом основаны MP3, JPEG, Wi-Fi (OFDM) и шумоподавление. В кибербезопасности: частотный анализ помогает обнаружить атаки по побочным каналам, скрытые сигналы и стеганографию.",
-       "Any periodic signal can be split into a sum of sines and cosines. MP3, JPEG, Wi-Fi (OFDM) and noise removal are built on this. In cybersecurity: frequency analysis helps detect side-channel attacks, hidden signals and steganography."),
-  th=[(r"$f(x)=\dfrac{a_0}{2}+\sum\limits_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$, davr $2\pi$.", r"$f(x)=\dfrac{a_0}{2}+\sum\limits_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$, период $2\pi$.", r"$f(x)=\dfrac{a_0}{2}+\sum\limits_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$, period $2\pi$."),
-      (r"$a_n=\dfrac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx$, $b_n=\dfrac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$.", r"$a_n=\dfrac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx$, $b_n=\dfrac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$.", r"$a_n=\dfrac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx$, $b_n=\dfrac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx$."),
-      (r"Toq funksiyada faqat sinuslar ($a_n=0$), juftda faqat kosinuslar ($b_n=0$).", r"У нечётной функции только синусы ($a_n=0$), у чётной — только косинусы ($b_n=0$).", r"An odd function has only sines ($a_n=0$); an even one has only cosines ($b_n=0$)."),
-      (r"Dirixle: uzilish nuqtasida qator $\dfrac{f(x-0)+f(x+0)}{2}$ ga yaqinlashadi.", r"Дирихле: в точке разрыва ряд сходится к $\dfrac{f(x-0)+f(x+0)}{2}$.", r"Dirichlet: at a jump the series converges to $\dfrac{f(x-0)+f(x+0)}{2}$.")],
-  ex=[dict(q=(r"$f=\mathrm{sign}\,x$ ($-\pi<x<\pi$): $b_n$", r"$f=\mathrm{sign}\,x$ ($-\pi<x<\pi$): $b_n$", r"$f=\mathrm{sign}\,x$ ($-\pi<x<\pi$): $b_n$"), s=[r"$b_n=\dfrac2\pi\int_0^\pi\sin nx\,dx=\dfrac{2(1-(-1)^n)}{\pi n}$"], a=(r"$b_n=\dfrac{4}{\pi n}$ ($n$ toq), $b_n=0$ ($n$ juft)", r"$b_n=\dfrac{4}{\pi n}$ ($n$ нечётное), $b_n=0$ ($n$ чётное)", r"$b_n=\dfrac{4}{\pi n}$ ($n$ odd), $b_n=0$ ($n$ even)"), chk=lambda: [2/pi*integrate(sin(m*x), (x,0,pi)) for m in range(1,6)] == [4/pi, 0, 4/(3*pi), 0, 4/(5*pi)]),
-      dict(q=(r"$f=x$ ($-\pi<x<\pi$): $b_n$", r"$f=x$ ($-\pi<x<\pi$): $b_n$", r"$f=x$ ($-\pi<x<\pi$): $b_n$"), s=[r"$b_n=\dfrac2\pi\int_0^\pi x\sin nx\,dx$", r"$=\dfrac2\pi\left(-\dfrac{\pi\cos n\pi}{n}\right)$"], a=r"$b_n=\dfrac{2(-1)^{n+1}}{n}$", chk=lambda: all(simplify(2/pi*integrate(x*sin(m*x), (x,0,pi)) - 2*(-1)**(m+1)/m) == 0 for m in range(1,6))),
-      dict(q=(r"$f=|x|$ ($-\pi<x<\pi$): $a_0$", r"$f=|x|$ ($-\pi<x<\pi$): $a_0$", r"$f=|x|$ ($-\pi<x<\pi$): $a_0$"), s=[r"$a_0=\dfrac1\pi\int_{-\pi}^{\pi}|x|\,dx=\dfrac2\pi\cdot\dfrac{\pi^2}{2}$"], a=r"$a_0=\pi\ \ \left(\frac{a_0}{2}=\frac\pi2\right)$", chk=lambda: integrate(Abs(x), (x,-pi,pi))/pi == pi)])
+M('3.6', ("Arximed shar hajmi va yuzasini integral g'oyasi bilan topgan. Kepler 1615 yilda vino bochkalari hajmini o'lchash uchun ularni yupqa qatlamlarga bo'lib hisoblagan («Vino bochkalari stereometriyasi»). Nyuton–Leybnits formulasidan keyin hajm, yoy uzunligi va ish uchun umumiy formulalar paydo bo'ldi.",
+           "Архимед нашёл объём и площадь шара с помощью идеи интеграла. Кеплер в 1615 году, чтобы измерять объём винных бочек, делил их на тонкие слои («Стереометрия винных бочек»). После формулы Ньютона–Лейбница появились общие формулы для объёма, длины дуги и работы.",
+           "Archimedes found the volume and surface of a sphere using the idea of an integral. In 1615 Kepler measured wine barrels by slicing them into thin layers ('Stereometry of wine barrels'). After the Newton–Leibniz formula came general formulas for volume, arc length and work."),
+  [("3D modellash, 3D printer: jism hajmi", "3D-моделирование, 3D-печать: объём тела", "3D modelling and printing: volume of a solid"),
+   ("Muhandislik: idish, quvur va detallar hajmi va yuzasi", "Инженерия: объём и площадь сосудов, труб и деталей", "Engineering: volume and area of tanks, pipes and parts"),
+   ("Kabel va yo'l uzunligi (yoy uzunligi)", "Длина кабеля и дороги (длина дуги)", "Cable and road length (arc length)"),
+   ("Fizika: o'zgaruvchan kuch bajargan ish", "Физика: работа переменной силы", "Physics: work done by a varying force")],
+  [dict(q=(r"$y=4-x^2$ va $Ox$ o'qi orasidagi yuza", r"Площадь между $y=4-x^2$ и осью $Ox$", r"Area between $y=4-x^2$ and the $x$-axis"), s=[r"$4-x^2=0\Rightarrow x=\pm2$", r"$S=\int_{-2}^{2}(4-x^2)dx=16-\frac{16}{3}$"], a=r"$\dfrac{32}{3}$", chk=lambda: integrate(4-x**2, (x,-2,2)) == Rational(32,3)),
+   dict(q=(r"$y=x,\ 0\le x\le3$ ni $Ox$ atrofida aylantirish (konus): $V$", r"Вращение $y=x,\ 0\le x\le3$ вокруг $Ox$ (конус): $V$", r"Rotate $y=x,\ 0\le x\le3$ about $Ox$ (a cone): $V$"), s=[r"$V=\pi\int_0^3x^2dx=\pi\cdot\dfrac{27}{3}$"], a=r"$9\pi$", chk=lambda: pi*integrate(x**2, (x,0,3)) == 9*pi)])

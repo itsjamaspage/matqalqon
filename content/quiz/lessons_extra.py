@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Additions: worked example card (ex), two more questions (q2), practical class problem (pr)
-from content import C, MC, NUM
+from .lessons import C, MC, NUM
 
 def P(t, x, steps):
     return dict(t=t, x=x, steps=steps)
