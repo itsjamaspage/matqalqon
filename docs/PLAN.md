@@ -2,7 +2,7 @@
 
 The single place for "where are we and what's next". Update it in the same pull request as the work it describes.
 
-Last updated: 2026-12-18 (Priority 2 done; Priority 3: Google sign-in built).
+Last updated: 2026-12-18 (Priority 3: Google and Supabase set up; config.js filled in).
 
 ## How we work (the owner's rules)
 
@@ -18,12 +18,12 @@ Last updated: 2026-12-18 (Priority 2 done; Priority 3: Google sign-in built).
 
 | Thing | State |
 |---|---|
-| Repository | `itsjamaspage/matqalqon` (public). `main` holds everything merged so far. **Moving** to the GitHub organization `matqalqon` as `matqalqon/matqalqon.github.io`, so no personal name is in any link. |
-| Website | Live at https://itsjamaspage.github.io/matqalqon/ on GitHub Pages; after the move, at https://matqalqon.github.io/. The `CI` workflow deploys it after all checks pass. Accounts are **not on yet**: `config.js` is still empty, so the site runs without them and reads locks from `locks.json`. |
+| Repository | `matqalqon/matqalqon.github.io` (public), in the free GitHub organization `matqalqon`, so no personal name is in any link. Moved from `itsjamaspage/matqalqon` (GitHub redirects the old address). `main` holds everything merged so far. |
+| Website | Live at https://matqalqon.github.io/ on GitHub Pages, with the privacy page at `/privacy.html`. The `CI` workflow deploys it after all checks pass. Accounts switch on when the PR that fills in `settings/config.js` is merged. |
 | CI | `.github/workflows/ci.yml`: Maths, Build and Browser tests, then Deploy website (only on `main`). Build makes `dist/` once; Browser tests check that build; Deploy publishes it. |
 | Branch rule on `main` | **On.** A pull request is required, and Maths, Build and Browser tests must pass with the branch up to date. The admin can bypass for pull requests only. |
 | Android | The `Build APK` workflow builds the site and the offline copy, then the debug APK. Not yet tested on a real phone. |
-| Supabase | Project **`matqalqon`** in the owner's "daromadchi org" (free plan), region Central EU (Frankfurt). URL: `https://zjykkrzcqdcxmgnocsfv.supabase.co`. `supabase/schema.sql` has been run there successfully (tables, roles, RLS). Google sign-in and `settings/config.js` are **not done yet** (see Priority 3). |
+| Supabase | Project **`matqalqon`** in the owner's "daromadchi org" (free plan), region Central EU (Frankfurt). URL: `https://zjykkrzcqdcxmgnocsfv.supabase.co`. `supabase/schema.sql` has been run there successfully (tables, roles, RLS). Google provider on, URL configuration set (see Priority 3). |
 | claude.ai copy | The old artifact (`docs/DEPLOYMENT.md`) is unchanged. |
 
 ## Priorities
@@ -61,9 +61,13 @@ Already built and tested against a fake Supabase (`docs/ACCOUNTS.md`, `tests/che
 
 - [x] `login.html`: one **Continue with Google** button (uz/ru/en); the profile asks for the name check and the group; `?next=` survives the Google round trip; the Android copy links to the website instead (Google blocks sign-in in WebViews). Tested in `tests/check_accounts.py`.
 - [x] `docs/ACCOUNTS.md`: setup rewritten for Google (step 3, a–g).
-- [ ] **Owner:** Google Cloud project, consent screen, **Publish app**, web client with the Supabase callback URL (`docs/ACCOUNTS.md` 3a–3d).
-- [ ] **Owner:** Supabase → Google provider ON with the Client ID and secret; **Email provider OFF**; URL Configuration (3e–3g). The secret goes only into Supabase.
-- [ ] Put the Project URL and the **publishable** key into `settings/config.js`, through a PR.
+- [x] Privacy policy page `privacy.html` (uz/ru/en), linked from sign-in; Google's Branding page needs it.
+- [x] Website address without a personal name: organization `matqalqon`, repo `matqalqon.github.io`, site https://matqalqon.github.io/.
+- [x] **Owner:** Google Cloud project `MatQalqon`, Branding (home page, privacy link, authorized domains `matqalqon.github.io` and the Supabase domain), **published** (In production), web client with the Supabase callback URL (`docs/ACCOUNTS.md` 3a–3d).
+- [x] **Owner:** Supabase → Google provider ON with the Client ID and secret; URL Configuration (3e, 3g). The secret went only into Supabase.
+- [x] **Owner:** Supabase → **Email provider OFF** (3f).
+- [x] **Owner:** replaced the Supabase secret key (a screenshot had shown it). Nothing in MatQalqon uses it.
+- [x] Put the Project URL and the **publishable** key into `settings/config.js`, through a PR.
 - [ ] The owner signs in on the live site with Google; then in the SQL Editor: `update public.profiles set role = 'admin' where email = '<owner email>';`
 - [ ] End-to-end test on the live site: Google sign-in works on a phone, the profile saves the group, the admin panel lists the student, opening a topic reaches the student live.
 - [ ] To test from a Claude session, the session's network must allow `zjykkrzcqdcxmgnocsfv.supabase.co` (environment settings).

@@ -1,7 +1,9 @@
-// Website settings. Fill in the two values from Supabase: Project Settings -> API
-// ("Project URL" and the "anon public" key). Both are meant to be public; never put the service_role key here.
-// Leave them empty to run the website without accounts (locks then come from settings/locks.json).
+// Website settings: the Supabase project behind accounts (docs/ACCOUNTS.md).
+// Supabase -> Project Settings -> API Keys: the Project URL and the *publishable* key (sb_publishable_...).
+// Both are public by design: row-level security in supabase/schema.sql decides what each user may do.
+// Never put a secret (sb_secret_...) or service_role key here.
+// Empty values run the website without accounts (locks then come from settings/locks.json).
 window.MQ_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://zjykkrzcqdcxmgnocsfv.supabase.co',
+  supabaseAnonKey: 'sb_publishable_dCnctOddHAKkjoAY9UeytQ_z8lHpsWx'
 };
