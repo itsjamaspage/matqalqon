@@ -4,14 +4,14 @@ Every push and every pull request runs `.github/workflows/ci.yml`:
 
 | Job | What it checks |
 |---|---|
-| **Maths** | All 160 worked examples with SymPy (`src/topics3.py`, `src/more4.py`) and the 225 quiz questions (`src/legacy/verify.py`). |
-| **Build** | Builds the website and the Android copy, then fails if the committed `dist/` or `android/.../www/` differ from what the source builds. This catches someone forgetting to rebuild. |
-| **Browser tests** | `tests/ci_check.py` opens the built site in headless Chromium. It checks that every one of the 32 scenes loads and that every drag handle changes its value. It also tests typed values (`0,25`, `1/3`, `pi/10`, nonsense rejected) and the readouts. Every mission sheet is opened in uz/ru/en and must have 5 examples and no `undefined`/`NaN`. The glossary popovers and the teacher locks are tested too, and any JavaScript error fails the job. `tests/t12.py` runs the account pages, the admin panel and live locks against a fake Supabase. |
-| **Deploy website** | Only on `main`, and only after the three jobs above pass. It publishes `dist/` (plus `locks.json` and `config.js`) to GitHub Pages. |
+| **Maths** | `tests/check_maths.py`: all 160 worked examples (`content/topics/`) and the 225 quiz questions (`content/quiz/`), with SymPy. |
+| **Build** | Builds the website (`build/build_site.py`) and the Android copy (`build/build_android.py`). The built files are not committed: this job keeps `dist/` as the `site` artifact for Browser tests, and on `main` as the Pages artifact for Deploy. |
+| **Browser tests** | `tests/check_site.py` opens the site from the Build job in headless Chromium. It checks that every one of the 32 scenes loads and that every drag handle changes its value. It also tests typed values (`0,25`, `1/3`, `pi/10`, nonsense rejected) and the readouts. Every mission sheet is opened in uz/ru/en and must have 5 examples and no `undefined`/`NaN`. The glossary popovers and the teacher locks are tested too, and any JavaScript error fails the job. `tests/check_accounts.py` runs the account pages, the admin panel and live locks against a fake Supabase. |
+| **Deploy website** | Only on `main`, and only after the three jobs above pass. It publishes the `dist/` that Build made and Browser tests checked (it already holds `config.js` and `locks.json` from `settings/`) to GitHub Pages. |
 
 A red job shows the reason in *Actions*. Browser test screenshots are attached as the `shots` artifact.
 
-`Build APK` (`build-apk.yml`) runs separately when `android/` changes. `Keep Supabase awake` runs twice a week.
+`Build APK` (`build-apk.yml`) runs separately when `android/`, `app/`, `content/`, `build/` or `settings/` change. It builds the site and the offline copy first, then the APK. `Keep Supabase awake` runs twice a week.
 
 ## The branch rule (set once, by the owner)
 
@@ -20,7 +20,7 @@ This makes the checks binding: nobody, Claude included, can put a change on `mai
 Repository → *Settings* → *Rules* → *Rulesets* → *New ruleset* → *New branch ruleset*:
 
 1. **Ruleset name:** `main`. **Enforcement status:** *Active*.
-2. **Bypass list:** *Add bypass* → *Repository admin* (you). Choose **"For pull requests only"** to be strict, or **"Always"** if you still want to edit `locks.json` or `config.js` directly on github.com.
+2. **Bypass list:** *Add bypass* → *Repository admin* (you). Choose **"For pull requests only"** to be strict, or **"Always"** if you still want to edit `settings/locks.json` or `settings/config.js` directly on github.com.
 3. **Target branches:** *Add target* → *Include default branch*.
 4. Tick:
    - **Restrict deletions** and **Block force pushes**.
@@ -38,7 +38,7 @@ Repository → *Settings* → *Rules* → *Rulesets* → *New ruleset* → *New 
 - *Merge* only turns green when all checks pass. After the merge, the `main` run checks everything again and deploys the site, about 10 minutes in all.
 - To check locally before pushing:
   ```bash
-  python3 src/topics3.py && python3 src/more4.py && python3 src/legacy/verify.py
-  python3 src/build3d.py && python3 src/build_apk.py
-  python3 tests/ci_check.py && python3 tests/t12.py
+  python3 tests/check_maths.py
+  python3 build/build_site.py && python3 build/build_android.py
+  python3 tests/check_site.py && python3 tests/check_accounts.py
   ```

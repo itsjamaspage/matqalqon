@@ -4,7 +4,7 @@ The teacher asked that students must not see next week's topics in advance. Topi
 
 ## Data
 
-One list of open section ids, for example `["1.1","2.1",…,"3.6","5.1"]`. Anything not in the list is locked. The default baked into the build is chapters I–III (semester 1 is finished); see `DEFAULT_OPEN` in `build3d.py`.
+One list of open section ids, for example `["1.1","2.1",…,"3.6","5.1"]`. Anything not in the list is locked. The default baked into the build is chapters I–III (semester 1 is finished); see `DEFAULT_OPEN` in `app/app.js`, filled in by `build/build_site.py`.
 
 What students see on a locked topic:
 - In the list: a grey item with 🔒 and "Hali ochilmagan / Ещё закрыта / Not open yet".
@@ -21,13 +21,13 @@ What the teacher sees: every topic as normal, a "Locked for students / Open to s
    - The 🔑 button turns on teacher mode by trying a write to `config/teacher`. The database refuses it for anyone but the owner, so students get "only for the teacher".
 2. **Website copy (works now, manual).**
    - At start the app fetches `locks.json` next to `index.html`.
-   - The teacher edits `locks.json` on github.com (pencil icon), adds or removes ids and commits. CI checks it and redeploys in about 10 minutes.
+   - The teacher edits `settings/locks.json` on github.com (pencil icon), adds or removes ids and commits. CI checks it and redeploys in about 10 minutes.
    - Teacher mode in the app shows "works on the claude.ai link".
 3. **APK:** uses the list baked in at build time (and the last list cached on the device). See DEPLOYMENT §3 for an online option.
 
 ## Live locks on the website (Supabase): done
 
-This is built: see `docs/ACCOUNTS.md` for the setup. Once `config.js` is filled in, the website reads `site_config.open` instead of `locks.json`. The teacher opens topics in `admin.html` or with 🔑 in the app (role teacher or admin), and students receive changes live. The notes below are the original design.
+This is built: see `docs/ACCOUNTS.md` for the setup. Once `settings/config.js` is filled in, the website reads `site_config.open` instead of `locks.json`. The teacher opens topics in `admin.html` or with 🔑 in the app (role teacher or admin), and students receive changes live. The notes below are the original design.
 
 - Create a free Supabase project with the table `locks(id int primary key default 1, open text[] not null, updated_at timestamptz default now())` and one row.
 - **Row-level security:**

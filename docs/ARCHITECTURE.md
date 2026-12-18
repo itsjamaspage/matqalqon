@@ -1,29 +1,58 @@
 # Architecture
 
+Why each tool is used, and what else was considered, is in `docs/DECISIONS.md`. This file says how the pieces fit.
+
+## Layout
+
+| Folder | What it holds | Runs where |
+|---|---|---|
+| `app/` | Everything that runs in the browser: the 3D explorer (`*.js`, `shell.html`), the old quiz page it is built on (`quiz/template.html`), and the account pages (`web/`) | Browser |
+| `content/` | The textbook: 32 topics (`topics/ch1.py` … `ch7.py`) and the 25 quiz lessons (`quiz/`). Python data plus a SymPy check for every answer | Build time only |
+| `build/` | Scripts that turn `app/` + `content/` into the website (`dist/`) and the Android copy | Your computer / CI |
+| `settings/` | The teacher's settings: `config.js` (Supabase) and `locks.json` (open topics) | Copied next to the pages |
+| `tests/` | The CI gates (`check_*.py`), their shared `helpers.py`, and diagnostic scripts in `tests/tools/` | Your computer / CI |
+| `supabase/` | `schema.sql`: tables, roles, row-level security for accounts | Run once in Supabase |
+| `android/` | The Android Studio project: a WebView that shows the offline copy | Gradle / CI |
+| `tools/icon/` | The app icon source (SVG) and its PNG sizes | By hand |
+| `docs/` | These documents. Start with `PLAN.md` | — |
+
+Generated, never committed: `dist/`, `android/app/src/main/assets/www/`, `.build/` (temporary files), `.shots/` (test screenshots), `node_modules/`.
+
 ## Build pipeline
 
 ```
-src/legacy/template.html   (old app: CSS, lesson player, AI sheet, I18N, one classic <script> block)
-   + src/shell.html        (new 3-column explorer markup + CSS, replaces the old <header>/<main>)
-   + DATA_ALL              (25 quiz lessons × uz/ru/en, built by src/legacy/build.py from content*.py + tr*.py)
-   + one <script type="module">: kit.js + scenes.js + interact.js + glossary.js + app.js + voice.js
-                           (import/export lines stripped, TOPICS/CHS/DEFAULT_OPEN injected as JSON)
-   → dist/index.html       (python3 src/build3d.py)
-   → android/.../www/index.html  (python3 src/build_apk.py: local fonts/KaTeX, esbuild IIFE bundle of three.js + module)
+content/topics/ch1..ch7.py ──► TOPICS, MORE, CH ─────────────────────────┐
+content/quiz/*.py ──► build/quiz_data.py ──► DATA_ALL (uz/ru/en) ────────┤
+                                                                         ▼
+app/quiz/template.html  (old quiz app: CSS, lesson player, AI sheet,     build/build_site.py
+                         I18N, one classic <script>)  ─────────────────►   1. replace the old home screen with app/shell.html
+app/shell.html          (3-column explorer markup + CSS) ──────────────►   2. patch the old script (see below), add window.MQB
+app/kit.js scenes.js interact.js glossary.js app.js account.js voice.js ►  3. join app/*.js into one <script type="module">,
+                                                                              inject TOPICS / CHS / DEFAULT_OPEN as JSON
+app/web/login.html admin.html + common.js ─────────────────────────────►   4. build the account pages
+settings/config.js, settings/locks.json ───────────────────────────────►   5. copy them next to the pages
+                                                                         │
+                                                                         ▼
+                                    dist/  index.html (one self-contained file), login.html, admin.html, config.js, locks.json
+                                         │                                    │
+                                         │ CI: Browser tests, then            │ build/build_android.py: local fonts and KaTeX,
+                                         ▼ Deploy to GitHub Pages             ▼ esbuild bundles three.js + the module (no ES modules on file://)
+                         https://itsjamaspage.github.io/matqalqon/   android/app/src/main/assets/www/  ──► Gradle ──► APK
 ```
 
-`build3d.py` also patches the legacy script with string replacements, and asserts each replacement matched exactly once. If a legacy edit breaks one, the build stops with the snippet that failed. The patches are:
+`build_site.py` patches the old quiz script with string replacements, and asserts each replacement matched exactly once. If an edit to `template.html` breaks one, the build stops and prints the snippet that failed. The patches:
 - the AI opener becomes `openAI(prefill)`, using the topic as context outside lessons;
 - `onPhoto` is split into `onPhotoFile(file)` for paste and drop;
 - `home()` calls the explorer;
-- a bridge `window.MQB = {LANG, T, DATA, S, save, start, lid, math, esc, openAI, onPhotoFile, toast, connected, onHome, topicCtx}` is exposed.
+- the hover tips skip the old home screen;
+- a bridge `window.MQB` is exposed (see the glossary).
 
 ## Runtime
 
-- **Stage (`kit.js` → `createStage(host)`):**
+- **Stage (`app/kit.js` → `createStage(host)`):**
   - one WebGLRenderer + CSS2DRenderer for labels, OrbitControls, and auto-fit of the camera to the scene's bounding box;
   - `load(scene, params)`, `set(k, v)`, `play()`, `resetView()`, `layers()`, `focus(i)`, `hide(i)`, `resetLayers()`, `handlePts()` (for tests).
-- **Scene contract (`scenes.js`):**
+- **Scene contract (`app/scenes.js`):**
   ```js
   SC.key = {
     params: [{k, l, min, max, step, v, opts?, show?(P)}],
@@ -34,10 +63,12 @@ src/legacy/template.html   (old app: CSS, lesson player, AI sheet, I18N, one cla
   }
   ```
   - Coordinates: `K.P(x, y, d)` is a vertical plane at depth `d`; `K.V(x, y, z)` is maths 3D with z up.
-  - **Handles:** `K.handle(obj, {plane(P) → THREE.Plane, map(point, P) → {k: v}})` or `{screen: [{k, axis, per}]}`. Values are clamped to the slider range and step.
+  - **Handles** (`app/interact.js`, `ext('<key>', {...})`): `K.handle(obj, {plane(P) → THREE.Plane, map(point, P) → {k: v}})` or `{screen: [{k, axis, per}]}`. Values are clamped to the slider range and step.
   - **Layers:** `K.layer(name, color)` or `K.byDepth([{name, color, d}])` groups curves. A tap focuses a layer, a drag moves it aside, 👁 hides it.
-- **Explorer (`app.js`):** topic list, head, params (range + typed input with `parseNum`: `0,8`, `1/3`, `pi/2`, `sqrt(2)`), readouts with glossary "?", curve-layer chips, missions sheet (why / theory / 5 examples / practice), teacher locks, keyboard shortcuts (← → topic, Space play, F present), presentation mode.
-- **Legacy engine (inside the template):**
+- **Explorer (`app/app.js`):** topic list, head, params (range + typed input with `parseNum`: `0,8`, `1/3`, `pi/2`, `sqrt(2)`), readouts with glossary "?", curve-layer chips, missions sheet (why / theory / 5 examples / practice), teacher locks, keyboard shortcuts (← → topic, Space play, F present), presentation mode.
+- **Accounts (`app/account.js`, `app/web/`):** only when `config.js` is filled in and the page is not inside claude.ai. See `docs/ACCOUNTS.md`.
+- **Voice (`app/voice.js`):** voice questions, read-aloud, screenshot paste and drop. See `docs/AI_AND_VOICE.md`.
+- **Quiz engine (inside `app/quiz/template.html`):**
   - lesson player: parts 1, 2 and practical;
   - AI sheet: Claude via `claude.use('sample')`, provider deep links, photo solve with "answers only / with explanation";
   - progress (localStorage + `db` per user at `data/users/<id>/progress`);
@@ -45,11 +76,29 @@ src/legacy/template.html   (old app: CSS, lesson player, AI sheet, I18N, one cla
 
 ## Data
 
-- `TOPICS[i] = {id, ch, pg, les:[legacy lesson ids], sc, col, t, sub, why, hist, uses[4], th[4], ex[5]:{q, s[], a}}`, where every text field is `{uz, ru, en}`.
+- `TOPICS[i] = {id, ch, pg, les:[quiz lesson ids], sc, col, t, sub, why, hist, uses[4], th[4], ex[5]:{q, s[], a}}`, where every text field is `{uz, ru, en}`. `t … th` and examples 1–3 come from `T(...)`; `hist`, `uses` and examples 4–5 from `M(...)`, both in `content/topics/chN.py`.
 - `les` links a textbook section to the syllabus quiz lessons (`S1-A12` … `S2-A18`) used by Practice.
+
+## Glossary of code names
+
+| Name | What it is | Where |
+|---|---|---|
+| **quiz engine** (was "legacy") | The first version of MatQalqon: a Duolingo-style lesson game. The 3D explorer is built on top of its page, and its lessons are still the Practice mission | `app/quiz/template.html`, `content/quiz/` |
+| `MQB` | *MatQalqon bridge*: `window.MQB`, the object the quiz page gives the 3D module (language, translations, progress, `save`, `openAI`, `toast`, …), and hooks the module fills in (`onHome`, `topicCtx`, `onSave`) | added by `build_site.py`; used in `app/app.js` as `B` |
+| `MQ3` | *MatQalqon 3D*: `window.MQ3 = {stage, select, cur, TOPICS}`, a handle for tests and the console | end of `app/app.js` |
+| `SC` | The scene registry: `SC.<key>` is one 3D scene; a topic names its scene with `sc='<key>'` | `app/scenes.js` |
+| `K` | The stage's helper kit, passed to every scene: drawing helpers (`tube`, `surf`, `arrow`, `label`, …), `handle`, `layer` | `app/kit.js` |
+| `ext` | Adds drag handles and curve layers to a scene after it is defined | `app/interact.js` |
+| `W(uz, ru, en)` | Makes a three-language text in JS | `app/scenes.js` and others |
+| `T(...)`, `M(...)` | Register a topic, and its history / uses / extra examples | `content/topics/_base.py` |
+| `CH` | Chapter number → name in three languages | `content/topics/_base.py` |
+| `DATA_ALL` | The quiz lessons in uz/ru/en, embedded in the page | `build/quiz_data.py` |
+| `MQ_CONFIG` | The Supabase URL and key, from `config.js` | `settings/config.js` |
+| `matqalqon-locks`, `-lang`, `-teacher`, `-vauto` | localStorage keys: open topics, language, teacher mode, auto read-aloud | `app/` |
 
 ## External dependencies (pinned)
 
 - three.js 0.187.0: jsdelivr import map on the web, `node_modules` for the APK and tests.
-- KaTeX 0.16.9: cdnjs on the web, local copy in the APK.
-- Fonts: Outfit (headings/UI) and Nunito (legacy screens, Cyrillic); Google Fonts on the web, @fontsource files in the APK.
+- KaTeX 0.16.9: cdnjs on the web; `node_modules` (pinned to exactly 0.16.9 in `package.json`) for the APK and tests, so all three use the same version.
+- supabase-js 2.120.1: jsdelivr import map, only when `config.js` is filled in. The URL is in `build/build_site.py`; keep it in step with `package.json`.
+- Fonts: Outfit (headings/UI) and Nunito (quiz screens, Cyrillic); Google Fonts on the web, @fontsource files in the APK.

@@ -18,7 +18,7 @@
 - Accessibility: keyboard focus on 3D handles, higher-contrast theme for projectors.
 
 ## Quality
-- The teacher checks the history texts (`more*.py`) against the textbook.
+- The teacher checks the history texts (`M(...)` in `content/topics/ch*.py`) against the textbook.
 - First CI build of the APK and a real-phone test of voice and the photo picker.
-- CI: run tests on pull requests; screenshot diffs of the 32 scenes.
-- Split `src/legacy/template.html` into modules once the 3D app fully replaces the old home screen.
+- CI: screenshot diffs of the 32 scenes.
+- Split `app/quiz/template.html` into modules once the 3D app fully replaces the old home screen.
