@@ -1,0 +1,64 @@
+from topics3 import *
+# per-topic: hist (why/when it was created), uses (where it is used), 2 extra worked examples
+MORE = {}
+def M(id, hist, uses, ex): MORE[id] = dict(hist=hist, uses=uses, ex=ex)
+
+M('1.1', ("XVI asrda italyan matematiklari kub tenglamalarni yechayotganda manfiy sondan ildiz chiqarishga majbur bo'lishdi: Kardano (1545) ularni «xayoliy» deb atadi, Bombelli (1572) ular bilan hisoblash qoidalarini yozdi. Eyler 1777 yilda $i$ belgisini kiritdi, Vessel, Argan va Gauss esa ularni tekislikdagi nuqta sifatida tasvirladi.",
+           "В XVI веке итальянские математики, решая кубические уравнения, были вынуждены извлекать корни из отрицательных чисел: Кардано (1545) назвал их «мнимыми», Бомбелли (1572) записал правила действий с ними. Эйлер в 1777 году ввёл обозначение $i$, а Вессель, Арган и Гаусс изобразили их точками на плоскости.",
+           "In the 16th century Italian mathematicians solving cubic equations were forced to take square roots of negative numbers: Cardano (1545) called them 'imaginary' and Bombelli (1572) wrote the rules for computing with them. Euler introduced the symbol $i$ in 1777, and Wessel, Argand and Gauss drew them as points on a plane."),
+  [("Elektrotexnika: o'zgaruvchan tok zanjirlarini hisoblash", "Электротехника: расчёт цепей переменного тока", "Electrical engineering: AC circuit calculations"),
+   ("Signal va tovushni qayta ishlash, Furye almashtirishi (FFT)", "Обработка сигналов и звука, преобразование Фурье (FFT)", "Signal and sound processing, the Fourier transform (FFT)"),
+   ("Mobil aloqa va Wi-Fi: signal fazasi va amplitudasi", "Мобильная связь и Wi-Fi: фаза и амплитуда сигнала", "Mobile networks and Wi-Fi: signal phase and amplitude"),
+   ("Kvant fizikasi va kompyuter grafikasida burilishlar", "Квантовая физика и повороты в компьютерной графике", "Quantum physics and rotations in computer graphics")],
+  [dict(q=r"$\dfrac{3+4i}{1-2i}$", s=[r"$=\dfrac{(3+4i)(1+2i)}{(1-2i)(1+2i)}$", r"$=\dfrac{3+6i+4i+8i^2}{1+4}=\dfrac{-5+10i}{5}$"], a=r"$-1+2i$", chk=lambda: simplify((3+4*I)/(1-2*I)) == -1+2*I),
+   dict(q=r"$z^2+2z+5=0$", s=[r"$D=4-20=-16$", r"$z=\dfrac{-2\pm\sqrt{-16}}{2}=\dfrac{-2\pm4i}{2}$"], a=r"$z=-1\pm2i$", chk=lambda: (lambda w: set(solve(w**2+2*w+5, w)) == {-1+2*I, -1-2*I})(symbols("w")))])
+
+M('2.1', ("Limit g'oyasi qadimda paydo bo'lgan: Arximed doira yuzini ko'pburchaklar bilan yaqinlashtirgan. XVII asrda Nyuton va Leybnits «cheksiz kichik» miqdorlardan foydalanishgan, lekin ular aniq ta'riflanmagan edi. Hisobni qat'iy asosga qo'yish uchun Koshi (1821) limit ta'rifini berdi, Veyershtrass (1860-yillar) uni hozirgi $\\varepsilon$–$\\delta$ ko'rinishiga keltirdi.",
+           "Идея предела появилась ещё в древности: Архимед приближал площадь круга многоугольниками. В XVII веке Ньютон и Лейбниц использовали «бесконечно малые», но точного определения не было. Чтобы поставить анализ на строгую основу, Коши (1821) дал определение предела, а Вейерштрасс (1860-е) привёл его к нынешнему виду $\\varepsilon$–$\\delta$.",
+           "The idea is ancient: Archimedes approximated the area of a circle with polygons. In the 17th century Newton and Leibniz used 'infinitely small' quantities without a precise definition. To put calculus on solid ground, Cauchy (1821) defined the limit and Weierstrass (1860s) gave it today's $\\varepsilon$–$\\delta$ form."),
+  [("Kompyuterda ildiz, logarifm va sinusni taqribiy hisoblash", "Приближённое вычисление корней, логарифмов и синусов в компьютере", "Computing roots, logarithms and sines approximately in a computer"),
+   ("Iteratsion algoritmlar qachon to'xtashini aniqlash", "Когда останавливать итерационный алгоритм", "Deciding when an iterative algorithm can stop"),
+   ("Moliya: murakkab foizning chegaraviy qiymati", "Финансы: предельное значение сложных процентов", "Finance: the limiting value of compound interest"),
+   ("Fizika va muhandislikda barqaror holatni topish", "Нахождение установившегося режима в физике и технике", "Finding steady states in physics and engineering")],
+  [dict(q=r"$\lim\limits_{x\to\infty}\dfrac{2x^2-3}{5x^2+x}$", s=[r"$=\lim\dfrac{2-\frac{3}{x^2}}{5+\frac1x}$"], a=r"$\dfrac25$", chk=lambda: limit((2*x**2-3)/(5*x**2+x), x, oo) == Rational(2,5)),
+   dict(q=r"$\lim\limits_{x\to3}\dfrac{x^2-9}{x^2-x-6}$", s=[r"$\frac00$", r"$=\dfrac{(x-3)(x+3)}{(x-3)(x+2)}=\dfrac{x+3}{x+2}$", r"$x\to3:\ \dfrac{6}{5}$"], a=r"$\dfrac65$", chk=lambda: limit((x**2-9)/(x**2-x-6), x, 3) == Rational(6,5))])
+
+M('2.2', ("$e$ sonini 1683 yilda Yakob Bernulli murakkab foizni o'rganayotganda topdi: foiz tobora tez-tez qo'shilsa, $(1+\\frac1n)^n$ qayerga intiladi? Eyler bu songa $e$ nomini berdi (1730-yillar). $\\frac{\\sin x}{x}\\to1$ limiti esa sinus hosilasini topish uchun kerak bo'ldi — usiz $(\\sin x)'=\\cos x$ ni isbotlab bo'lmaydi.",
+           "Число $e$ нашёл Якоб Бернулли в 1683 году, изучая сложные проценты: к чему стремится $(1+\\frac1n)^n$, если проценты начислять всё чаще? Эйлер дал этому числу имя $e$ (1730-е годы). Предел $\\frac{\\sin x}{x}\\to1$ понадобился, чтобы найти производную синуса — без него не доказать $(\\sin x)'=\\cos x$.",
+           "Jacob Bernoulli found $e$ in 1683 while studying compound interest: where does $(1+\\frac1n)^n$ go if interest is added more and more often? Euler gave the number its name $e$ (1730s). The limit $\\frac{\\sin x}{x}\\to1$ was needed to find the derivative of sine; without it you cannot prove $(\\sin x)'=\\cos x$."),
+  [("Bank: uzluksiz murakkab foiz", "Банк: непрерывные сложные проценты", "Banking: continuously compounded interest"),
+   ("Aholining o'sishi, radioaktiv yemirilish, dori organizmdan chiqishi", "Рост населения, радиоактивный распад, выведение лекарства", "Population growth, radioactive decay, how a drug leaves the body"),
+   ("Mayatnik va muhandislikda kichik burchak: $\\sin x\\approx x$", "Маятник и малые углы в технике: $\\sin x\\approx x$", "Pendulums and small angles in engineering: $\\sin x\\approx x$"),
+   ("Axborot nazariyasi va entropiya (natural logarifm)", "Теория информации и энтропия (натуральный логарифм)", "Information theory and entropy (natural logarithm)")],
+  [dict(q=r"$\lim\limits_{x\to0}\dfrac{\sin3x}{\sin7x}$", s=[r"$=\lim\dfrac{\frac{\sin3x}{3x}\cdot3x}{\frac{\sin7x}{7x}\cdot7x}=\dfrac{3x}{7x}$"], a=r"$\dfrac37$", chk=lambda: limit(sin(3*x)/sin(7*x), x, 0) == Rational(3,7)),
+   dict(q=r"$\lim\limits_{x\to\infty}\left(1-\dfrac3x\right)^x$", s=[r"$=\lim\left[\left(1+\dfrac{-3}{x}\right)^{x/(-3)}\right]^{-3}$", r"$\to e^{-3}$"], a=r"$e^{-3}$", chk=lambda: limit((1-3/x)**x, x, oo) == exp(-3))])
+
+M('2.3', ("Nyuton va Leybnits XVII asrda «cheksiz kichik» miqdorlar bilan hisoblashgan, ammo bu tanqidga uchradi (Berkli 1734 yilda ularni «o'lgan miqdorlarning arvohlari» deb atadi). Koshi ularni nolga intiluvchi o'zgaruvchi deb ta'rifladi. Taqqoslash g'oyasidan Baxman (1894) va Landau O-belgini yaratdi — bugun u algoritmlar tezligini baholashda ishlatiladi.",
+           "Ньютон и Лейбниц в XVII веке считали с «бесконечно малыми», но это критиковали (Беркли в 1734 году назвал их «призраками исчезнувших величин»). Коши определил их как переменные, стремящиеся к нулю. Из идеи сравнения Бахман (1894) и Ландау создали O-нотацию — сегодня ею оценивают скорость алгоритмов.",
+           "Newton and Leibniz computed with 'infinitely small' quantities in the 17th century, which drew criticism (Berkeley in 1734 called them 'ghosts of departed quantities'). Cauchy defined them as variables tending to zero. From the idea of comparing them, Bachmann (1894) and Landau created big-O notation, used today to rate how fast algorithms are."),
+  [("Algoritm murakkabligi: $O(n)$, $O(n^2)$, $O(2^n)$", "Сложность алгоритмов: $O(n)$, $O(n^2)$, $O(2^n)$", "Algorithm complexity: $O(n)$, $O(n^2)$, $O(2^n)$"),
+   ("Muhandislik hisoblarida tez taqribiy formulalar", "Быстрые приближённые формулы в инженерных расчётах", "Quick approximate formulas in engineering calculations"),
+   ("O'lchash xatolarini baholash", "Оценка погрешностей измерений", "Estimating measurement errors"),
+   ("Fizikada kichik tebranishlar nazariyasi", "Теория малых колебаний в физике", "The theory of small oscillations in physics")],
+  [dict(q=r"$\lim\limits_{x\to0}\dfrac{\arcsin2x}{\tan6x}$", s=[r"$\arcsin2x\sim2x,\ \tan6x\sim6x$", r"$=\dfrac{2x}{6x}$"], a=r"$\dfrac13$", chk=lambda: limit(asin(2*x)/tan(6*x), x, 0) == Rational(1,3)),
+   dict(q=r"$\lim\limits_{x\to0}\dfrac{e^{3x}-1}{\ln(1+x)}$", s=[r"$e^{3x}-1\sim3x,\ \ln(1+x)\sim x$", r"$=\dfrac{3x}{x}$"], a=r"$3$", chk=lambda: limit((exp(3*x)-1)/log(1+x), x, 0) == 3)])
+
+M('2.4', ("Uzluksizlikning aniq ta'rifini Bolsano (1817) va Koshi (1821) berdi. Sabab: «agar funksiya ishorasini o'zgartirsa, u nolga aylanadi» degan intuitiv fikrni isbotlash kerak edi — bu oraliq qiymat haqidagi teorema bo'lib, tenglama ildizi borligini ko'rsatadi. Veyershtrass keyinroq hech qayerda hosilasi yo'q uzluksiz funksiya qurib, intuitsiyaga ishonib bo'lmasligini ko'rsatdi.",
+           "Точное определение непрерывности дали Больцано (1817) и Коши (1821). Причина: нужно было доказать интуитивную мысль «если функция меняет знак, она обращается в ноль» — это теорема о промежуточном значении, показывающая, что у уравнения есть корень. Позже Вейерштрасс построил непрерывную функцию без производной нигде и показал, что интуиции доверять нельзя.",
+           "Bolzano (1817) and Cauchy (1821) gave the precise definition of continuity. The reason: they needed to prove the intuitive idea 'if a function changes sign, it must hit zero', the intermediate value theorem, which shows an equation has a root. Later Weierstrass built a continuous function with no derivative anywhere, showing that intuition alone can't be trusted."),
+  [("Tenglama ildizini topish (bo'lish usuli, bisection)", "Поиск корня уравнения (метод деления пополам)", "Finding roots of equations (bisection method)"),
+   ("Raqamli signal: 0/1 sakrashlari, impulslar", "Цифровой сигнал: скачки 0/1, импульсы", "Digital signals: 0/1 jumps and pulses"),
+   ("Narx va tariflardagi keskin sakrashlar (soliq pog'onalari)", "Резкие скачки цен и тарифов (налоговые ступени)", "Sudden jumps in prices and tariffs (tax brackets)"),
+   ("Monitoring: grafikdagi uzilish — nosozlik yoki hujum belgisi", "Мониторинг: разрыв на графике — признак сбоя или атаки", "Monitoring: a break in a graph can mean a failure or an attack")],
+  [dict(q=r"$f(x)=\dfrac{\sin x}{x},\ x=0$", s=[r"$f(0)$ —", r"$\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$"], a=(r"bartaraf qilinadigan uzilish ($f(0)=1$ desak, uzluksiz)", r"устранимый разрыв (если положить $f(0)=1$, непрерывна)", r"removable discontinuity (setting $f(0)=1$ makes it continuous)"), chk=lambda: limit(sin(x)/x, x, 0) == 1),
+   dict(q=r"$f(x)=\begin{cases}x+1,&x<2\\x^2,&x\ge2\end{cases}$", s=[r"$f(2-0)=2+1=3$", r"$f(2+0)=2^2=4$"], a=(r"I tur uzilish, sakrash $=1$", r"разрыв I рода, скачок $=1$", r"jump discontinuity, jump $=1$"), chk=lambda: (x+1).subs(x,2) == 3 and (x**2).subs(x,2) == 4)])
+
+M('2.5', ("Hosilani 1660–1680-yillarda Nyuton («flyuksiya», harakat tezligi uchun) va Leybnits (urinma masalasi uchun, 1684 yilda nashr qilgan) bir-biridan mustaqil yaratdi. Leybnitsning $\\frac{dy}{dx}$ belgisi bugun ham ishlatiladi. Maqsad: jismning har bir paytdagi tezligini va egri chiziqqa urinmani topish edi.",
+           "Производную в 1660–1680-е годы независимо создали Ньютон («флюксия», для скорости движения) и Лейбниц (для задачи о касательной, опубликовал в 1684 году). Обозначение Лейбница $\\frac{dy}{dx}$ используется до сих пор. Цель: найти скорость тела в каждый момент и касательную к кривой.",
+           "Newton ('fluxions', for the speed of motion) and Leibniz (for the tangent problem, published 1684) created the derivative independently in the 1660s–1680s. Leibniz's notation $\\frac{dy}{dx}$ is still used today. The goal was to find a body's speed at each instant and the tangent to a curve."),
+  [("Fizika: tezlik va tezlanish", "Физика: скорость и ускорение", "Physics: velocity and acceleration"),
+   ("Iqtisod: marjinal xarajat va daromad", "Экономика: предельные издержки и доход", "Economics: marginal cost and revenue"),
+   ("Sun'iy intellekt: neyron tarmoqni gradient bilan o'qitish", "ИИ: обучение нейросети по градиенту", "AI: training neural networks with gradients"),
+   ("Monitoring: trafik yoki yuklama o'sish sur'ati", "Мониторинг: скорость роста трафика или нагрузки", "Monitoring: how fast traffic or load is growing")],
+  [dict(q=r"$y=\sin(x^2),\ y'=?$", s=[r"$(f(g))'=f'(g)\,g'$", r"$=\cos(x^2)\cdot2x$"], a=r"$y'=2x\cos(x^2)$", chk=lambda: simplify(diff(sin(x**2), x) - 2*x*cos(x**2)) == 0),
+   dict(q=(r"$s(t)=t^3+2t$ (m). $t=2$ s dagi tezlik?", r"$s(t)=t^3+2t$ (м). Скорость при $t=2$ с?", r"$s(t)=t^3+2t$ (m). Speed at $t=2$ s?"), s=[r"$v=s'(t)=3t^2+2$", r"$v(2)=12+2$"], a=r"$14$ m/s", chk=lambda: diff(t**3+2*t, t).subs(t,2) == 14)])

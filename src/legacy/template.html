@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatQalqon</title>
+<meta name="claude:search" content="MatQalqon is a Duolingo-style learning game in Uzbek, Russian and English for university calculus with a cybersecurity angle. Players follow a lesson path, read short explanations with animated graphs, then answer multiple-choice and numeric questions, solve step-by-step practical-class problems, and ask an AI tutor, while keeping hearts, XP and a daily streak. Covers integrals, multivariable calculus, series, Taylor and Fourier series.">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0e1322);--card:light-dark(#ffffff,#18203a);--ink:light-dark(#15203b,#eef2ff);--mut:light-dark(#5d6987,#a3aecb);--line:light-dark(#dfe5f3,#2a3456);--blue:#2f6bff;--blue2:light-dark(#1f4fd1,#5a8bff);--org:#ff7a1a;--ok:#22b36b;--okbg:light-dark(#dcf7e8,#123726);--bad:#ff4b55;--badbg:light-dark(#ffe1e3,#3d1720);--gold:#ffc226}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.k{font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+#top .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+#top h1{font-size:22px;margin:0;font-weight:900;flex:1;letter-spacing:.2px}
+.st{display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px}
+.st svg{width:22px;height:22px}
+</style>
+<header id="top"><div class="in"><h1>MatQalqon</h1><div class="lang" role="group" aria-label="Til / Язык / Language"><button data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div><button class="tipb" id="tipT" aria-label="Izohlarni o'chirish">i</button>
+<span class="st" title="Kunlik seriya"><svg viewBox="0 0 24 24"><path fill="#ffb02e" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/><path fill="#ffe08a" d="M12 12c1 1.5 2 2.3 2 3.8a2 2 0 0 1-4 0c0-1.2.9-2.3 2-3.8z"/></svg><span id="sStreak">0</span></span>
+<span class="st" title="XP"><svg viewBox="0 0 24 24"><path fill="#ffc226" d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><span id="sXp">0</span></span>
+</div></header>
+
+<style>
+main{max-width:760px;margin:auto;padding:16px 16px 80px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin:6px 0 22px}
+.hero svg{width:84px;height:96px}
+.hero h2{margin:0 0 4px;font-size:clamp(24px,5vw,32px);line-height:1.1;font-weight:900}
+.hero p{margin:0;color:var(--mut)}
+.prog{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .4s}
+.unit{background:var(--blue);color:#fff;border-radius:18px;padding:14px 18px;margin:26px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.unit.u1{background:#7b4dff}
+.unit h3{margin:0;font-size:20px;font-weight:900}
+.unit p{margin:2px 0 0;font-size:15px;opacity:.9}
+.prac{background:#fff;color:var(--blue2);border:0;border-radius:14px;padding:10px 16px;font-weight:900;min-height:44px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.path{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0}
+.node{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0}
+.node b{width:74px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:900;color:#fff;background:var(--blue);box-shadow:0 7px 0 var(--blue2);transition:transform .1s}
+.node:active b{transform:translateY(4px);box-shadow:0 3px 0 var(--blue2)}
+.node.done b{background:var(--gold);box-shadow:0 7px 0 #d99a00;color:#5a3b00}
+.node.lock b{background:var(--line);box-shadow:0 7px 0 light-dark(#c6cee3,#202842);color:var(--mut)}
+.node.lock{cursor:not-allowed}
+.node span{font-size:14px;font-weight:800;max-width:180px;text-align:center;line-height:1.2;color:var(--ink)}
+.node.cur b{outline:none}
+.topic{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.topic h4{margin:0;font-size:17px;font-weight:900;line-height:1.2}.topic h4 small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.parts{display:flex;gap:10px}
+.topic .node b{width:52px;height:50px;font-size:14px;box-shadow:0 5px 0 var(--blue2)}
+.topic .node.done b{box-shadow:0 5px 0 #d99a00}.topic .node.lock b{box-shadow:0 5px 0 light-dark(#c6cee3,#202842)}
+.topic .node.pr b{background:#7b4dff;box-shadow:0 5px 0 #5631c9}.topic .node.pr.done b{background:var(--gold);box-shadow:0 5px 0 #d99a00}.topic .node.pr.lock b{background:var(--line);box-shadow:0 5px 0 light-dark(#c6cee3,#202842)}
+.topic .node span{font-size:12px}
+#tip{position:fixed;z-index:40;pointer-events:none;background:#15203b;color:#fff;font-weight:800;font-size:14px;padding:5px 10px;border-radius:9px;white-space:nowrap;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:41;background:#15203b;color:#fff;font-weight:800;font-size:15px;padding:10px 16px;border-radius:12px;display:none;max-width:92vw;text-align:center}
+.lang{display:flex;border:2px solid rgba(255,255,255,.7);border-radius:12px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;color:#fff;font-weight:900;font-size:13px;padding:0 9px;min-height:32px;min-width:34px}
+.lang button.on{background:#fff;color:var(--blue2)}
+@media(max-width:400px){#top h1{font-size:19px}.lang button{padding:0 6px;min-width:30px}#top .in{gap:8px}}
+.tipb{border:2px solid rgba(255,255,255,.7);background:none;color:#fff;border-radius:50%;width:32px;height:32px;font-weight:900;font-size:16px;line-height:1;padding:0;flex:none}
+.lt .tipb{border-color:var(--line);color:var(--mut)}
+@media(max-width:420px){.topic{grid-template-columns:1fr}.parts{justify-content:space-around}}
+.prb{background:light-dark(#efe9ff,#251c47);border:2px solid #7b4dff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.aib{border:0;background:#7b4dff;color:#fff;font-weight:900;border-radius:12px;padding:8px 12px;min-height:40px;display:flex;align-items:center;gap:6px}
+.aib svg{width:18px;height:18px}
+#ai{display:none;position:fixed;inset:0;z-index:20;background:rgba(10,14,30,.55)}
+#ai .sh{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px 24px}
+#ai .sh>div{max-width:760px;margin:auto}
+#ai h3{margin:0 0 4px;font-size:22px;font-weight:900}
+#ai textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:70px;margin:8px 0}
+.prov{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.prov a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:12px 8px;font-weight:900;min-height:48px}
+.prov a small{display:block;font-weight:700;color:var(--mut);font-size:12px}
+#chat{display:grid;gap:14px;margin:12px 0}
+.qa{display:grid;gap:8px}
+.qa>.u{margin:0;padding:10px 14px;border-radius:14px;background:light-dark(#e3ebff,#1f2b55);justify-self:end;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+.qa>.a{padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;min-width:0}
+.qa .katex-display{overflow-x:auto;overflow-y:hidden;white-space:normal}
+.qa img{max-width:160px;max-height:160px;border-radius:12px;justify-self:end;border:2px solid var(--line)}
+.stp{border-left:4px solid var(--blue);padding:6px 0 6px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.stp b.h{display:block;color:var(--blue2);margin-bottom:2px}
+.stp.ans{border-color:var(--ok)}.stp.ans b.h{color:var(--ok)}
+.stat{font-size:14px;font-weight:800;margin:4px 0 0;display:flex;align-items:center;gap:8px}
+.stat i{width:10px;height:10px;border-radius:50%;background:var(--mut);display:inline-block}
+.stat.on i{background:var(--ok);box-shadow:0 0 0 4px light-dark(#c9f2dc,#123726)}
+.btn2.cam{background:#7b4dff;box-shadow:0 4px 0 #5631c9;display:flex;align-items:center;gap:8px;cursor:pointer}
+.btn2.cam svg{width:20px;height:20px}
+.btn2.cam.alt{background:#2f6bff;box-shadow:0 4px 0 #1f4fd1}
+.seg{display:flex;gap:6px;margin:2px 0 6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 12px;font-weight:800;font-size:13px;min-height:34px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.work{margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.08);overflow-x:auto}
+.work div{padding:3px 0;white-space:nowrap}
+.pcard{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;white-space:normal}
+.pcard>.ph{font-weight:900;color:#7b4dff;margin-bottom:4px}
+.btn2.here{background:var(--ok);box-shadow:0 4px 0 #168a51}
+.prov a.on{border-color:var(--ok);background:light-dark(#e6f8ee,#143224)}
+.prov a b{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:var(--ok);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-weight:800;font-size:14px;min-height:38px}
+.chips button.on{border-color:var(--ok);background:var(--ok);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn2{border:0;border-radius:14px;padding:12px 16px;font-weight:900;min-height:48px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2)}
+.btn2.g{background:var(--line);color:var(--ink);box-shadow:none}
+.note{font-size:13px;color:var(--mut);margin:4px 0}
+</style>
+<main id="home">
+<section class="hero">
+<svg viewBox="0 0 84 96" aria-hidden="true"><path d="M42 4 78 16v30c0 22-15 38-36 46C21 84 6 68 6 46V16z" fill="#2f6bff"/><path d="M42 12 70 22v24c0 17-11 30-28 37-17-7-28-20-28-37V22z" fill="#5a8bff"/><circle cx="31" cy="42" r="8" fill="#fff"/><circle cx="53" cy="42" r="8" fill="#fff"/><circle cx="33" cy="43" r="4" fill="#15203b"/><circle cx="55" cy="43" r="4" fill="#15203b"/><path d="M32 60q10 9 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><text x="42" y="31" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" font-family="Nunito">∫</text></svg>
+<div><h2 id="heroH">Salom! Bugun bitta dars qilamizmi?</h2><p id="heroP">Matematik analiz — kiberxavfsizlik misollari bilan. Har bir javob kompyuter algebrasi (SymPy) bilan tekshirilgan.</p><div class="prog"><i id="totProg" style="width:0"></i></div></div>
+</section>
+<div id="units"></div>
+</main>
+
+<style>
+#lesson{display:none;position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto}
+.lt{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.x{width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--mut);font-weight:900}
+.lp{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.lp i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .35s}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:900;color:var(--bad)}
+.hearts svg{width:24px;height:24px}
+.lb{max-width:760px;margin:auto;padding:8px 16px 150px}
+.tag{display:inline-block;font-size:14px;font-weight:800;color:var(--blue2);background:light-dark(#e3ebff,#1f2b55);padding:3px 10px;border-radius:9px;margin-bottom:8px}
+.lb h2{font-size:clamp(24px,5vw,32px);line-height:1.12;margin:0 0 12px;font-weight:900}
+.txt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;font-size:17px;overflow-x:auto}
+.txt .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+canvas{display:block;width:100%;height:240px;touch-action:pan-y;cursor:ew-resize;background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:14px}
+.cap{font-size:15px;color:var(--mut);margin:8px 4px 0}
+.again{margin-top:8px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 14px;font-weight:800;min-height:40px}
+.cy{border-color:#7b4dff}
+.lvl{display:inline-block;font-weight:900;font-size:14px;border-radius:9px;padding:3px 10px;color:#fff;margin-bottom:10px}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{text-align:left;border:2px solid var(--line);border-bottom-width:5px;background:var(--card);border-radius:16px;padding:14px 16px;min-height:56px;font-size:18px;overflow-x:auto}
+.opt.sel{border-color:var(--blue);background:light-dark(#e8efff,#1d2a57)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.numin{margin-top:16px;display:flex;gap:10px;align-items:center}
+.numin input{flex:1;font:inherit;font-size:22px;font-weight:800;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.foot{position:fixed;left:0;right:0;bottom:0;border-top:2px solid var(--line);background:var(--bg);z-index:11}
+.foot .in{max-width:760px;margin:auto;padding:14px 16px 18px}
+.foot.ok{background:var(--okbg);border-color:var(--ok)}
+.foot.no{background:var(--badbg);border-color:var(--bad)}
+.fb h4{margin:0 0 4px;font-size:21px;font-weight:900}
+.foot.ok h4{color:var(--ok)}.foot.no h4{color:var(--bad)}
+.fb p{margin:0 0 12px;font-size:16px;max-height:30vh;overflow-y:auto}
+.go{width:100%;border:0;border-radius:16px;padding:14px;font-size:18px;font-weight:900;color:#fff;background:var(--ok);box-shadow:0 5px 0 #168a51;min-height:52px;letter-spacing:.3px}
+.go:disabled{background:var(--line);box-shadow:none;color:var(--mut);cursor:default}
+.foot.no .go{background:var(--bad);box-shadow:0 5px 0 #c4303a}
+.res{text-align:center;padding-top:30px}
+.res svg{width:120px;height:136px}
+.bx{display:flex;gap:12px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+.bx div{border:2px solid var(--gold);border-radius:16px;padding:10px 18px;min-width:120px}
+.bx b{display:block;font-size:28px;font-weight:900}
+</style>
+<section id="lesson" aria-live="polite">
+<div class="lt"><button class="x" id="quit" aria-label="Darsdan chiqish">×</button><div class="lp"><i id="lpb"></i></div>
+<button class="tipb" id="tipT2" aria-label="Izohlarni o'chirish">i</button><button class="aib" id="aiBtn" aria-label="AI dan so'rash"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI</button><span class="hearts"><svg viewBox="0 0 24 24"><path fill="#ff4b55" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span id="hn">5</span></span></div>
+<div class="lb" id="lbody"></div>
+<div class="foot" id="foot"><div class="in"><div class="fb" id="fb"></div><button class="go" id="go">Davom etish</button></div></div>
+</section>
+
+<div id="tip" role="tooltip"></div><div id="toast" role="status"></div>
+<section id="ai" role="dialog" aria-label="AI yordamchi"><div class="sh"><div>
+<div class="row" style="justify-content:space-between;align-items:center"><h3 id="aiH">AI'dan so'rash</h3><button class="x" id="aiX" aria-label="Yopish">×</button></div>
+<p class="note" id="aiCtx"></p>
+<p class="stat" id="aiStat"></p>
+<textarea id="aiQ" placeholder=""></textarea>
+<div class="row">
+<button class="btn2 here" id="aiAsk" style="display:none">Claude</button>
+<label class="btn2 cam" id="photoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span id="photoL"></span><input type="file" id="photo" accept="image/*" capture="environment" hidden></label>
+</div>
+<p class="note" id="aiMsg"></p>
+<div id="chat"></div>
+<p class="note" style="margin-top:14px" id="aiPick"></p>
+<div class="prov" id="prov"></div>
+<p class="note" id="myAiL" style="margin-top:10px"></p>
+<div class="chips" id="myAi"></div>
+</div></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const I18N = {
+uz:{hero_h:"Salom! Bugun bitta dars qilamizmi?",hero_p:"Matematik analiz — kiberxavfsizlik misollari bilan. Har bir javob kompyuter algebrasi (SymPy) bilan tekshirilgan.",
+u1:"1-semestr: integrallar",u1s:"O'tilgan mavzular — takrorlash uchun",u2:"2-semestr: ko'p o'zgaruvchi va qatorlar",u2s:"Kelayotgan mavzular",
+prac:"Mashq",p1:"1-qism",p2:"2-qism",pa:"Amaliy",pl:"A",cont:"Davom etish",check:"Tekshirish",ansph:"Javobingiz",ansaria:"Javob",again:"Animatsiyani qaytadan",
+drag:"↔ Grafikni barmoq yoki sichqoncha bilan suring — qiymatlar o'zgaradi.",pr_tag:"Amaliy mashg'ulot",pr_hint:n=>`Masalani ${n} qadamda yechamiz. Qog'oz va ruchka oling!`,
+cy_tag:"Kiberxavfsizlikda",cy_h:"Bu qayerda kerak?",lv:{"past":"Kam bog'liq","o'rta":"O'rtacha bog'liq","yuqori":"Kuchli bog'liq"},
+tag_q:"Savol",tag_pr:"Amaliy",tag_prac:"Mashq",good:["Zo'r!","Ajoyib!","To'g'ri!","Barakalla!"],wrong:"Xato",rightans:"To'g'ri javob:",
+done_l:"Dars tugadi!",done_p:"Mashq tugadi!",acc:"Aniqlik",streak:"Kunlik seriya",fail_h:"Yuraklar tugadi",fail_p:"Hech gap yo'q — tushuntirishlarni yana bir bor ko'rib, qaytadan urinib ko'ring.",restart:"Qaytadan boshlash",
+ai_h:"AI'dan so'rash",ai_ph:"Savolingizni yozing (bo'sh qoldirsangiz — shu qismni oddiy tilda, misol bilan tushuntirib beradi)",ai_here:"Shu yerda so'rash (Claude)",
+ai_pick:"O'zingiz foydalanadigan AI'ni tanlang — u sizning akkauntingizda, savol tayyor holda ochiladi:",ai_ctx:(c,t)=>`Mavzu: ${c} — ${t}. Hozirgi qism savolga avtomatik qo'shiladi.`,
+ai_copy:"nusxalab ochadi — joylashtiring",ai_ready:"savol tayyor ochiladi",ai_copied:"Savol nusxalandi. Ochilgan oynada maydonni bosib turing va \"Joylashtirish\"ni tanlang.",
+ai_think:"O'ylayapti…",ai_rate:"Juda ko'p so'rov. Biroz kutib, qayta urinib ko'ring.",ai_err:"Hozir javob olib bo'lmadi. Yuqoridagi AI ilovalaridan birini tanlang.",
+ai_def:"Buni oddiy tilda, bitta sodda misol bilan tushuntirib bering.",pi_intro:"Men universitetda matematik analizni o'rganyapman (kiberxavfsizlik yo'nalishi).",
+pi_topic:"Mavzu",pi_expl:"Tushuntirish",pi_cy:"Kiberxavfsizlikdagi o'rni",pi_pr:"Amaliy masala",pi_q:"Savol",pi_opts:"Variantlar",pi_e:"To'g'ri javob tushuntirishi",pi_my:"Savolim",
+pi_lang:"Javobni o'zbek tilida, qisqa va tushunarli bering. Formulalarni LaTeX ($...$) bilan yozing.",
+photo:"Rasm: yechib berish",v_ans:"Faqat javoblar",v_exp:"Tushuntirish bilan",ph_think:"Rasm o'qilmoqda va yechilmoqda…",ph_next:"Keyingi qadam",ph_all:"Hammasini ko'rsatish",ph_ans:"Javob",ph_prob:n=>`${n}-masala`,ph_step:n=>`${n}-qadam`,ph_fail:"Rasmni o'qib bo'lmadi. Aniqroq rasm oling yoki pastdagi AI'lardan birini tanlang.",
+ph_ext:"So'rov nusxalandi. Pastdan o'z AI'ingizni oching, so'rovni joylashtiring va rasmni biriktiring.",
+ph_ask:"Rasmdagi BARCHA matematik masalalarni yech, har birini alohida. Har bir masala uchun: masala shartini yoz, yechimni qadamma-qadam ber (har bir qadam alohida, raqamlab, oddiy tilda), oxirida javobni yoz. O'zbek tilida javob ber. Formulalarni LaTeX ($...$) bilan yoz.",
+ph_ask_a:"Rasmdagi BARCHA matematik masalalarni yech. Tushuntirishsiz, faqat javoblarni ber: har bir masala uchun raqami va yakuniy javobi. O'zbek tilida. Formulalarni LaTeX ($...$) bilan yoz.",
+ph_json:"Rasmda bir yoki bir nechta matematik masala bor. HAR BIR masalani ALOHIDA, to'liq yech. Faqat JSON qaytar: {\"problems\":[{\"problem\":\"masala sharti\",\"work\":[\"$...$\"],\"steps\":[{\"title\":\"qisqa sarlavha\",\"text\":\"tushuntirish\"}],\"answer\":\"javob\"}]}. work — yechimning qisqa hisob zanjiri: 2–6 qator, har qatorda bitta formula (masalan $y'=2x+12$), so'zsiz. steps — 3–8 qadam: har qadamda qaysi qoida yoki formula ishlatilganini, nega aynan u ekanini va hisobning o'zini to'liq yoz, hech bir hisobni tashlab ketma. Talaba bu qadamlardan javob qayerdan kelganini tushunishi kerak. Agar rasmdagi yozuv aniq o'qilmasa, problem ichida nimani o'qiganingni ayt va qaysi joyi noaniqligini yoz. Matnni o'zbek tilida, formulalarni $...$ ichida LaTeX bilan yoz.",
+ph_json_a:"Rasmda bir yoki bir nechta matematik masala bor. HAR BIR masalani yech, tushuntirishsiz. Faqat JSON qaytar: {\"problems\":[{\"problem\":\"masala sharti (qisqa)\",\"answer\":\"yakuniy javob\"}]}. Rasmdagi har bir masala uchun bitta element. Matnni o'zbek tilida, formulalarni $...$ ichida LaTeX bilan yoz.",my_ai:"Mening AI'm (belgilang):",conn:"Ulangan",mine:"Siz tanlagan",claude_on:"Claude ulangan — shu yerda ishlaydi",claude_off:"Bu yerda ichki Claude yo'q — pastdagi AI ilovalaridan foydalaning",extra:"Qo'shimcha savol",tips_off:"Izohlar o'chirildi. Sahifani yangilasangiz, qaytadi.",sv_acc:"✓ Progress saqlandi — akkauntingizda",sv_dev:"✓ Progress saqlandi — shu qurilmada",tip_btn:"Izohlarni o'chirish",quit:"Darsdan chiqish",close:"Yopish",
+a_slope:"barchasida qiyalik",a_tan:"urinma qiyaligi = f(x) = ",a_sum:"yig'indi",a_exact:"aniq",a_area:"yuza",a_lim:"chegara",a_const:"(o'zgarmaydi)",a_step:"qadam",a_max:"maksimum",
+a_pieces:"bo'lak",a_cubes:"kubcha",a_len:"uzunlik",a_work:"ish",a_deg:"ko'phad darajasi",a_harm:"garmonikalar",a_last:"oxirgisi",
+tips:["Izohlarni o'chirish","Kunlik seriya","XP ochkolar","MatQalqon","Umumiy progress","Takrorlash mashqi","Semestr","Qulflangan","Bajarilgan","Tushuncha","Usul va misol","Amaliy masala","Mavzu","Chiqish","Dars progressi","AI yordamchi","Yuraklar","Tasdiqlash","Suring — o'zgaradi","Qayta ko'rish","Bog'liqlik darajasi","Javob varianti","Javob kiriting","AI ilovasi","Claude'dan so'rash","Savolingiz","Mavzu va qism","Masala sharti","Kiberxavfsizlikda","Tushuntirish","Til"]},
+ru:{hero_h:"Привет! Пройдём сегодня один урок?",hero_p:"Математический анализ на примерах из кибербезопасности. Каждый ответ проверен системой компьютерной алгебры (SymPy).",
+u1:"1-й семестр: интегралы",u1s:"Пройденные темы — для повторения",u2:"2-й семестр: несколько переменных и ряды",u2s:"Предстоящие темы",
+prac:"Повторение",p1:"Часть 1",p2:"Часть 2",pa:"Практика",pl:"П",cont:"Продолжить",check:"Проверить",ansph:"Ваш ответ",ansaria:"Ответ",again:"Повторить анимацию",
+drag:"↔ Проведите по графику пальцем или мышью — значения меняются.",pr_tag:"Практическое занятие",pr_hint:n=>`Решим задачу за ${n} шага. Возьмите бумагу и ручку!`,
+cy_tag:"В кибербезопасности",cy_h:"Где это нужно?",lv:{"past":"Слабая связь","o'rta":"Средняя связь","yuqori":"Сильная связь"},
+tag_q:"Вопрос",tag_pr:"Практика",tag_prac:"Повторение",good:["Отлично!","Супер!","Верно!","Молодец!"],wrong:"Неверно",rightans:"Правильный ответ:",
+done_l:"Урок пройден!",done_p:"Повторение окончено!",acc:"Точность",streak:"Дней подряд",fail_h:"Сердца закончились",fail_p:"Ничего страшного — ещё раз посмотрите объяснения и попробуйте снова.",restart:"Начать заново",
+ai_h:"Спросить ИИ",ai_ph:"Напишите вопрос (если оставить пустым — ИИ объяснит эту часть простыми словами с примером)",ai_here:"Спросить здесь (Claude)",
+ai_pick:"Выберите ИИ, которым вы пользуетесь — он откроется в вашем аккаунте с готовым вопросом:",ai_ctx:(c,t)=>`Тема: ${c} — ${t}. Текущая часть автоматически добавляется к вопросу.`,
+ai_copy:"копирует и открывает — вставьте",ai_ready:"открывается с вопросом",ai_copied:"Вопрос скопирован. В открывшемся окне нажмите и удерживайте поле ввода, затем выберите «Вставить».",
+ai_think:"Думает…",ai_rate:"Слишком много запросов. Подождите немного и попробуйте снова.",ai_err:"Сейчас не удалось получить ответ. Выберите одно из ИИ-приложений выше.",
+ai_def:"Объясните это простыми словами на одном простом примере.",pi_intro:"Я изучаю математический анализ в университете (направление «кибербезопасность»).",
+pi_topic:"Тема",pi_expl:"Объяснение",pi_cy:"Роль в кибербезопасности",pi_pr:"Практическая задача",pi_q:"Вопрос",pi_opts:"Варианты",pi_e:"Объяснение правильного ответа",pi_my:"Мой вопрос",
+pi_lang:"Ответьте по-русски, кратко и понятно. Формулы пишите в LaTeX ($...$).",
+photo:"Фото: решить",v_ans:"Только ответы",v_exp:"С объяснением",ph_think:"Читаю фото и решаю…",ph_next:"Следующий шаг",ph_all:"Показать всё",ph_ans:"Ответ",ph_prob:n=>`Задача ${n}`,ph_step:n=>`Шаг ${n}`,ph_fail:"Не удалось прочитать фото. Сделайте снимок чётче или выберите ИИ ниже.",
+ph_ext:"Запрос скопирован. Откройте свой ИИ ниже, вставьте запрос и прикрепите фото.",
+ph_ask:"Реши ВСЕ математические задачи на фото, каждую отдельно. Для каждой задачи: перепиши условие, дай решение по шагам (каждый шаг отдельно, с номером, простыми словами), в конце — ответ. Отвечай по-русски. Формулы пиши в LaTeX ($...$).",
+ph_ask_a:"Реши ВСЕ математические задачи на фото. Без объяснений, только ответы: для каждой задачи её номер и итоговый ответ. По-русски. Формулы пиши в LaTeX ($...$).",
+ph_json:"На фото одна или несколько математических задач. Реши КАЖДУЮ задачу ОТДЕЛЬНО и полностью. Верни только JSON: {\"problems\":[{\"problem\":\"условие задачи\",\"work\":[\"$...$\"],\"steps\":[{\"title\":\"короткий заголовок\",\"text\":\"объяснение\"}],\"answer\":\"ответ\"}]}. work — короткая цепочка вычислений: 2–6 строк, в каждой одна формула (например $y'=2x+12$), без слов. steps — 3–8 шагов: в каждом шаге напиши, какое правило или формулу применяем, почему именно её, и само вычисление полностью, не пропуская ни одного действия. Студент должен понять из шагов, откуда взялся ответ. Если запись на фото читается нечётко, напиши в problem, что именно прочитано и какое место неясно. Текст по-русски, формулы — в LaTeX внутри $...$.",
+ph_json_a:"На фото одна или несколько математических задач. Реши КАЖДУЮ задачу, без объяснений. Верни только JSON: {\"problems\":[{\"problem\":\"условие (кратко)\",\"answer\":\"итоговый ответ\"}]}. По одному элементу на каждую задачу с фото. Текст по-русски, формулы — в LaTeX внутри $...$.",my_ai:"Мой ИИ (отметьте):",conn:"Подключён",mine:"Ваш выбор",claude_on:"Claude подключён — работает здесь",claude_off:"Встроенного Claude здесь нет — используйте ИИ-приложения ниже",extra:"Дополнительный вопрос",tips_off:"Подсказки выключены. Они вернутся после обновления страницы.",sv_acc:"✓ Прогресс сохранён — в вашем аккаунте",sv_dev:"✓ Прогресс сохранён — на этом устройстве",tip_btn:"Выключить подсказки",quit:"Выйти из урока",close:"Закрыть",
+a_slope:"у всех наклон",a_tan:"наклон касательной = f(x) = ",a_sum:"сумма",a_exact:"точно",a_area:"площадь",a_lim:"предел",a_const:"(не меняется)",a_step:"шаг",a_max:"максимум",
+a_pieces:"частей",a_cubes:"кубиков",a_len:"длина",a_work:"работа",a_deg:"степень многочлена",a_harm:"гармоник",a_last:"последняя",
+tips:["Выключить подсказки","Дней подряд","Очки XP","MatQalqon","Общий прогресс","Повторение","Семестр","Закрыто","Пройдено","Понятие","Метод и пример","Практическая задача","Тема","Выйти","Прогресс урока","ИИ-помощник","Сердца","Подтвердить","Проведите — меняется","Повторить","Степень связи","Вариант ответа","Введите ответ","ИИ-приложение","Спросить Claude","Ваш вопрос","Тема и часть","Условие задачи","В кибербезопасности","Объяснение","Язык"]},
+en:{hero_h:"Hi! Shall we do one lesson today?",hero_p:"Calculus with cybersecurity examples. Every answer is checked with a computer algebra system (SymPy).",
+u1:"Semester 1: integrals",u1s:"Topics already covered — for revision",u2:"Semester 2: several variables and series",u2s:"Upcoming topics",
+prac:"Review",p1:"Part 1",p2:"Part 2",pa:"Practical",pl:"P",cont:"Continue",check:"Check",ansph:"Your answer",ansaria:"Answer",again:"Replay animation",
+drag:"↔ Drag across the graph with your finger or mouse — the values change.",pr_tag:"Practical class",pr_hint:n=>`We'll solve it in ${n} steps. Grab a pen and paper!`,
+cy_tag:"In cybersecurity",cy_h:"Where is this used?",lv:{"past":"Low relevance","o'rta":"Medium relevance","yuqori":"High relevance"},
+tag_q:"Question",tag_pr:"Practical",tag_prac:"Review",good:["Great!","Awesome!","Correct!","Well done!"],wrong:"Not quite",rightans:"Correct answer:",
+done_l:"Lesson complete!",done_p:"Review complete!",acc:"Accuracy",streak:"Day streak",fail_h:"Out of hearts",fail_p:"No worries — look at the explanations again and try once more.",restart:"Start again",
+ai_h:"Ask AI",ai_ph:"Type your question (leave it empty to get this part explained simply, with an example)",ai_here:"Ask here (Claude)",
+ai_pick:"Pick the AI you use — it opens in your own account with the question ready:",ai_ctx:(c,t)=>`Topic: ${c} — ${t}. The current part is added to your question automatically.`,
+ai_copy:"copies and opens — paste it",ai_ready:"opens with the question",ai_copied:"Question copied. In the window that opens, press and hold the text box and choose \"Paste\".",
+ai_think:"Thinking…",ai_rate:"Too many requests. Wait a little and try again.",ai_err:"Couldn't get an answer right now. Pick one of the AI apps above.",
+ai_def:"Explain this in simple words with one simple example.",pi_intro:"I'm studying calculus at university (cybersecurity major).",
+pi_topic:"Topic",pi_expl:"Explanation",pi_cy:"Role in cybersecurity",pi_pr:"Practical problem",pi_q:"Question",pi_opts:"Options",pi_e:"Explanation of the correct answer",pi_my:"My question",
+pi_lang:"Answer in English, briefly and clearly. Write formulas in LaTeX ($...$).",
+photo:"Photo: solve it",v_ans:"Answers only",v_exp:"With explanation",ph_think:"Reading the photo and solving…",ph_next:"Next step",ph_all:"Show all",ph_ans:"Answer",ph_prob:n=>`Problem ${n}`,ph_step:n=>`Step ${n}`,ph_fail:"Couldn't read the photo. Take a clearer picture or pick an AI below.",
+ph_ext:"Request copied. Open your AI below, paste the request and attach the photo.",
+ph_ask:"Solve ALL the math problems in the photo, each one separately. For each problem: write out the problem, give the solution step by step (each step separately, numbered, in simple words), and the answer at the end. Answer in English. Write formulas in LaTeX ($...$).",
+ph_ask_a:"Solve ALL the math problems in the photo. No explanations, answers only: for each problem, its number and final answer. In English. Write formulas in LaTeX ($...$).",
+ph_json:"The photo shows one or more math problems. Solve EACH problem SEPARATELY and completely. Return only JSON: {\"problems\":[{\"problem\":\"the problem text\",\"work\":[\"$...$\"],\"steps\":[{\"title\":\"short title\",\"text\":\"explanation\"}],\"answer\":\"answer\"}]}. work is the short chain of calculations: 2–6 lines, one formula per line (e.g. $y'=2x+12$), no words. steps is 3–8 steps: in each, say which rule or formula is used, why that one, and write the calculation in full without skipping any operation. The student must be able to see from the steps where the answer came from. If the writing in the photo is unclear, say in problem what you read and which part is unclear. Text in English, formulas in LaTeX inside $...$.",
+ph_json_a:"The photo shows one or more math problems. Solve EACH problem, without explanations. Return only JSON: {\"problems\":[{\"problem\":\"the problem (short)\",\"answer\":\"final answer\"}]}. One element per problem in the photo. Text in English, formulas in LaTeX inside $...$.",my_ai:"My AI (tap to mark):",conn:"Connected",mine:"Your pick",claude_on:"Claude is connected — works right here",claude_off:"No built-in Claude here — use the AI apps below",extra:"Extra question",tips_off:"Tips turned off. They'll come back when you refresh the page.",sv_acc:"✓ Progress saved to your account",sv_dev:"✓ Progress saved on this device",tip_btn:"Turn off tips",quit:"Leave lesson",close:"Close",
+a_slope:"slope for all",a_tan:"tangent slope = f(x) = ",a_sum:"sum",a_exact:"exact",a_area:"area",a_lim:"limit",a_const:"(constant)",a_step:"step",a_max:"maximum",
+a_pieces:"pieces",a_cubes:"cubes",a_len:"length",a_work:"work",a_deg:"polynomial degree",a_harm:"harmonics",a_last:"last",
+tips:["Turn off tips","Day streak","XP points","MatQalqon","Overall progress","Review","Semester","Locked","Completed","Concept","Method and example","Practical problem","Topic","Leave","Lesson progress","AI helper","Hearts","Confirm","Drag — it changes","Replay","Relevance level","Answer option","Enter your answer","AI app","Ask Claude","Your question","Topic and part","Problem statement","In cybersecurity","Explanation","Language"]}
+};
+const DATA_ALL = /*DATA*/null;
+let LANG = 'uz';
+try { const l = localStorage.getItem('matqalqon-lang'); if (l && DATA_ALL[l]) LANG = l; } catch(e) {}
+let DATA = DATA_ALL[LANG], T = I18N[LANG];
+const DEC = () => LANG === 'en' ? '.' : ',';
+const $ = id => document.getElementById(id);
+const KEY = 'matqalqon-v1';
+let S = {xp:0, done:{}, streak:0, last:''};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch(e) {}
+let DB = null, UPATH = null, chain = Promise.resolve();
+const save = () => {
+  S.ts = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+  if (DB && UPATH) { const copy = JSON.parse(JSON.stringify(S)); chain = chain.then(() => DB.doc(UPATH).set(copy)).catch(() => {}); }
+};
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
+const yest = () => { const d = new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
+if (S.last && S.last !== today() && S.last !== yest()) S.streak = 0;
+
+const lid = L => 'S'+L.sem+'-'+L.code;
+const md = s => s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const math = el => { if (window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); };
+const LVC = {"past":"#8a94b0","o'rta":"#ff9f1a","yuqori":"#22b36b"};
+const UNITS = [{sem:1, cls:'u1', n:'u1', s:'u1s'}, {sem:2, cls:'', n:'u2', s:'u2s'}];
+
+function stats(){
+  $('sXp').textContent = S.xp; $('sStreak').textContent = S.streak;
+  const n = Object.keys(S.done).length; $('totProg').style.width = (100*n/(DATA.length*3))+'%';
+}
+
+const PARTS = [['1','p1'],['2','p2'],['p','pa']];
+// migrate old progress (whole lesson done -> parts 1 and 2)
+DATA.forEach(L => { if (S.done[lid(L)]) { S.done[lid(L)+'~1'] = 1; S.done[lid(L)+'~2'] = 1; delete S.done[lid(L)]; } });
+const TOTAL = DATA.length*3;
+function home(){
+  stats();
+  $('units').innerHTML = UNITS.map(u => {
+    const ls = DATA.filter(L => L.sem === u.sem);
+    let open = true, curSet = false, anyDone = false;
+    const rows = ls.map(L => {
+      const nodes = PARTS.map(([p,lab]) => {
+        const key = lid(L)+'~'+p, done = !!S.done[key], avail = open;
+        if (done) anyDone = true;
+        if (!done) open = false;
+        let cls = (p==='p'?'pr ':'') + (done ? 'done' : (avail ? '' : 'lock'));
+        if (avail && !done && !curSet) { cls += ' cur'; curSet = true; }
+        return `<button class="node ${cls}" data-id="${key}" ${avail?'':'aria-disabled="true"'}><b>${p==='p'?T.pl:p}</b><span>${T[lab]}</span></button>`;
+      }).join('');
+      return `<div class="topic"><h4><small>${L.code}</small>${L.title}</h4><div class="parts">${nodes}</div></div>`;
+    }).join('');
+    return `<div class="unit ${u.cls}"><div><h3>${T[u.n]}</h3><p>${T[u.s]}</p></div>${anyDone?`<button class="prac" data-sem="${u.sem}">${T.prac}</button>`:''}</div>${rows}`;
+  }).join('');
+}
+
+$('units').addEventListener('click', e => {
+  const p = e.target.closest('.prac');
+  if (p) { practice(+p.dataset.sem); return; }
+  const b = e.target.closest('.node');
+  if (!b || b.classList.contains('lock')) return;
+  const [id, part] = b.dataset.id.split('~');
+  start(DATA.find(L => lid(L) === id), part);
+});
+
+/* ---------- sound ---------- */
+let AC = null;
+function beep(ok){
+  try {
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = ok ? [660,880] : [300,220];
+    notes.forEach((f,i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, AC.currentTime+i*0.09); g.gain.exponentialRampToValueAtTime(0.15, AC.currentTime+i*0.09+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+i*0.09+0.16); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime+i*0.09); o.stop(AC.currentTime+i*0.09+0.18); });
+  } catch(e) {}
+}
+
+/* ---------- lesson engine ---------- */
+let R = null; // run state
+function start(L, part){
+  const steps = [];
+  if (part === '1') { steps.push({k:'card', c:L.cards[0]}); L.qs.slice(0,3).forEach(q => steps.push({k:'q', q})); }
+  else if (part === '2') { L.cards.slice(1).forEach(c => steps.push({k:'card', c})); steps.push({k:'card', c:L.ex}); steps.push({k:'cyber'});
+    [L.qs[3], ...L.q2].forEach(q => steps.push({k:'q', q})); }
+  else { steps.push({k:'prob'}); L.pr.steps.forEach(q => steps.push({k:'q', q, pr:1})); }
+  R = {L, part, key:lid(L)+'~'+part, steps, i:0, hearts:5, total:steps.length, firstTry:0, practice:false};
+  open();
+}
+function practice(sem){
+  const pool = [];
+  DATA.filter(L => L.sem === sem && S.done[lid(L)+'~1']).forEach(L => [...L.qs, ...L.q2].forEach(q => pool.push(q)));
+  for (let i = pool.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
+  const qs = pool.slice(0,6);
+  R = {L:{code:T.prac, title:'', sem}, steps:qs.map(q => ({k:'q', q})), i:0, hearts:5, total:qs.length, firstTry:0, wrongIds:new Set(), practice:true};
+  open();
+}
+function open(){ $('lesson').style.display = 'block'; document.body.style.overflow = 'hidden'; render(); }
+function close(){ stopAnim(); $('lesson').style.display = 'none'; document.body.style.overflow = ''; home(); }
+$('quit').onclick = close;
+
+function bar(){ $('lpb').style.width = (100*Math.min(R.i,R.total)/R.total)+'%'; $('hn').textContent = R.hearts; }
+
+function render(){
+  stopAnim(); bar();
+  const st = R.steps[R.i], body = $('lbody'), foot = $('foot'), go = $('go');
+  foot.className = 'foot'; $('fb').innerHTML = ''; go.disabled = false; go.textContent = T.cont;
+  const L = R.L;
+  if (st.k === 'card') {
+    const c = st.c;
+    body.innerHTML = `<span class="tag">${L.code} · ${L.title}</span><h2>${c.t}</h2><div class="txt">${md(c.x)}</div>` +
+      (c.anim ? `<canvas id="cv"></canvas>${c.cap?`<p class="cap">${md(c.cap)}</p>`:''}<p class="cap" style="margin-top:4px">${T.drag}</p><button class="again" id="again">${T.again}</button>` : '');
+    math(body);
+    if (c.anim) { playAnim(c.anim); $('again').onclick = () => playAnim(c.anim); }
+    go.onclick = next;
+  } else if (st.k === 'prob') {
+    body.innerHTML = `<span class="tag">${L.code} · ${T.pr_tag}</span><h2>${L.pr.t}</h2><div class="txt cy">${md(L.pr.x)}<p style="margin:12px 0 0;color:var(--mut)">${T.pr_hint(L.pr.steps.length)}</p></div>`;
+    math(body); go.onclick = next;
+  } else if (st.k === 'cyber') {
+    body.innerHTML = `<span class="tag">${L.code} · ${T.cy_tag}</span><h2>${T.cy_h}</h2><div class="txt cy"><span class="lvl" style="background:${LVC[L.lvl]}">${T.lv[L.lvl]}</span><div>${md(L.cyber)}</div></div>`;
+    math(body); go.onclick = next;
+  } else {
+    const q = st.q;
+    let sel = null;
+    body.innerHTML = `<span class="tag">${R.practice ? T.tag_prac : L.code+(st.pr?' · '+T.tag_pr:' · '+T.tag_q)}</span>${st.pr?`<div class="prb"><b>${L.pr.t}.</b> ${md(L.pr.x)}</div>`:''}<h2 style="font-size:22px">${md(q.q)}</h2>` +
+      (q.k === 'mc'
+        ? `<div class="opts">${q.o.map((o,i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`
+        : `<div class="numin"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${T.ansph}" aria-label="${T.ansaria}"></div>`);
+    math(body);
+    go.textContent = T.check; go.disabled = true;
+    if (q.k === 'mc') {
+      body.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (R.checked) return;
+        body.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+        b.classList.add('sel'); sel = +b.dataset.i; go.disabled = false;
+      });
+    } else {
+      const inp = $('ans');
+      inp.oninput = () => { go.disabled = inp.value.trim() === ''; };
+      inp.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); };
+      setTimeout(() => inp.focus(), 50);
+    }
+    R.checked = false;
+    go.onclick = () => {
+      if (R.checked) { next(); return; }
+      let ok;
+      if (q.k === 'mc') ok = sel === q.a;
+      else {
+        const v = parseFloat($('ans').value.replace(',', '.').replace(/\s/g,''));
+        ok = !isNaN(v) && Math.abs(v - q.a) <= Math.max(q.tol, 1e-9);
+      }
+      R.checked = true; beep(ok);
+      if (q.k === 'mc') body.querySelectorAll('.opt').forEach((b,i) => { if (i === q.a) b.classList.add('good'); else if (i === sel) b.classList.add('wrong'); });
+      else $('ans').disabled = true;
+      const qid = R.i + ':' + q.q;
+      if (ok) {
+        if (!st.retry) R.firstTry++;
+        foot.className = 'foot ok';
+        $('fb').innerHTML = `<h4>${T.good[Math.floor(Math.random()*4)]}</h4><p>${md(q.e)}</p>`;
+      } else {
+        R.hearts--; bar();
+        foot.className = 'foot no';
+        const right = q.k === 'mc' ? q.o[q.a] : String(q.a).replace('.', DEC());
+        $('fb').innerHTML = `<h4>${T.wrong}</h4><p>${T.rightans} ${right}<br>${md(q.e)}</p>`;
+        R.steps.push({k:'q', q, retry:true, pr:st.pr}); R.total++;
+      }
+      math($('fb'));
+      go.textContent = T.cont;
+    };
+  }
+}
+
+function next(){
+  if (R.hearts <= 0) { fail(); return; }
+  R.i++;
+  if (R.i >= R.steps.length) { finish(); return; }
+  render(); $('lesson').scrollTop = 0;
+}
+
+const MASCOT = document.querySelector('.hero svg').outerHTML;
+function finish(){
+  stopAnim(); $('lpb').style.width = '100%';
+  const nq = R.steps.filter(s => s.k === 'q' && !s.retry).length;
+  const xp = (R.practice ? 5 : 10) + R.firstTry;
+  S.xp += xp;
+  if (!R.practice) S.done[R.key] = 1;
+  if (S.last !== today()) { S.streak = (S.last === yest() ? S.streak : 0) + 1; S.last = today(); }
+  save();
+  $('lbody').innerHTML = `<div class="res">${MASCOT}<h2>${R.practice ? T.done_p : T.done_l}</h2><p>${R.L.code}${R.L.title?' · '+R.L.title:''}${R.part?' · '+({'1':T.p1,'2':T.p2,'p':T.pr_tag})[R.part]:''}</p>
+    <div class="bx"><div><b>+${xp}</b>XP</div><div><b>${nq ? Math.round(100*R.firstTry/nq) : 100}%</b>${T.acc}</div><div><b>${S.streak}</b>${T.streak}</div></div>${R.practice ? '' : `<p class="note">${DB ? T.sv_acc : T.sv_dev}</p>`}</div>`;
+  $('foot').className = 'foot'; $('fb').innerHTML = ''; $('go').disabled = false; $('go').textContent = T.cont; $('go').onclick = close;
+}
+function fail(){
+  stopAnim();
+  $('lbody').innerHTML = `<div class="res">${MASCOT}<h2>${T.fail_h}</h2><p>${T.fail_p}</p></div>`;
+  $('foot').className = 'foot'; $('fb').innerHTML = ''; $('go').textContent = T.restart;
+  const L = R.L, pr = R.practice;
+  const part = R.part; $('go').onclick = () => pr ? practice(L.sem) : start(L, part);
+}
+
+/* ---------- animations ---------- */
+let raf = 0;
+function stopAnim(){ cancelAnimationFrame(raf); raf = 0; }
+const F = s => (new Function('return ' + s))();
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function playAnim(a){
+  stopAnim();
+  const cv = $('cv'); if (!cv) return;
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+  const C = {ink: dark?'#eef2ff':'#15203b', mut: dark?'#a3aecb':'#5d6987', line: dark?'#2a3456':'#dfe5f3', bg: dark?'#18203a':'#ffffff', blue:'#2f6bff', org:'#ff7a1a', ok:'#22b36b', vio:'#7b4dff'};
+  const [x0,x1] = a.xr || [0,1], [y0,y1] = a.yr || [0,1], P = 14;
+  const X = x => P + (x-x0)/(x1-x0)*(W-2*P), Y = y => H-P - (y-y0)/(y1-y0)*(H-2*P);
+  const IX = px => x0 + (px-P)/(W-2*P)*(x1-x0), IY = py => y0 + (H-P-py)/(H-2*P)*(y1-y0);
+  const clear = () => { g.fillStyle = C.bg; g.fillRect(0,0,W,H); };
+  const axes = () => { g.strokeStyle = C.line; g.lineWidth = 1.5; g.beginPath();
+    if (y0<0&&y1>0){ g.moveTo(P,Y(0)); g.lineTo(W-P,Y(0)); } if (x0<0&&x1>0){ g.moveTo(X(0),P); g.lineTo(X(0),H-P); } g.stroke(); };
+  const curve = (f, col, w=3, a=x0, b=x1) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); let pen = false;
+    for (let i=0;i<=400;i++){ const x = a+(b-a)*i/400, v = f(x); if (!isFinite(v) || v>y1+(y1-y0) || v<y0-(y1-y0)) { pen=false; continue; }
+      pen ? g.lineTo(X(x),Y(v)) : g.moveTo(X(x),Y(v)); pen = true; } g.stroke(); };
+  const label = (s, x, y, col=C.ink) => { g.fillStyle = col; g.font = '800 15px Nunito, sans-serif'; g.fillText(s, x, y); };
+  const dot = (x,y,col,r=6) => { g.fillStyle = col; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); };
+  const fmt = v => (Math.round(v*10000)/10000).toString().replace('.', DEC());
+  const dn = s => s.replace(/(\d),(\d)/g, '$1'+DEC()+'$2');
+  // heat map cache
+  let heatImg = null;
+  const heat = (f, lv, HH=H) => {
+    if (!heatImg) {
+      const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const h = c2.getContext('2d');
+      let mn = Infinity, mx = -Infinity; const st = 4, vals = [];
+      for (let py=0; py<H; py+=st) for (let px=0; px<W; px+=st){ const v = f(IX(px),IY(py)); vals.push(v); if (v<mn) mn=v; if (v>mx) mx=v; }
+      let k = 0;
+      for (let py=0; py<H; py+=st) for (let px=0; px<W; px+=st){ const u = (vals[k++]-mn)/(mx-mn||1);
+        h.fillStyle = `hsl(${225-200*u},85%,${dark? 22+28*u : 92-30*u}%)`; h.fillRect(px,py,st,st); }
+      if (lv) { h.strokeStyle = dark ? 'rgba(255,255,255,.55)' : 'rgba(21,32,59,.45)'; h.lineWidth = 1.2;
+        lv.forEach(c => { for (let py=0; py<H; py+=2) for (let px=0; px<W; px+=2){ const a1 = f(IX(px),IY(py))-c, a2 = f(IX(px+2),IY(py))-c, a3 = f(IX(px),IY(py+2))-c;
+          if (a1*a2<0 || a1*a3<0) h.fillRect(px,py,1.6,1.6); } }); }
+      heatImg = c2;
+    }
+    g.drawImage(heatImg,0,0,W,HH);
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = a.t === 'cube' ? 4000 : 5000;
+  const t0 = performance.now();
+  const frame = now => {
+    const p = reduce ? 1 : Math.min(1, (now - t0)/DUR);
+    clear(); draw(p);
+    if (p < 1) raf = requestAnimationFrame(frame);
+  };
+  let draw;
+  switch (a.t) {
+    case 'family': { const Fn = F(a.F); const ks = [-2,-1,0,1,2], gap = 1.6;
+      draw = p => { axes(); const xs = x0+(x1-x0)*(0.08+0.72*p), s = (Fn(xs+1e-4)-Fn(xs-1e-4))/2e-4;
+        ks.forEach(k => curve(x => Fn(x)+k*gap, k===0?C.blue:C.mut, k===0?3.5:1.6));
+        ks.forEach(k => { const lx = x0+(x1-x0)*(xs < (x0+x1)/2 ? 0.84 : 0.03), ly = Y(Fn(lx)+k*gap); const s0 = 'C = '+fmt(k*gap).replace('-','−');
+          g.font = '800 13px Nunito, sans-serif'; const tw = g.measureText(s0).width;
+          g.fillStyle = C.bg; g.fillRect(X(lx)-3, ly-9, tw+6, 18); g.strokeStyle = k===0?C.blue:C.mut; g.lineWidth = 1; g.strokeRect(X(lx)-3, ly-9, tw+6, 18);
+          g.fillStyle = k===0?C.blue:C.mut; g.fillText(s0, X(lx), ly+4.5); });
+        ks.forEach(k => { const yv = Fn(xs)+k*gap, px = X(xs), py = Y(yv);
+          let dx = X(xs+0.01)-px, dy = Y(yv+0.01*s)-py; const m = Math.hypot(dx,dy)||1; dx = dx/m*34; dy = dy/m*34;
+          g.strokeStyle = C.org; g.lineWidth = 3; g.beginPath(); g.moveTo(px-dx,py-dy); g.lineTo(px+dx,py+dy); g.stroke();
+          dot(px,py,C.org,5); });
+        g.fillStyle = C.bg; g.fillRect(14,8,250,26);
+        label("x = "+fmt(xs)+":  "+T.a_slope+" = "+fmt(s), 20, 26, C.org); }; break; }
+    case 'tangent': { const Fn = F(a.F), f = F(a.f); draw = p => { axes(); curve(f, C.blue, 2.5); curve(Fn, C.org, 3.5);
+      const xs = x0+(x1-x0)*(0.08+0.72*p), yv = Fn(xs), s = f(xs), px = X(xs), py = Y(yv);
+      let dx = X(xs+0.01)-px, dy = Y(yv+0.01*s)-py; const m = Math.hypot(dx,dy)||1; dx = dx/m*48; dy = dy/m*48;
+      const by = Math.max(P, Math.min(H-P, Y(s)));
+      g.setLineDash([5,5]); g.strokeStyle = C.mut; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px,py); g.lineTo(px,by); g.stroke(); g.setLineDash([]);
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(px-dx,py-dy); g.lineTo(px+dx,py+dy); g.stroke();
+      dot(px,py,C.org,6); dot(px,by,C.blue,5);
+      g.fillStyle = C.bg; g.fillRect(14,8,270,26);
+      label(T.a_tan+fmt(s), 20, 26); }; break; }
+    case 'plot': { const fs = a.fs.map(F); draw = p => { axes(); fs.forEach((f,i) => curve(f, i?C.org:C.blue, 3, x0, x0+(x1-x0)*p)); }; break; }
+    case 'riemann': { const f = F(a.f); draw = p => { axes(); const n = Math.max(1, Math.round(2**(1+p*6))), w=(a.b-a.a)/n; let s=0;
+      g.fillStyle = 'rgba(47,107,255,.28)'; g.strokeStyle = C.blue; g.lineWidth = 1;
+      for (let i=0;i<n;i++){ const xm=a.a+(i+0.5)*w, h=f(xm); s+=h*w; g.fillRect(X(a.a+i*w),Y(h),X(a.a+(i+1)*w)-X(a.a+i*w),Y(0)-Y(h)); if (n<=32) g.strokeRect(X(a.a+i*w),Y(h),X(a.a+(i+1)*w)-X(a.a+i*w),Y(0)-Y(h)); }
+      curve(f, C.org, 3); label("n = "+n+"   "+T.a_sum+" = "+fmt(s), 20, 26); label(T.a_exact+": "+fmt(a.exact), 20, 46, C.mut); }; break; }
+    case 'improper': { const f = F(a.f); draw = p => { axes(); const b = a.a + (x1-a.a-0.3)*p + 0.01; g.fillStyle='rgba(47,107,255,.3)'; g.beginPath(); g.moveTo(X(a.a),Y(0));
+      for (let i=0;i<=200;i++){ const x=a.a+(b-a.a)*i/200; g.lineTo(X(x),Y(f(x))); } g.lineTo(X(b),Y(0)); g.fill(); curve(f, C.org, 3, a.a, x1);
+      label("b = "+fmt(b)+"   "+T.a_area+" = "+fmt(1-1/b), W*0.38, 30); label(T.a_lim+": "+a.lim, W*0.38, 50, C.mut); }; break; }
+    case 'between': { const f = F(a.f), gg = F(a.g); draw = p => { axes(); const b = a.a+(a.b-a.a)*p; g.fillStyle='rgba(123,77,255,.3)'; g.beginPath();
+      for (let i=0;i<=100;i++){ const x=a.a+(b-a.a)*i/100; i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x))); }
+      for (let i=100;i>=0;i--){ const x=a.a+(b-a.a)*i/100; g.lineTo(X(x),Y(gg(x))); } g.fill(); curve(f,C.blue,3); curve(gg,C.org,3);
+      label(T.a_area+" = "+fmt(b*b/2-b*b*b/3), 20, 26); }; break; }
+    case 'heat': { const f = F(a.f); draw = p => { heat(f, a.lv); const ang = p*6.28, rr = 1.2; dot(X(rr*Math.cos(ang)),Y(rr*Math.sin(ang)),C.org,7);
+      label("f = "+fmt(f(rr*Math.cos(ang),rr*Math.sin(ang))), 20, 26); }; break; }
+    case 'heatpath': { const f = F(a.f), px = F(a.px), py = F(a.py); draw = p => { heat(f, a.lv); const tt = p*6.283;
+      g.strokeStyle=C.org; g.lineWidth=3; g.beginPath(); for (let i=0;i<=100;i++){ const s=tt*i/100; i?g.lineTo(X(px(s)),Y(py(s))):g.moveTo(X(px(s)),Y(py(s))); } g.stroke();
+      dot(X(px(tt)),Y(py(tt)),C.org,7); label("z = "+fmt(f(px(tt),py(tt)))+"  "+T.a_const, 20, 26); }; break; }
+    case 'slice': { const f = F(a.f), fx = F(a.fx), half = H/2; draw = p => {
+      heat(f, null, half);
+      const yl = Y(a.y0)*half/H; g.strokeStyle=C.org; g.lineWidth=2.5; g.beginPath(); g.moveTo(P,yl); g.lineTo(W-P,yl); g.stroke();
+      const xs = x0+(x1-x0)*(0.08+0.84*p); dot(X(xs),yl,C.org,6);
+      g.fillStyle=C.bg; g.fillRect(0,half,W,half); const by = v => H-10-(v+1.2)/(3)*(half-20);
+      g.strokeStyle=C.blue; g.lineWidth=3; g.beginPath(); for (let i=0;i<=200;i++){ const x=x0+(x1-x0)*i/200; i?g.lineTo(X(x),by(f(x,a.y0))):g.moveTo(X(x),by(f(x,a.y0))); } g.stroke();
+      const s = fx(xs,a.y0), d=0.6; g.strokeStyle=C.ink; g.lineWidth=2; g.beginPath(); g.moveTo(X(xs-d),by(f(xs,a.y0)-d*s)); g.lineTo(X(xs+d),by(f(xs,a.y0)+d*s)); g.stroke();
+      dot(X(xs),by(f(xs,a.y0)),C.org); label("f_x = "+fmt(s), 20, half+22); }; break; }
+    case 'gd': { const f = F(a.f), gr = F(a.g); const pts=[a.x0.slice()]; for (let i=0;i<30;i++){ const [u,v]=pts[pts.length-1], d=gr(u,v); pts.push([u-a.eta*d[0], v-a.eta*d[1]]); }
+      draw = p => { heat(f, a.lv); const k = Math.round(p*30); g.strokeStyle='#fff'; g.lineWidth=2.5; g.beginPath(); for (let i=0;i<=k;i++){ const [u,v]=pts[i]; i?g.lineTo(X(u),Y(v)):g.moveTo(X(u),Y(v)); } g.stroke();
+        for (let i=0;i<=k;i++) dot(X(pts[i][0]),Y(pts[i][1]), i===k?C.org:'#fff', i===k?7:3);
+        label(T.a_step+" "+k+":  ("+fmt(pts[k][0])+"; "+fmt(pts[k][1])+")", 20, 26, '#fff'); }; break; }
+    case 'lagrange': { const f = F(a.f); draw = p => { heat(f, a.lv); g.strokeStyle='#fff'; g.lineWidth=3; g.beginPath(); g.arc(X(0),Y(0),X(1)-X(0),0,7); g.stroke();
+      const ang = p*Math.PI/4*2 - Math.PI/4 + 0.0, u=Math.cos(ang), v=Math.sin(ang); dot(X(u),Y(v),C.org,8);
+      label("x + y = "+fmt(u+v), 20, 26, '#fff'); if (p>0.97) label(T.a_max+" = √2 ≈ "+dn("1,4142"), 20, 48, '#fff'); }; break; }
+    case 'grid': { const f = F(a.f); draw = p => { const n = Math.max(1, Math.round(2**(p*5))); const sx=(W-2*P)/n, sy=(H-2*P)/n; let s=0, mx=0;
+      for (let i=0;i<n;i++) for (let j=0;j<n;j++) mx=Math.max(mx,f((i+.5)/n,(j+.5)/n));
+      for (let i=0;i<n;i++) for (let j=0;j<n;j++){ const v=f((i+.5)/n,(j+.5)/n); s+=v/(n*n); g.fillStyle=`hsl(${225-200*v/mx},85%,${dark?22+28*v/mx:92-30*v/mx}%)`; g.fillRect(P+i*sx,H-P-(j+1)*sy,sx+0.5,sy+0.5); }
+      g.fillStyle='rgba(0,0,0,.55)'; g.fillRect(14,10,230,44); label(n+"×"+n+"   "+T.a_sum+" = "+fmt(s), 22, 30, '#fff'); label(T.a_exact+": "+fmt(a.exact), 22, 48, '#ddd'); }; break; }
+    case 'polar': { draw = p => { axes(); const nr = Math.max(1, Math.round(1+p*7)), nt = nr*6; let s=0; const R0 = X(1)-X(0);
+      for (let i=0;i<nr;i++) for (let j=0;j<nt;j++){ const r1=i/nr, r2=(i+1)/nr, a1=j/nt*6.2832, a2=(j+1)/nt*6.2832; s += (r2*r2-r1*r1)/2*(a2-a1);
+        g.fillStyle = (i+j)%2 ? 'rgba(47,107,255,.45)' : 'rgba(255,122,26,.4)'; g.beginPath(); g.arc(X(0),Y(0),r2*R0,-a1,-a2,true); g.arc(X(0),Y(0),r1*R0,-a2,-a1,false); g.fill(); }
+      label(nr+"×"+nt+" "+T.a_pieces+"   "+T.a_sum+" = "+fmt(s), 20, 26); label(dn("π ≈ 3,1416"), 20, 46, C.mut); }; break; }
+    case 'cube': { const [nx,ny,nz]=a.n, tot=nx*ny*nz, sz=Math.min(W,H)/ (nx+ny+nz) * 1.25;
+      const iso = (i,j,k) => [W/2 + (i-j)*sz*0.87, H*0.62 + (i+j)*sz*0.5 - k*sz];
+      draw = p => { const m = Math.round(p*tot); let c=0;
+        for (let k=0;k<nz;k++) for (let j=ny-1;j>=0;j--) for (let i=nx-1;i>=0;i--){ if (c++>=m) break;
+          const [cx,cy] = iso(nx-1-i, ny-1-j, k); const pts = (dx,dy) => [cx+dx*sz*0.87, cy+dy*sz*0.5];
+          const face = (arr, col) => { g.fillStyle=col; g.beginPath(); arr.forEach((q,ix) => ix?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.fill(); g.strokeStyle=C.bg; g.lineWidth=1; g.stroke(); };
+          const A=sz*.87, B=sz*.5;
+          face([[cx,cy],[cx+A,cy-B],[cx,cy-2*B],[cx-A,cy-B]], '#6f97ff');
+          face([[cx-A,cy-B],[cx,cy],[cx,cy+sz],[cx-A,cy-B+sz]], '#2f6bff');
+          face([[cx,cy],[cx+A,cy-B],[cx+A,cy-B+sz],[cx,cy+sz]], '#1f4fd1'); }
+        label(Math.min(m,tot)+" / "+tot+" "+T.a_cubes, 20, 26); }; break; }
+    case 'path': { const px=F(a.px), py=F(a.py); draw = p => { axes(); const tt=a.t0+(a.t1-a.t0)*p; g.strokeStyle=C.org; g.lineWidth=4; g.beginPath();
+      for (let i=0;i<=200;i++){ const s=a.t0+(tt-a.t0)*i/200; i?g.lineTo(X(px(s)),Y(py(s))):g.moveTo(X(px(s)),Y(py(s))); } g.stroke(); dot(X(px(tt)),Y(py(tt)),C.blue,7);
+      let L=0; for (let i=0;i<400;i++){ const s1=a.t0+(tt-a.t0)*i/400, s2=a.t0+(tt-a.t0)*(i+1)/400; L+=Math.hypot(px(s2)-px(s1),py(s2)-py(s1)); }
+      label(T.a_len+" = "+fmt(L), 20, 26); label(dn("4π ≈ 12,5664"), 20, 46, C.mut); }; break; }
+    case 'field': { const Pf=F(a.P), Qf=F(a.Q), px=F(a.px), py=F(a.py); draw = p => { axes();
+      for (let i=-4;i<=4;i++) for (let j=-4;j<=4;j++){ const u=i*0.4, v=j*0.4, fx=Pf(u,v), fy=Qf(u,v), m=Math.hypot(fx,fy)||1, l=0.16;
+        const ax=X(u), ay=Y(v), bx=X(u+fx/m*l), by=Y(v+fy/m*l); g.strokeStyle=C.mut; g.lineWidth=1.5; g.beginPath(); g.moveTo(ax,ay); g.lineTo(bx,by); g.stroke(); dot(bx,by,C.mut,2); }
+      const tt = p*6.2832; let W2=0; g.strokeStyle=C.org; g.lineWidth=4; g.beginPath();
+      for (let i=0;i<=200;i++){ const s=tt*i/200; i?g.lineTo(X(px(s)),Y(py(s))):g.moveTo(X(px(s)),Y(py(s))); } g.stroke();
+      for (let i=0;i<400;i++){ const s1=tt*i/400, s2=tt*(i+1)/400, sm=(s1+s2)/2; W2 += Pf(px(sm),py(sm))*(px(s2)-px(s1)) + Qf(px(sm),py(sm))*(py(s2)-py(s1)); }
+      dot(X(px(tt)),Y(py(tt)),C.blue,7); label(T.a_work+" = "+fmt(W2), 20, 26); label(dn("2π ≈ 6,2832"), 20, 46, C.mut); }; break; }
+    case 'partial': { const terms = a.terms.map(F), N = a.N; const sums = terms.map(f => { let s=0; return Array.from({length:N},(_,k)=> s+=f(k+1)); });
+      const mx = Math.max(...sums.flat(), ...(a.lim.filter(v=>v!=null))) * 1.1, mn = Math.min(0, ...sums.flat());
+      const yy = v => H-P-(v-mn)/(mx-mn)*(H-2*P-24); draw = p => { const k = Math.max(1, Math.round(p*N)), bw=(W-2*P)/N, ns=sums.length;
+        g.strokeStyle=C.line; g.beginPath(); g.moveTo(P,yy(0)); g.lineTo(W-P,yy(0)); g.stroke();
+        sums.forEach((ss,si) => { g.fillStyle = si? 'rgba(255,122,26,.8)' : 'rgba(47,107,255,.8)';
+          for (let i=0;i<k;i++){ const h=ss[i]; g.fillRect(P+i*bw+si*bw/ns+1, Math.min(yy(h),yy(0)), bw/ns-2, Math.abs(yy(h)-yy(0))); }
+          if (a.lim[si]!=null){ g.setLineDash([6,5]); g.strokeStyle = si?C.org:C.blue; g.lineWidth=2; g.beginPath(); g.moveTo(P,yy(a.lim[si])); g.lineTo(W-P,yy(a.lim[si])); g.stroke(); g.setLineDash([]); } });
+        label("n = "+k+"   S = "+sums.map(ss=>fmt(ss[k-1])).join("  |  "), 20, 22); }; break; }
+    case 'taylor': { const f=F(a.f), term=F(a.terms); draw = p => { axes(); curve(f, C.blue, 4); const k = Math.round(p*(a.N-1));
+      for (let m=0;m<=k;m++){ const poly = x => { let s=0; for (let i=0;i<=m;i++) s+=term(i,x); return s; }; curve(poly, m===k?C.org:'rgba(255,122,26,.25)', m===k?3:1.5); }
+      label(T.a_deg+": "+k, 20, 26); }; break; }
+    case 'fourier': { draw = p => { axes(); const sq = x => { const m = ((x%6.2832)+6.2832)%6.2832; return m<3.1416?1:-1; }; curve(sq, C.blue, 2.5);
+      const k = Math.max(1, Math.round(p*a.N)); const fs = x => { let s=0; for (let i=0;i<k;i++){ const n=2*i+1; s+=Math.sin(n*x)/n; } return 4/Math.PI*s; };
+      curve(fs, C.org, 3); label(T.a_harm+": "+k+"  ("+T.a_last+" sin "+(2*k-1)+"x)", 20, 26); }; break; }
+    default: draw = () => {};
+  }
+  raf = requestAnimationFrame(frame);
+  // drag to scrub: the animation follows the finger / mouse
+  const tan = a.t === 'family' || a.t === 'tangent';
+  let drag = false;
+  const scrub = e => {
+    const r = cv.getBoundingClientRect(), px = e.clientX - r.left;
+    let p = tan ? ((IX(px)-x0)/(x1-x0) - 0.08)/0.72 : (px-P)/(W-2*P);
+    p = tan ? Math.max((0.02-0.08)/0.72, Math.min((0.98-0.08)/0.72, p)) : Math.max(0, Math.min(1, p));
+    clear(); draw(p);
+  };
+  cv.onpointerdown = e => { stopAnim(); drag = true; try { cv.setPointerCapture(e.pointerId); } catch(_) {} scrub(e); };
+  cv.onpointermove = e => { if (drag) scrub(e); };
+  cv.onpointerup = cv.onpointercancel = () => { drag = false; };
+}
+
+/* ---------- AI ---------- */
+const strip = s => s.replace(/<br\s*\/?>/g,'\n').replace(/<[^>]+>/g,'').replace(/\*\*/g,'');
+function ctxText(){
+  if (!R) return '';
+  const st = R.steps[R.i], L = R.L;
+  let t = `${T.pi_topic}: ${L.code} — ${L.title}.\n`;
+  if (!st) return t;
+  if (st.k === 'card') t += `${T.pi_expl}: ${st.c.t}. ${strip(st.c.x)}`;
+  else if (st.k === 'cyber') t += `${T.pi_cy}: ${strip(L.cyber)}`;
+  else if (st.k === 'prob') t += `${T.pi_pr}: ${strip(L.pr.x)}`;
+  else { const q = st.q; if (st.pr) t += `${T.pi_pr}: ${strip(L.pr.x)}\n`;
+    t += `${T.pi_q}: ${strip(q.q)}` + (q.k === 'mc' ? `\n${T.pi_opts}: ${q.o.map(strip).join(' | ')}` : '');
+    if (R.checked) t += `\n${T.pi_e}: ${strip(q.e)}`; }
+  return t;
+}
+function aiPrompt(){
+  const u = $('aiQ').value.trim() || T.ai_def;
+  let c = ctxText(); if (c.length > 1100) c = c.slice(0,1100) + '…';
+  return `${T.pi_intro}\n${c}\n\n${T.pi_my}: ${u}\n${T.pi_lang}`;
+}
+const PROV = [
+  ['ChatGPT','https://chatgpt.com/?q=',false],
+  ['Claude','https://claude.ai/new?q=',false],
+  ['Gemini','https://gemini.google.com/app',true],
+  ['Perplexity','https://www.perplexity.ai/search?q=',false],
+  ['DeepSeek','https://chat.deepseek.com/',true],
+  ['Grok','https://grok.com/?q=',false]
+];
+function copyText(t){
+  try { if (window.Android && Android.copy) { Android.copy(t); return; } } catch(e) {}
+  try { if (navigator.clipboard) { navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t)); return; } } catch(e) {}
+  fallbackCopy(t);
+}
+function fallbackCopy(t){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch(e) {} a.remove(); }
+let PHOTO = false, MYAI = '';
+try { MYAI = localStorage.getItem('matqalqon-ai') || ''; } catch(e) {}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// AI text -> safe HTML: escape everything, then only bold and headings come back
+const aiHTML = s => esc(s).replace(/^#{1,6}\s*(.+)$/gm, '<b>$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+let PMODE = 'e';
+function photoPrompt(){ const u = $('aiQ').value.trim(); return (PMODE === 'a' ? T.ph_ask_a : T.ph_ask) + (u ? `\n${T.extra}: ${u}` : ''); }
+function provLinks(){
+  const p = PHOTO ? photoPrompt() : aiPrompt();
+  const conn = n => n === 'Claude' && !!SAMPLE;           // Claude is connected when it works inside the game
+  const rank = n => (conn(n) ? 2 : 0) + (n === MYAI ? 1 : 0);
+  const order = PROV.map((x,i) => i).sort((a,b) => rank(PROV[b][0]) - rank(PROV[a][0]));
+  $('prov').innerHTML = order.map(i => { const [n,u,cp] = PROV[i], on = conn(n) || n === MYAI;
+    const badge = conn(n) ? T.conn : (n === MYAI ? T.mine : '');
+    return `<a href="${cp ? u : u+encodeURIComponent(p)}" target="_blank" rel="noopener" data-i="${i}" class="${on?'on':''}">${n}${badge?`<b>${badge}</b>`:''}<small>${cp ? T.ai_copy : T.ai_ready}</small></a>`; }).join('');
+  $('myAiL').textContent = T.my_ai;
+  $('myAi').innerHTML = PROV.map(([n]) => `<button data-n="${n}" class="${(n===MYAI || conn(n))?'on':''}">${n}</button>`).join('');
+}
+$('myAi').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  MYAI = MYAI === b.dataset.n ? '' : b.dataset.n;
+  try { localStorage.setItem('matqalqon-ai', MYAI); } catch(_) {}
+  provLinks();
+});
+$('prov').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  copyText(PHOTO ? photoPrompt() : aiPrompt());
+  $('aiMsg').textContent = PHOTO ? T.ph_ext : (PROV[+a.dataset.i][2] ? T.ai_copied : '');
+});
+$('aiQ').addEventListener('input', provLinks);
+let SAMPLE = null, IMG = false, chatLog = [];
+try { if (window.claude && claude.use) claude.use('sample').then(async s => { SAMPLE = s;
+  try { const l = s ? await s.limits() : null; IMG = !!(l && l.images); } catch(_) {} aiStatus(); }).catch(() => {}); } catch(e) {}
+function aiStatus(){
+  const on = !!SAMPLE;
+  $('aiStat').className = 'stat' + (on ? ' on' : '');
+  $('aiStat').innerHTML = `<i></i><span></span>`; $('aiStat').querySelector('span').textContent = on ? T.claude_on : T.claude_off;
+  $('aiAsk').style.display = on ? '' : 'none'; $('aiAsk').textContent = T.ai_here;
+  $('photoL').textContent = T.photo;
+  provLinks();
+}
+function newQA(qText, img){
+  const box = document.createElement('div'); box.className = 'qa';
+  if (img) { const im = document.createElement('img'); im.src = URL.createObjectURL(img); im.alt = ''; box.appendChild(im); }
+  if (qText) { const u = document.createElement('p'); u.className = 'u'; u.textContent = qText; box.appendChild(u); }
+  const a = document.createElement('div'); a.className = 'a'; a.textContent = T.ai_think; box.appendChild(a);
+  $('chat').prepend(box);              // newest on top
+  $('chat').scrollIntoView({block:'start', behavior:'smooth'});
+  return a;
+}
+$('aiBtn').onclick = () => {
+  $('ai').style.display = 'block'; $('aiQ').value = ''; $('aiMsg').textContent = ''; chatLog = []; $('chat').innerHTML = ''; PHOTO = false;
+  $('aiCtx').textContent = R ? T.ai_ctx(R.L.code, R.L.title) : '';
+  aiStatus(); provLinks();
+};
+$('aiX').onclick = () => { $('ai').style.display = 'none'; };
+$('ai').addEventListener('click', e => { if (e.target.id === 'ai') $('ai').style.display = 'none'; });
+$('aiAsk').onclick = async () => {
+  if (!SAMPLE) return;
+  PHOTO = false;
+  const q = $('aiQ').value.trim() || T.ai_def;
+  const ap = newQA(q);
+  chatLog.push({role:'user', content: chatLog.length ? q : aiPrompt()});
+  $('aiAsk').disabled = true; $('aiQ').value = ''; provLinks();
+  try {
+    const r = await SAMPLE(chatLog.slice(), {cache:false, onText: ({text}) => { ap.innerHTML = aiHTML(text); }});
+    ap.innerHTML = aiHTML(r.text); chatLog.push({role:'assistant', content:r.text}); math(ap);
+  } catch(e) {
+    chatLog.pop();
+    ap.textContent = e && e.code === 'rate_limited' ? T.ai_rate : T.ai_err;
+    if (e && e.code === 'not_granted') { SAMPLE = null; aiStatus(); }
+  }
+  $('aiAsk').disabled = false;
+};
+// ---- photo: solve and explain one step at a time
+async function onPhoto(input){
+  const f = input.files && input.files[0]; input.value = '';
+  if (!f) return;
+  PMODE = 'e';
+  if (!SAMPLE || !IMG) {                // no built-in image AI: hand it to the student's own AI
+    PHOTO = true; provLinks(); copyText(photoPrompt());
+    $('aiMsg').textContent = T.ph_ext;
+    $('prov').scrollIntoView({block:'center', behavior:'smooth'});
+    return;
+  }
+  const extra = $('aiQ').value.trim();
+  const box = newQA(extra || '', f); box.textContent = T.ph_think;
+  const btn = $('photoBtn'); btn.style.pointerEvents = 'none'; btn.style.opacity = '.6';
+  try {
+    const r = await SAMPLE.json(T.ph_json + (extra ? `\n${T.extra}: ${extra}` : ''), {images:[f], cache:false});
+    let probs = Array.isArray(r && r.problems) ? r.problems : (r && (r.steps || r.answer) ? [r] : []);
+    probs = probs.filter(p => p && (p.answer || (p.steps && p.steps.length)));
+    if (!probs.length) throw {code:'invalid_json'};
+    box.innerHTML = '';
+    // two small toggles: answers only (default) / with explanation
+    const seg = document.createElement('div'); seg.className = 'seg';
+    const bA = document.createElement('button'); bA.textContent = T.v_ans;
+    const bE = document.createElement('button'); bE.textContent = T.v_exp;
+    seg.append(bA, bE); box.appendChild(seg);
+    const body = document.createElement('div'); box.appendChild(body);
+    const blk = (parent, cls, head, txt) => { const d = document.createElement('div'); d.className = 'stp' + cls;
+      d.innerHTML = `<b class="h">${esc(head)}</b>${aiHTML(txt || '')}`; parent.appendChild(d); math(d); return d; };
+    const draw = view => {
+      bA.classList.toggle('on', view === 'a'); bE.classList.toggle('on', view === 'e');
+      body.innerHTML = '';
+      probs.forEach((p, pi) => {
+        const card = document.createElement('div'); card.className = 'pcard'; body.appendChild(card);
+        const h = document.createElement('div'); h.className = 'ph'; h.textContent = T.ph_prob(pi+1); card.appendChild(h);
+        if (p.problem) { const q = document.createElement('div'); q.innerHTML = aiHTML(String(p.problem)); card.appendChild(q); math(q); }
+        const steps = view === 'a' ? [] : (Array.isArray(p.steps) ? p.steps : []);
+        if (!steps.length) {
+          const w = Array.isArray(p.work) ? p.work.filter(Boolean) : [];
+          if (w.length) { const d = document.createElement('div'); d.className = 'work';
+            d.innerHTML = w.map(x => `<div>${aiHTML(String(x))}</div>`).join(''); card.appendChild(d); math(d); }
+          if (p.answer) blk(card, ' ans', T.ph_ans, String(p.answer)); return; }
+        let k = 0;
+        const row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '8px';
+        const nb = document.createElement('button'); nb.className = 'btn2'; nb.textContent = T.ph_next;
+        const ab = document.createElement('button'); ab.className = 'btn2 g'; ab.textContent = T.ph_all;
+        row.append(nb, ab); card.appendChild(row);
+        const showNext = () => {
+          if (k < steps.length) { const s = steps[k] || {}; card.insertBefore(blk(card, '', T.ph_step(k+1) + (s.title ? ' · ' + s.title : ''), String(s.text || '')), row); k++; }
+          if (k >= steps.length) { if (p.answer) card.insertBefore(blk(card, ' ans', T.ph_ans, String(p.answer)), row); row.remove(); }
+        };
+        nb.onclick = showNext; ab.onclick = () => { while (k < steps.length) showNext(); };
+        showNext();
+      });
+    };
+    bA.onclick = () => draw('a'); bE.onclick = () => draw('e');
+    draw('a');
+  } catch(e) {
+    box.textContent = e && e.code === 'rate_limited' ? T.ai_rate : T.ph_fail;
+    if (e && e.code === 'not_granted') { SAMPLE = null; aiStatus(); }
+    if (e && e.code === 'images_unavailable') { IMG = false; }
+  }
+  btn.style.pointerEvents = ''; btn.style.opacity = '';
+}
+$('photo').addEventListener('change', () => onPhoto($('photo')));
+
+/* ---------- tooltips (off until refresh) ---------- */
+let TIPS = true;
+const TIPSEL = ['#tipT,#tipT2','.st:nth-of-type(1)','.st:nth-of-type(2)','.hero svg','.prog','.prac','.unit','.node.lock','.node.done',
+  '.node[data-id$="~1"]','.node[data-id$="~2"]','.node[data-id$="~p"]','.topic h4','#quit','.lp','#aiBtn','.hearts','#go','canvas','#again','.lvl',
+  '.opt','#ans','.prov a','#aiAsk','#aiQ','.tag','.prb','.cy','.txt'];
+const tipEl = $('tip');
+function tipFor(el){
+  if (el.closest && el.closest('.lang')) return [el.closest('.lang'), T.tips[30]];
+  for (let i = 0; i < TIPSEL.length; i++) { const m = el.closest && el.closest(TIPSEL[i]); if (m) return [m, T.tips[i]]; }
+  return null;
+}
+function showTip(m, txt){
+  tipEl.textContent = txt; tipEl.style.display = 'block';
+  const r = m.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let x = r.left + r.width/2 - w/2, y = r.bottom + 8;
+  if (y + h > innerHeight - 4) y = r.top - h - 8;
+  x = Math.max(6, Math.min(innerWidth - w - 6, x));
+  tipEl.style.left = x + 'px'; tipEl.style.top = Math.max(6, y) + 'px';
+}
+const hideTip = () => { tipEl.style.display = 'none'; };
+let tipCur = null;
+document.addEventListener('pointerover', e => {
+  if (!TIPS || e.pointerType === 'touch') return;
+  const f = tipFor(e.target);
+  if (!f) { tipCur = null; hideTip(); return; }
+  if (f[0] !== tipCur) { tipCur = f[0]; showTip(f[0], f[1]); }
+});
+document.addEventListener('pointerout', e => { if (e.pointerType !== 'touch' && tipCur && !tipCur.contains(e.relatedTarget)) { tipCur = null; hideTip(); } });
+// touch: long-press shows the label
+let lp = 0, lpXY = null;
+document.addEventListener('pointerdown', e => {
+  if (!TIPS || e.pointerType !== 'touch') return;
+  const f = tipFor(e.target); if (!f) return;
+  lpXY = [e.clientX, e.clientY]; clearTimeout(lp);
+  lp = setTimeout(() => { showTip(f[0], f[1]); setTimeout(hideTip, 1500); }, 450);
+});
+document.addEventListener('pointermove', e => { if (lpXY && Math.hypot(e.clientX-lpXY[0], e.clientY-lpXY[1]) > 10) { clearTimeout(lp); lpXY = null; } });
+document.addEventListener('pointerup', () => { clearTimeout(lp); lpXY = null; });
+document.addEventListener('scroll', hideTip, true);
+function tipsOff(){
+  TIPS = false; hideTip(); $('tipT').style.display = 'none'; $('tipT2').style.display = 'none';
+  const t = $('toast'); t.textContent = T.tips_off; t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2600);
+}
+$('tipT').onclick = tipsOff; $('tipT2').onclick = tipsOff;
+
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  $('heroH').textContent = T.hero_h; $('heroP').textContent = T.hero_p;
+  $('aiH').textContent = T.ai_h; $('aiQ').placeholder = T.ai_ph; $('aiPick').textContent = T.ai_pick; aiStatus();
+  $('tipT').setAttribute('aria-label', T.tip_btn); $('tipT2').setAttribute('aria-label', T.tip_btn);
+  $('quit').setAttribute('aria-label', T.quit); $('aiX').setAttribute('aria-label', T.close);
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+}
+document.querySelector('.lang').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.l === LANG) return;
+  LANG = b.dataset.l; DATA = DATA_ALL[LANG]; T = I18N[LANG];
+  try { localStorage.setItem('matqalqon-lang', LANG); } catch(_) {}
+  applyStatic(); home();
+});
+applyStatic();
+home();
+// account sync: load saved progress, merge with this device, save the union
+(async () => {
+  try {
+    if (!window.claude || !claude.use) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const path = 'data/users/' + id + '/progress';
+    const snap = await db.doc(path).get();
+    DB = db; UPATH = path;
+    if (snap.metadata && snap.metadata.fromCache) return;
+    const r = snap.exists ? snap.data() : null;
+    if (r) {
+      const before = JSON.stringify(S.done) + S.xp;
+      S.done = Object.assign({}, r.done || {}, S.done);
+      S.xp = Math.max(S.xp || 0, r.xp || 0);
+      if ((r.ts || 0) > (S.ts || 0)) { S.streak = r.streak || 0; S.last = r.last || ''; }
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+      if ($('lesson').style.display !== 'block') home();
+      if (JSON.stringify(S.done) + S.xp !== before || Object.keys(S.done).length > Object.keys(r.done || {}).length) save();
+    } else if (Object.keys(S.done).length) save();
+  } catch(e) {}
+})();
+}
+</script>
+</body>
+</html>

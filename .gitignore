@@ -1,0 +1,11 @@
+node_modules/
+.build/
+.shots/
+__pycache__/
+*.pyc
+src/legacy/index.html
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+.DS_Store
