@@ -220,6 +220,8 @@ $('nextB').onclick = () => { const t = TOPICS.find(x => isLocked(x.id)); if (!t)
         if (localStorage.getItem('matqalqon-teacher') === '1') { try { await db.doc('config/teacher').set({ ts: Date.now() }); LOCK.teacher = true; } catch (e) { localStorage.removeItem('matqalqon-teacher'); } renderList(); lockView(); }
         return; } }
   } catch (e) {}
+  // website with accounts (config.js → Supabase): live locks, teacher mode by role, progress sync (src/account.js)
+  if (await Promise.resolve().then(accountLocks)) return;
   // a website copy can ship a locks.json next to index.html (see docs/LOCKS.md)
   if (location.protocol.startsWith('http')) try { const r = await fetch('locks.json', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (Array.isArray(d.open)) lockSet(d.open); } } catch (e) {}
 })();

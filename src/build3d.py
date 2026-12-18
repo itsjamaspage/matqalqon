@@ -7,6 +7,8 @@ with contextlib.redirect_stdout(io.StringIO()):
     import build as OLD            # builds lesson data for uz/ru/en (DATA_ALL)
 from more4 import TOPICS, CH, MORE
 L3 = ('uz', 'ru', 'en')
+SUPA_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm'   # keep in step with package.json
+SUPA = '"@supabase/supabase-js":"' + SUPA_URL + '"'
 
 def en_dec(s):
     parts = re.split(r'(\$\$.*?\$\$|\$[^$]*\$)', s, flags=re.S)
@@ -31,7 +33,7 @@ def body(path):
     return s
 mod = ("import * as THREE from 'three';\nimport { OrbitControls } from 'three/addons/controls/OrbitControls.js';\n"
        "import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';\n"
-       + body('kit.js') + '\n' + body('scenes.js') + '\n' + body('interact.js') + '\nconst F = fmtN;\n' + body('glossary.js') + '\n' + body('app.js') + '\n' + body('voice.js'))
+       + body('kit.js') + '\n' + body('scenes.js') + '\n' + body('interact.js') + '\nconst F = fmtN;\n' + body('glossary.js') + '\n' + body('app.js') + '\n' + body('account.js') + '\n' + body('voice.js'))
 mod = mod.replace('/*TOPICS*/null', json.dumps(out, ensure_ascii=False)).replace('/*CHS*/null', json.dumps(chs, ensure_ascii=False)).replace('/*OPEN*/null', json.dumps([t['id'] for t in out if t['ch'] <= 3]))
 mod = mod.replace('</', '<\\/')
 
@@ -42,7 +44,7 @@ def rep(a, b, cnt=1):
 # head: fonts, meta, import map
 rep('family=Nunito:wght@500;700;800;900&display=swap', 'family=Nunito:wght@500;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap')
 t = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="MatQalqon is an interactive 3D calculus explorer in Uzbek, Russian and English, built on the TATU textbook Hisob (Calculus). Each of its 32 sections, from complex numbers and derivatives to Fourier series, double and triple integrals and Stokes theorem, has a rotatable 3D scene with sliders, live values and a play button, plus why it matters in real life and cybersecurity, theory, three SymPy-checked worked examples, quiz lessons and an AI tutor that can solve photographed problems.">', t)
-rep('<title>MatQalqon</title>', '<title>MatQalqon — Hisob 3D</title>\n<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>')
+rep('<title>MatQalqon</title>', '<title>MatQalqon — Hisob 3D</title>\n<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",' + SUPA + '}}</script>\n<script src="config.js"></script>')
 # body: swap the Duolingo header + map for the 3D shell
 t = re.sub(r'<header id="top">.*?</header>', '', t, count=1, flags=re.S)
 mascot = re.search(r'<section class="hero">\s*(<svg.*?</svg>)', t, flags=re.S).group(1)
@@ -63,6 +65,7 @@ $('aiBtn').onclick = () => openAI('');
 $('aiX').onclick""")
 rep("  if (!R) return '';\n  const st = R.steps[R.i], L = R.L;",
     "  if (!R || $('lesson').style.display !== 'block') { const c = window.MQB && MQB.topicCtx && MQB.topicCtx(); return c ? `${T.pi_topic}: ${c.code} — ${c.title}.\\n${strip(c.th)}` : ''; }\n  const st = R.steps[R.i], L = R.L;")
+rep("  if (DB && UPATH) { const copy", "  if (window.MQB && MQB.onSave) MQB.onSave(S);\n  if (DB && UPATH) { const copy")
 rep('function home(){', 'function home(){ stats(); if (window.MQB && MQB.onHome) MQB.onHome(); }\nfunction homeOld(){')
 rep("'.opt','#ans','.prov a','#aiAsk','#aiQ','.tag','.prb','.cy','.txt'];", "'.opt','#ans','.prov a','#aiAsk','#aiQ','#lesson .tag','.prb','.cy','.txt'];")
 rep(".node.done','.node[data-id$=\"~1\"]','.node[data-id$=\"~2\"]','.node[data-id$=\"~p\"]','.topic h4','#quit','.lp','#aiBtn','.hearts','#go','canvas',",
@@ -73,7 +76,7 @@ rep("async function onPhoto(input){\n  const f = input.files && input.files[0]; 
     "async function onPhoto(input){ const f = input.files && input.files[0]; input.value = ''; if (f) return onPhotoFile(f); }\nasync function onPhotoFile(f){\n  if (!f) return;")
 # bridge at the end of the block
 i = t.rindex('}\n</script>')
-t = t[:i] + "window.MQB = { get LANG(){return LANG}, get T(){return T}, get DATA(){return DATA}, get S(){return S}, save, start, lid, math, esc, openAI, onPhotoFile, toast: m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._mqT); window._mqT = setTimeout(() => { t.style.display = 'none'; }, 2600); }, connected: () => !!SAMPLE, onHome: null, topicCtx: null };\n" + t[i:]
+t = t[:i] + "window.MQB = { get LANG(){return LANG}, get T(){return T}, get DATA(){return DATA}, get S(){return S}, save, start, lid, math, esc, openAI, onPhotoFile, toast: m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._mqT); window._mqT = setTimeout(() => { t.style.display = 'none'; }, 2600); }, connected: () => !!SAMPLE, onHome: null, topicCtx: null, onSave: null, refresh: () => { if ($('lesson').style.display !== 'block') home(); } };\n" + t[i:]
 # module with the 3D explorer
 t = t.replace('/*DATA*/null', json.dumps(OLD.ALL, ensure_ascii=False).replace('</', '<\\/'))
 i = t.rindex('</body>')
@@ -81,3 +84,16 @@ t = t[:i] + '<script type="module">\n' + mod + '\n</script>\n' + t[i:]
 os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
 open(os.path.join(ROOT, 'dist', 'index.html'), 'w').write(t)
 print('built index3d.html', len(t), 'topics', len(out))
+
+# account pages (sign up / sign in / profile, admin) and the website settings file
+import shutil
+mini = [dict(id=x['id'], ch=x['ch'], t=x['t']) for x in out]
+common = open(os.path.join(HERE, 'web', 'common.js')).read()
+for name in ('login.html', 'admin.html'):
+    w = open(os.path.join(HERE, 'web', name)).read()
+    for a, b in (('/*COMMON*/', common), ('/*TOPICS*/null', json.dumps(mini, ensure_ascii=False)), ('/*CHS*/null', json.dumps(chs, ensure_ascii=False)), ('/*SUPA*/', SUPA)):
+        w = w.replace(a, b)
+    open(os.path.join(ROOT, 'dist', name), 'w').write(w)
+for f in ('config.js', 'locks.json'):
+    shutil.copy(os.path.join(ROOT, f), os.path.join(ROOT, 'dist', f))
+print('built login.html, admin.html')

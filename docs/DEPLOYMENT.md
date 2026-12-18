@@ -9,7 +9,7 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
 | Source code | GitHub repo `itsjamaspage/matqalqon` | Free, history, CI, and the code can be shown on a CV |
 | Website | GitHub Pages (start) → Cloudflare Pages (optional) | Free static hosting with HTTPS; the app is one HTML file |
 | Android app | GitHub Actions builds the APK → GitHub Releases | Students download it from the Releases page |
-| Teacher locks (website) | `locks.json` in the repo (start) → Supabase (upgrade) | See `docs/LOCKS.md` |
+| Accounts, admin panel, live locks (website) | Supabase free project (`supabase/schema.sql`, `config.js`) | See `docs/ACCOUNTS.md`; without it the site falls back to `locks.json` |
 | claude.ai version | stays live at the artifact link | It keeps built-in Claude, voice answers and live locks for signed-in users |
 
 **DECIDE:** should the repo be public or private? With GitHub Free, Pages works only on public repos. A public repo is fine here: there are no secrets in it, and the content is educational. If it must be private, use Cloudflare Pages, which deploys from a private repo for free.
@@ -45,7 +45,7 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
    - At the registrar's DNS, point the domain to GitHub Pages, as in GitHub's "Managing a custom domain" guide.
    - Enable *Enforce HTTPS*.
 6. **Optional move to Cloudflare Pages:** connect the GitHub repo and set the output directory to `dist`, with no build command. This is worth it if the repo becomes private or if you want preview deploys per branch.
-7. **Teacher locks for the website:** start with `locks.json` (edit it on github.com → commit → the site updates in about a minute). If editing JSON before each class is too slow, do the Supabase upgrade in `docs/LOCKS.md`.
+7. **Accounts and teacher locks for the website:** follow `docs/ACCOUNTS.md` (Supabase project, run `supabase/schema.sql`, fill in `config.js`, make yourself admin). Until then, the site uses `locks.json`: edit it on github.com, commit, and the site updates in about a minute.
 8. **Tell students one link.** Use the custom domain or the Pages URL, plus the Releases page for the APK. Keep the claude.ai link for the teacher's projector (built-in Claude, live locks).
 
 ## 3. What differs between the three copies
@@ -54,8 +54,8 @@ This is the plan to work through with Claude Code. Decisions that need Jama's an
 |---|---|---|---|
 | 3D scenes, sliders, drag, typed values | ✓ | ✓ | ✓ (offline) |
 | Built-in Claude (ask, explain, photo solve) | ✓ (signed in) | ✗, deep links to the student's own AI | ✗, deep links |
-| Progress | account (db) + device | device (localStorage) | device |
-| Teacher locks | live, teacher toggles in the app | `locks.json` (or Supabase later) | baked in at build time ✗ live |
+| Progress | account (db) + device | account (Supabase) + device | account (Supabase) + device |
+| Teacher locks | live, teacher toggles in the app | live (Supabase admin panel / 🔑), else `locks.json` | live when online (Supabase), else baked in |
 | Voice input | Chrome/Edge | Chrome/Edge | Google speech dialog |
 | Read-aloud | browser voices (Uzbek in Edge) | same | phone TTS engine |
 

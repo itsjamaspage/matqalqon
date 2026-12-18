@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatQalqon — Admin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<script type="importmap">{"imports":{"@supabase/supabase-js":"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm"}}</script>
+<script src="config.js"></script>
+<style>
+:root{--bg:#e9ebef;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#e2e5eb;--acc:#13a58a;--acc2:#0e8a73;--bad:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1400px 800px at 50% 20%,#f7f8fa,#e4e7ec)}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header b{font-size:18px}header small{display:block;color:var(--mut);font-size:12px}
+header .sp{flex:1}header a,header button.out{color:var(--acc2);text-decoration:none;font:700 14px Outfit,sans-serif;background:none;border:0;cursor:pointer}
+#langs{display:flex;gap:4px}#langs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 8px;font:700 12px Outfit,sans-serif;color:var(--mut);cursor:pointer}#langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px;gap:2px;flex-wrap:wrap}
+.tabs button{border:0;background:none;border-radius:10px;padding:8px 14px;font:700 14px Outfit,sans-serif;color:var(--mut);cursor:pointer}.tabs button.on{background:var(--ink);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(20,30,50,.06);margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 4px}.card p.d{color:var(--mut);margin:0 0 14px;font-size:14px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:26px}.stat span{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:500 14px Outfit,sans-serif;color:var(--ink);background:#fbfcfd}
+input[type=search]{flex:1;min-width:180px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:700 13px Outfit,sans-serif;color:var(--ink);cursor:pointer}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+td{padding:8px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;text-align:right}th.n{text-align:right}
+td small{color:var(--mut);display:block;word-break:break-all}
+.role{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:800;background:#eef1f5}.role.admin,.role.teacher{background:#ffc226;color:#3b2a00}.role.blocked{background:#ffe9ea;color:#a1262b}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.ch{margin-bottom:14px}.chh{display:flex;align-items:center;gap:10px;font-weight:800;margin:6px 0}.chh span{flex:1}
+.tps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.tp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fbfcfd;cursor:pointer}
+.tp.open{border-color:#9be3cf;background:#eefbf6}.tp .id{font-weight:800;min-width:34px}.tp .nm{flex:1;font-size:14px}
+.sw{position:relative;width:40px;height:22px;border-radius:12px;background:#cfd5de;flex:none;transition:.15s}.sw:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.on>.sw,.sw.on{background:var(--acc)}.on>.sw:after,.sw.on:after{left:21px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0}.row div{flex:1}.row small{display:block;color:var(--mut)}
+.gate{max-width:440px;margin:60px auto;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9;max-width:90vw}#toast.bad{background:var(--bad)}
+code{background:#f1f3f6;border-radius:6px;padding:1px 5px}
+</style>
+</head>
+<body>
+<header><span id="brand"></span><div><b>MatQalqon</b><small id="sub"></small></div><span class="sp"></span><div id="langs"></div><a href="index.html" id="toApp"></a><a href="login.html" id="me"></a><button class="out" id="out" hidden></button></header>
+<main id="main" aria-live="polite"></main>
+<script type="module">
+// ===== shared by login.html and admin.html (inlined by build3d.py) =====
+const CONF = window.MQ_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let LANG = 'uz';
+try { const l = localStorage.getItem('matqalqon-lang'); if (['uz', 'ru', 'en'].includes(l)) LANG = l; } catch (e) {}
+const C = {
+  uz: { noconf: "Hisoblar hali sozlanmagan: config.js faylida Supabase manzili va kaliti yo'q (README → «Hisoblar»).", noload: "Yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang.", back: '‹ MatQalqon', out: 'Chiqish', roles: { student: 'Talaba', teacher: "O'qituvchi", admin: 'Admin', blocked: 'Bloklangan' } },
+  ru: { noconf: 'Аккаунты ещё не настроены: в config.js нет адреса и ключа Supabase (README → «Аккаунты»).', noload: 'Не удалось загрузить. Проверьте интернет и обновите страницу.', back: '‹ MatQalqon', out: 'Выйти', roles: { student: 'Студент', teacher: 'Преподаватель', admin: 'Админ', blocked: 'Заблокирован' } },
+  en: { noconf: 'Accounts are not set up yet: config.js has no Supabase URL and key (README → "Accounts").', noload: 'Could not load. Check the internet connection and reload the page.', back: '‹ MatQalqon', out: 'Sign out', roles: { student: 'Student', teacher: 'Teacher', admin: 'Admin', blocked: 'Blocked' } } };
+// t('key') looks in the page's own dictionary L first, then in C
+function t(k, ...a) { const v = (L[LANG] && L[LANG][k] !== undefined) ? L[LANG][k] : C[LANG][k]; return typeof v === 'function' ? v(...a) : (v === undefined ? k : v); }
+function langBar(onChange) {
+  const el = $('langs'); if (!el) return;
+  el.innerHTML = ['uz', 'ru', 'en'].map(l => `<button data-l="${l}" class="${l === LANG ? 'on' : ''}">${l.toUpperCase()}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.l === LANG) return; LANG = b.dataset.l;
+    try { localStorage.setItem('matqalqon-lang', LANG); } catch (_) {} document.documentElement.lang = LANG; langBar(onChange); onChange(); };
+  document.documentElement.lang = LANG;
+}
+function toast(msg, bad) {
+  let el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.className = bad ? 'bad' : ''; el.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+// returns a Supabase client, or null (and shows why) when config.js is empty or the library cannot load
+async function client(opts) {
+  if (!CONF.supabaseUrl || !CONF.supabaseAnonKey) return null;
+  try { const { createClient } = await import('@supabase/supabase-js'); return createClient(CONF.supabaseUrl, CONF.supabaseAnonKey, opts || {}); }
+  catch (e) { return undefined; }
+}
+function signOutLocal() { ['matqalqon-v1', 'matqalqon-teacher'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); }
+const BRAND = '<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="bgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c29f"/><stop offset="1" stop-color="#0e8a73"/></linearGradient></defs><path d="M32 4 56 13v17c0 15-10 26-24 30C18 56 8 45 8 30V13z" fill="url(#bgx)"/><path d="M38 17c-4-1-6 2-6.5 6l-2.5 18c-.5 3-2 4-4.5 3.4" fill="none" stroke="#ffc226" stroke-width="4" stroke-linecap="round"/></svg>';
+
+const TOPICS = [{"id": "1.1", "ch": 1, "t": {"uz": "Kompleks son", "ru": "Комплексное число", "en": "Complex number"}}, {"id": "2.1", "ch": 2, "t": {"uz": "Funksiya, ketma-ketlik va limit", "ru": "Функция, последовательность и предел", "en": "Functions, sequences and limits"}}, {"id": "2.2", "ch": 2, "t": {"uz": "Ajoyib limitlar", "ru": "Замечательные пределы", "en": "Remarkable limits"}}, {"id": "2.3", "ch": 2, "t": {"uz": "Cheksiz kichik va cheksiz katta funksiyalar", "ru": "Бесконечно малые и бесконечно большие", "en": "Infinitesimals and infinitely large functions"}}, {"id": "2.4", "ch": 2, "t": {"uz": "Uzluksizlik va uzilish nuqtalari", "ru": "Непрерывность и точки разрыва", "en": "Continuity and discontinuities"}}, {"id": "2.5", "ch": 2, "t": {"uz": "Hosila", "ru": "Производная", "en": "The derivative"}}, {"id": "2.6", "ch": 2, "t": {"uz": "Differensial. Roll, Lagranj, Koshi teoremalari", "ru": "Дифференциал. Теоремы Ролля, Лагранжа, Коши", "en": "The differential. Rolle, Lagrange, Cauchy"}}, {"id": "2.7", "ch": 2, "t": {"uz": "Lopital qoidasi", "ru": "Правило Лопиталя", "en": "L'Hôpital's rule"}}, {"id": "2.8", "ch": 2, "t": {"uz": "Funksiyani hosila yordamida tekshirish", "ru": "Исследование функции с помощью производной", "en": "Studying a function with derivatives"}}, {"id": "2.9", "ch": 2, "t": {"uz": "Lagranj interpolyatsion formulasi", "ru": "Интерполяционная формула Лагранжа", "en": "Lagrange interpolation"}}, {"id": "3.1", "ch": 3, "t": {"uz": "Aniqmas integral va integrallash usullari", "ru": "Неопределённый интеграл и методы интегрирования", "en": "Indefinite integrals and methods"}}, {"id": "3.2", "ch": 3, "t": {"uz": "Kasr-ratsional va irratsional funksiyalarni integrallash", "ru": "Интегрирование рациональных и иррациональных функций", "en": "Integrating rational and irrational functions"}}, {"id": "3.3", "ch": 3, "t": {"uz": "Trigonometrik funksiyalarni integrallash", "ru": "Интегрирование тригонометрических функций", "en": "Integrating trigonometric functions"}}, {"id": "3.4", "ch": 3, "t": {"uz": "Aniq integral va Nyuton–Leybnits formulasi", "ru": "Определённый интеграл и формула Ньютона–Лейбница", "en": "Definite integral and Newton–Leibniz"}}, {"id": "3.5", "ch": 3, "t": {"uz": "Xosmas integrallar", "ru": "Несобственные интегралы", "en": "Improper integrals"}}, {"id": "3.6", "ch": 3, "t": {"uz": "Aniq integralning tatbiqlari", "ru": "Приложения определённого интеграла", "en": "Applications of the definite integral"}}, {"id": "4.1", "ch": 4, "t": {"uz": "Sonli qatorlar", "ru": "Числовые ряды", "en": "Number series"}}, {"id": "4.2", "ch": 4, "t": {"uz": "Darajali qatorlar va Teylor qatori", "ru": "Степенные ряды и ряд Тейлора", "en": "Power series and Taylor series"}}, {"id": "4.3", "ch": 4, "t": {"uz": "Furye qatori", "ru": "Ряд Фурье", "en": "Fourier series"}}, {"id": "5.1", "ch": 5, "t": {"uz": "Ikki o'zgaruvchili funksiya, soha va limit", "ru": "Функция двух переменных, область и предел", "en": "Functions of two variables: domain and limit"}}, {"id": "5.2", "ch": 5, "t": {"uz": "Xususiy hosilalar", "ru": "Частные производные", "en": "Partial derivatives"}}, {"id": "5.3", "ch": 5, "t": {"uz": "To'la differensial, yuqori tartibli va murakkab funksiya hosilalari", "ru": "Полный дифференциал, высшие производные, сложная функция", "en": "Total differential, higher-order and chain rule"}}, {"id": "5.4", "ch": 5, "t": {"uz": "Ekstremumlar va shartli ekstremum", "ru": "Экстремумы и условный экстремум", "en": "Extrema and constrained extrema"}}, {"id": "5.5", "ch": 5, "t": {"uz": "Optimallashtirish usullari", "ru": "Методы оптимизации", "en": "Optimisation methods"}}, {"id": "6.1", "ch": 6, "t": {"uz": "Ikki karrali integral", "ru": "Двойной интеграл", "en": "Double integral"}}, {"id": "6.2", "ch": 6, "t": {"uz": "Qutb koordinatalarida ikki karrali integral", "ru": "Двойной интеграл в полярных координатах", "en": "Double integrals in polar coordinates"}}, {"id": "6.3", "ch": 6, "t": {"uz": "Ikki karrali integralning tatbiqlari", "ru": "Приложения двойного интеграла", "en": "Applications of double integrals"}}, {"id": "6.4", "ch": 6, "t": {"uz": "Uch karrali integral, silindrik va sferik koordinatalar", "ru": "Тройной интеграл, цилиндрические и сферические координаты", "en": "Triple integrals: cylindrical and spherical"}}, {"id": "7.1", "ch": 7, "t": {"uz": "Egri chiziqli integrallar va Grin formulasi", "ru": "Криволинейные интегралы и формула Грина", "en": "Line integrals and Green's formula"}}, {"id": "7.2", "ch": 7, "t": {"uz": "Sirt integrallari", "ru": "Поверхностные интегралы", "en": "Surface integrals"}}, {"id": "7.3", "ch": 7, "t": {"uz": "Skalyar va vektor maydonlar. Gradient, divergensiya", "ru": "Скалярные и векторные поля. Градиент, дивергенция", "en": "Scalar and vector fields: gradient, divergence"}}, {"id": "7.4", "ch": 7, "t": {"uz": "Sirkulyatsiya, uyurma va Stoks formulasi", "ru": "Циркуляция, ротор и формула Стокса", "en": "Circulation, curl and Stokes' formula"}}], CHS = {"1": {"uz": "Kompleks sonlar", "ru": "Комплексные числа", "en": "Complex numbers"}, "2": {"uz": "Differensial hisob", "ru": "Дифференциальное исчисление", "en": "Differential calculus"}, "3": {"uz": "Integral hisob", "ru": "Интегральное исчисление", "en": "Integral calculus"}, "4": {"uz": "Sonli va funksional qatorlar", "ru": "Числовые и функциональные ряды", "en": "Number and function series"}, "5": {"uz": "Ko'p o'zgaruvchili funksiyalar", "ru": "Функции многих переменных", "en": "Functions of several variables"}, "6": {"uz": "Ikki va uch karrali integrallar", "ru": "Двойные и тройные интегралы", "en": "Double and triple integrals"}, "7": {"uz": "Egri chiziqli va sirt integrallari", "ru": "Криволинейные и поверхностные интегралы", "en": "Line and surface integrals"}};
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const L = {
+  uz: { sub: 'Boshqaruv paneli', toApp: 'Ilovaga ›', loading: 'Yuklanmoqda…', needIn: 'Boshqaruv paneli uchun tizimga kiring.', signIn: 'Kirish', notStaff: "Bu sahifa faqat o'qituvchi va admin uchun.",
+    tStudents: 'Talabalar', tTopics: 'Mavzular', tSettings: 'Sozlamalar',
+    sUsers: 'Hisoblar', sActive: 'Oxirgi 7 kunda faol', sStaff: "O'qituvchi / admin", sOpen: 'Ochiq mavzular',
+    search: 'Ism, email yoki guruh…', allRoles: 'Barcha rollar', allGroups: 'Barcha guruhlar', csv: 'CSV yuklab olish', refresh: 'Yangilash',
+    cName: 'Ism', cGroup: 'Guruh', cRole: 'Rol', cTopics: "Ko'rilgan mavzular", cLessons: 'Test darslari', cXp: 'XP', cSeen: 'Oxirgi kirish', cJoined: "Ro'yxatdan o'tgan", never: '—', none: 'Hech kim topilmadi.',
+    roleSaved: 'Rol saqlandi', saveFail: 'Saqlanmadi', onlyAdmin: "Rolni faqat admin o'zgartiradi.",
+    hTopics: 'Talabalar uchun mavzular', pTopics: "Yashil — ochiq. Bosing: ochiladi yoki yopiladi. O'zgarish talabalarga darhol yetib boradi.", nextT: 'Keyingi mavzuni ochish', openCh: 'Bobni ochish', lockCh: 'Bobni yopish', allOpen: 'Hamma mavzular ochiq.', opened: 'Ochildi', closed: 'Yopildi',
+    hSet: 'Kirish talabi', reqLogin: 'Saytdan faqat tizimga kirganlar foydalansin', reqLoginD: "Yoqilsa, mehmonlar mavzularni ko'ra olmaydi: avval ro'yxatdan o'tishlari kerak.",
+    hHelp: 'Foydalanuvchilarni boshqarish', pHelp: "Rol: Talaba → oddiy hisob; O'qituvchi → mavzularni ochadi va natijalarni ko'radi; Admin → rollarni ham o'zgartiradi; Bloklangan → natijalari saqlanmaydi, «faqat kirganlar» rejimida saytni ko'rmaydi. Hisobni butunlay o'chirish: Supabase → Authentication → Users.",
+    you: '(siz)' },
+  ru: { sub: 'Панель управления', toApp: 'В приложение ›', loading: 'Загрузка…', needIn: 'Войдите, чтобы открыть панель управления.', signIn: 'Войти', notStaff: 'Эта страница только для преподавателя и админа.',
+    tStudents: 'Студенты', tTopics: 'Темы', tSettings: 'Настройки',
+    sUsers: 'Аккаунтов', sActive: 'Активны за 7 дней', sStaff: 'Преподаватели / админы', sOpen: 'Открытых тем',
+    search: 'Имя, email или группа…', allRoles: 'Все роли', allGroups: 'Все группы', csv: 'Скачать CSV', refresh: 'Обновить',
+    cName: 'Имя', cGroup: 'Группа', cRole: 'Роль', cTopics: 'Просмотрено тем', cLessons: 'Тестовые уроки', cXp: 'XP', cSeen: 'Последний вход', cJoined: 'Регистрация', never: '—', none: 'Никого не найдено.',
+    roleSaved: 'Роль сохранена', saveFail: 'Не сохранено', onlyAdmin: 'Роль меняет только админ.',
+    hTopics: 'Темы для студентов', pTopics: 'Зелёные — открыты. Нажмите, чтобы открыть или закрыть. Студенты увидят изменение сразу.', nextT: 'Открыть следующую тему', openCh: 'Открыть главу', lockCh: 'Закрыть главу', allOpen: 'Все темы открыты.', opened: 'Открыто', closed: 'Закрыто',
+    hSet: 'Обязательный вход', reqLogin: 'Сайт только для вошедших', reqLoginD: 'Если включено, гости не видят темы: сначала нужно зарегистрироваться.',
+    hHelp: 'Управление пользователями', pHelp: 'Роли: Студент — обычный аккаунт; Преподаватель — открывает темы и видит результаты; Админ — ещё и меняет роли; Заблокирован — результаты не сохраняются, в режиме «только для вошедших» сайт закрыт. Удалить аккаунт полностью: Supabase → Authentication → Users.',
+    you: '(вы)' },
+  en: { sub: 'Admin panel', toApp: 'Open the app ›', loading: 'Loading…', needIn: 'Sign in to open the admin panel.', signIn: 'Sign in', notStaff: 'This page is for the teacher and admins only.',
+    tStudents: 'Students', tTopics: 'Topics', tSettings: 'Settings',
+    sUsers: 'Accounts', sActive: 'Active in the last 7 days', sStaff: 'Teachers / admins', sOpen: 'Open topics',
+    search: 'Name, email or group…', allRoles: 'All roles', allGroups: 'All groups', csv: 'Download CSV', refresh: 'Refresh',
+    cName: 'Name', cGroup: 'Group', cRole: 'Role', cTopics: 'Topics explored', cLessons: 'Quiz lessons', cXp: 'XP', cSeen: 'Last seen', cJoined: 'Joined', never: '—', none: 'Nobody found.',
+    roleSaved: 'Role saved', saveFail: 'Not saved', onlyAdmin: 'Only an admin can change roles.',
+    hTopics: 'Topics for students', pTopics: 'Green means open. Click to open or lock. Students see the change at once.', nextT: 'Open the next topic', openCh: 'Open chapter', lockCh: 'Lock chapter', allOpen: 'All topics are open.', opened: 'Opened', closed: 'Locked',
+    hSet: 'Sign-in requirement', reqLogin: 'Only signed-in users can use the site', reqLoginD: 'When on, guests cannot see the topics: they must sign up first.',
+    hHelp: 'Managing users', pHelp: 'Roles: Student is a normal account; Teacher opens topics and sees results; Admin can also change roles; Blocked keeps no progress and cannot see the site when sign-in is required. To delete an account completely: Supabase → Authentication → Users.',
+    you: '(you)' } };
+
+let sb, me = null, tab = 'students', users = [], cfg = { open: [], require_login: false }, q = '', fRole = '', fGroup = '', sortK = 'name', sortD = 1;
+const isAdmin = () => me && me.role === 'admin';
+const tx = o => o == null ? '' : typeof o === 'string' ? o : (o[LANG] || o.uz);
+const fmtD = s => s ? new Date(s).toLocaleString(LANG === 'en' ? 'en-GB' : LANG === 'ru' ? 'ru-RU' : 'uz-UZ', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : t('never');
+const count = o => o && typeof o === 'object' ? Object.keys(o).length : 0;
+
+function head() {
+  $('brand').innerHTML = BRAND; $('sub').textContent = t('sub'); $('toApp').textContent = t('toApp'); $('out').textContent = t('out');
+  $('me').textContent = me ? '👤 ' + (me.full_name || me.email).split(' ')[0] : ''; $('out').hidden = !me; document.title = 'MatQalqon — ' + t('sub');
+}
+function render() {
+  head(); const m = $('main');
+  if (sb === null) { m.innerHTML = `<div class="card gate"><p>${esc(t('noconf'))}</p></div>`; return; }
+  if (sb === undefined) { m.innerHTML = `<div class="card gate"><p>${esc(t('noload'))}</p></div>`; return; }
+  if (me === null) { m.innerHTML = `<div class="card gate"><p>${t('loading')}</p></div>`; return; }
+  if (me === false) { m.innerHTML = `<div class="card gate"><h2>${t('needIn')}</h2><p><a class="btn pri" href="login.html?next=admin">${t('signIn')}</a></p></div>`; return; }
+  if (!(me.role === 'teacher' || me.role === 'admin')) { m.innerHTML = `<div class="card gate"><h2>${t('notStaff')}</h2></div>`; return; }
+  const wk = Date.now() - 7 * 864e5;
+  m.innerHTML = `<div class="stats"><div class="stat"><b>${users.length}</b><span>${t('sUsers')}</span></div><div class="stat"><b>${users.filter(u => u.last_seen && Date.parse(u.last_seen) > wk).length}</b><span>${t('sActive')}</span></div>
+    <div class="stat"><b>${users.filter(u => u.role === 'teacher' || u.role === 'admin').length}</b><span>${t('sStaff')}</span></div><div class="stat"><b>${cfg.open.length} / ${TOPICS.length}</b><span>${t('sOpen')}</span></div></div>
+    <div class="tabs" role="tablist">${['students', 'topics', 'settings'].map(k => `<button role="tab" data-t="${k}" class="${tab === k ? 'on' : ''}">${t('t' + k[0].toUpperCase() + k.slice(1))}</button>`).join('')}</div><div id="pane"></div>`;
+  m.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; render(); } };
+  ({ students: paneStudents, topics: paneTopics, settings: paneSettings })[tab]();
+}
+
+function rows() {
+  const s = q.toLowerCase();
+  const r = users.filter(u => (!fRole || u.role === fRole) && (!fGroup || u.student_group === fGroup) && (!s || [u.full_name, u.email, u.student_group].some(x => (x || '').toLowerCase().includes(s))));
+  const key = { name: u => (u.full_name || u.email).toLowerCase(), group: u => u.student_group.toLowerCase(), role: u => u.role, topics: u => u.topics, lessons: u => u.lessons, xp: u => u.xp, seen: u => u.last_seen || '', joined: u => u.created_at }[sortK];
+  return r.sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * sortD);
+}
+function paneStudents() {
+  const groups = [...new Set(users.map(u => u.student_group).filter(Boolean))].sort();
+  const cols = [['name', 'cName'], ['group', 'cGroup'], ['role', 'cRole'], ['topics', 'cTopics', 1], ['lessons', 'cLessons', 1], ['xp', 'cXp', 1], ['seen', 'cSeen'], ['joined', 'cJoined']];
+  const list = rows();
+  $('pane').innerHTML = `<div class="card"><div class="bar"><input type="search" id="q" placeholder="${esc(t('search'))}" value="${esc(q)}">
+    <select id="fr"><option value="">${t('allRoles')}</option>${['student', 'teacher', 'admin', 'blocked'].map(r => `<option value="${r}"${fRole === r ? ' selected' : ''}>${esc(t('roles')[r])}</option>`).join('')}</select>
+    <select id="fg"><option value="">${t('allGroups')}</option>${groups.map(g => `<option${fGroup === g ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select>
+    <button class="btn" id="rf">↻ ${t('refresh')}</button><button class="btn" id="csv">⬇ ${t('csv')}</button></div>
+    <div class="tw"><table><thead><tr>${cols.map(([k, l, n]) => `<th data-k="${k}" class="${n ? 'n' : ''}">${t(l)}${sortK === k ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>
+    ${list.length ? list.map(u => `<tr><td><b>${esc(u.full_name || '—')}</b> ${u.id === me.id ? t('you') : ''}<small>${esc(u.email)}</small></td><td>${esc(u.student_group)}</td>
+      <td>${isAdmin() && u.id !== me.id ? `<select data-id="${esc(u.id)}" class="rs">${['student', 'teacher', 'admin', 'blocked'].map(r => `<option value="${r}"${u.role === r ? ' selected' : ''}>${esc(t('roles')[r])}</option>`).join('')}</select>` : `<span class="role ${esc(u.role)}">${esc(t('roles')[u.role] || u.role)}</span>`}</td>
+      <td class="n">${u.topics}</td><td class="n">${u.lessons}</td><td class="n">${u.xp}</td><td>${fmtD(u.last_seen)}</td><td>${fmtD(u.created_at)}</td></tr>`).join('') : `<tr><td colspan="8" class="empty">${t('none')}</td></tr>`}
+    </tbody></table></div></div>`;
+  const qi = $('q'); qi.oninput = () => { q = qi.value; const p = qi.selectionStart; paneStudents(); const n = $('q'); n.focus(); n.setSelectionRange(p, p); };
+  $('fr').onchange = e => { fRole = e.target.value; paneStudents(); }; $('fg').onchange = e => { fGroup = e.target.value; paneStudents(); };
+  $('rf').onclick = async () => { await load(); render(); };
+  $('csv').onclick = () => downloadCsv(list);
+  $('pane').querySelector('thead').onclick = e => { const th = e.target.closest('th'); if (!th) return; if (sortK === th.dataset.k) sortD = -sortD; else { sortK = th.dataset.k; sortD = 1; } paneStudents(); };
+  $('pane').querySelectorAll('select.rs').forEach(s => s.onchange = async () => {
+    const u = users.find(x => x.id === s.dataset.id), old = u.role; s.disabled = true;
+    const { data, error } = await sb.from('profiles').update({ role: s.value }).eq('id', u.id).select('role');
+    s.disabled = false;
+    if (error || !data || !data.length) { s.value = old; toast(t('saveFail') + (error ? ': ' + error.message : ''), true); return; }
+    u.role = data[0].role; toast(t('roleSaved')); });
+}
+function downloadCsv(list) {
+  const cell = v => { const s = String(v == null ? '' : v); return /[",\n;]/.test(s) || /^[=+\-@]/.test(s) ? '"' + (/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""') + '"' : s; };
+  const lines = [[t('cName'), 'Email', t('cGroup'), t('cRole'), t('cTopics'), t('cLessons'), t('cXp'), t('cSeen'), t('cJoined')].map(cell).join(',')]
+    .concat(list.map(u => [u.full_name, u.email, u.student_group, t('roles')[u.role] || u.role, u.topics, u.lessons, u.xp, u.last_seen || '', u.created_at].map(cell).join(',')));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'matqalqon-students-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+function paneTopics() {
+  const open = new Set(cfg.open), chs = [...new Set(TOPICS.map(x => x.ch))];
+  $('pane').innerHTML = `<div class="card"><h2>${t('hTopics')}</h2><p class="d">${t('pTopics')}</p><div class="bar"><button class="btn pri" id="nx">🔓 ${t('nextT')}</button></div>
+    ${chs.map(ch => { const ids = TOPICS.filter(x => x.ch === ch), all = ids.every(x => open.has(x.id));
+      return `<div class="ch"><div class="chh"><span>${ROMAN[ch]} · ${esc(tx(CHS[ch]))}</span><button class="btn" data-ch="${ch}">${all ? '🔒 ' + t('lockCh') : '🔓 ' + t('openCh')}</button></div>
+      <div class="tps">${ids.map(x => `<div class="tp${open.has(x.id) ? ' open on' : ''}" role="switch" tabindex="0" aria-checked="${open.has(x.id)}" data-id="${x.id}"><span class="id">${x.id}</span><span class="nm">${esc(tx(x.t))}</span><span class="sw"></span></div>`).join('')}</div></div>`; }).join('')}</div>`;
+  const p = $('pane');
+  const flip = el => { const o = new Set(cfg.open); o.has(el.dataset.id) ? o.delete(el.dataset.id) : o.add(el.dataset.id); saveOpen(o, (o.has(el.dataset.id) ? '🔓 ' + t('opened') : '🔒 ' + t('closed')) + ': § ' + el.dataset.id); };
+  p.querySelectorAll('.tp').forEach(el => { el.onclick = () => flip(el); el.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(el); } }; });
+  p.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { const ids = TOPICS.filter(x => x.ch === +b.dataset.ch).map(x => x.id), o = new Set(cfg.open), all = ids.every(id => o.has(id));
+    ids.forEach(id => all ? o.delete(id) : o.add(id)); saveOpen(o, (all ? '🔒 ' + t('closed') : '🔓 ' + t('opened')) + ': ' + ROMAN[+b.dataset.ch]); });
+  $('nx').onclick = () => { const x = TOPICS.find(x => !cfg.open.includes(x.id)); if (!x) { toast(t('allOpen')); return; } const o = new Set(cfg.open); o.add(x.id); saveOpen(o, '🔓 ' + t('opened') + ': § ' + x.id + ' ' + tx(x.t)); };
+}
+async function saveOpen(set, msg) {
+  const open = TOPICS.map(x => x.id).filter(id => set.has(id)), old = cfg.open;
+  cfg.open = open; render();
+  const { data, error } = await sb.from('site_config').update({ open }).eq('id', 1).select('open');
+  if (error || !data || !data.length) { cfg.open = old; render(); toast(t('saveFail') + (error ? ': ' + error.message : ''), true); return; }
+  toast(msg);
+}
+function paneSettings() {
+  $('pane').innerHTML = `<div class="card"><h2>${t('hSet')}</h2><div class="row"><div><b>${t('reqLogin')}</b><small>${t('reqLoginD')}</small></div><span class="sw${cfg.require_login ? ' on' : ''}" role="switch" tabindex="0" aria-checked="${cfg.require_login}" id="rl"></span></div></div>
+    <div class="card"><h2>${t('hHelp')}</h2><p class="d">${t('pHelp')}</p></div>`;
+  const rl = $('rl'), go = async () => { const v = !cfg.require_login; rl.classList.toggle('on', v);
+    const { data, error } = await sb.from('site_config').update({ require_login: v }).eq('id', 1).select('require_login');
+    if (error || !data || !data.length) { rl.classList.toggle('on', !v); toast(t('saveFail'), true); return; }
+    cfg.require_login = v; rl.setAttribute('aria-checked', v); toast('✓'); };
+  rl.onclick = go; rl.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); go(); } };
+}
+
+async function load() {
+  const [p, g, c] = await Promise.all([
+    sb.from('profiles').select('id,email,full_name,student_group,role,created_at,last_seen'),
+    sb.from('progress').select('user_id,data,updated_at'),
+    sb.from('site_config').select('open,require_login').eq('id', 1).single()]);
+  const prog = {}; (g.data || []).forEach(r => prog[r.user_id] = r.data || {});
+  users = (p.data || []).map(u => { const d = prog[u.id] || {}; return Object.assign({}, u, { student_group: u.student_group || '', topics: count(d.seen), lessons: count(d.done), xp: +d.xp || 0 }); });
+  if (c.data) cfg = { open: c.data.open || [], require_login: !!c.data.require_login };
+}
+
+(async () => {
+  langBar(render); render();
+  sb = await client({ auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  if (!sb) { render(); return; }
+  $('out').onclick = async () => { await sb.auth.signOut().catch(() => {}); signOutLocal(); location.href = 'login.html'; };
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { me = false; render(); return; }
+  const { data } = await sb.from('profiles').select('id,email,full_name,role').eq('id', session.user.id).maybeSingle();
+  me = data || { id: session.user.id, email: session.user.email, full_name: '', role: 'student' };
+  if (me.role === 'teacher' || me.role === 'admin') {
+    await load();
+    sb.channel('admin-config').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'site_config' }, x => {
+      if (x.new && Array.isArray(x.new.open)) { cfg = { open: x.new.open, require_login: !!x.new.require_login }; if (tab !== 'students') render(); } }).subscribe();
+  }
+  render();
+})();
+</script>
+</body>
+</html>

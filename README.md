@@ -12,8 +12,11 @@ Each topic has:
 
 The teacher can lock and unlock topics class by class.
 
+The website has accounts: students sign up and sign in, and their progress follows them across devices. An admin panel lists every student's progress and opens topics live (Supabase, free; see `docs/ACCOUNTS.md`).
+
 - **Live (claude.ai):** https://claude.ai/artifact/7dcYYpm7DRX2BmoeR3VCv8
-- **Website:** see `docs/DEPLOYMENT.md` (GitHub Pages)
+- **Website:** GitHub Pages, `https://itsjamaspage.github.io/matqalqon/` (see `docs/DEPLOYMENT.md`)
+- **Sign in / sign up:** `login.html`; **admin panel:** `admin.html` (setup: `docs/ACCOUNTS.md`)
 - **Android:** GitHub Actions → *Build APK*
 
 ## Quick start
@@ -24,12 +27,13 @@ pip install -r requirements.txt && playwright install chromium
 python3 src/more4.py      # verify the maths
 python3 src/build3d.py    # build dist/index.html
 python3 tests/t3.py       # smoke test all scenes
+python3 tests/t12.py      # accounts: sign up, sign in, admin panel (fake Supabase)
 ```
-Open `dist/index.html` in a browser. Use a local server (`python3 -m http.server -d dist`) so `locks.json` and the import map load.
+Open `dist/index.html` in a browser. Use a local server (`python3 -m http.server -d dist`) so `locks.json`, `config.js` and the import map load.
 
 ## Docs
 
 - `CLAUDE.md`: guide for Claude Code
-- `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/LOCKS.md`, `docs/CONTENT.md`, `docs/AI_AND_VOICE.md`, `docs/ANDROID.md`, `docs/ROADMAP.md`
+- `docs/ACCOUNTS.md` (sign-up, sign-in, admin panel, Supabase setup), `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/LOCKS.md`, `docs/CONTENT.md`, `docs/AI_AND_VOICE.md`, `docs/ANDROID.md`, `docs/ROADMAP.md`
 
 Author: Jamshid Khakimjonov (`itsjamaspage`).

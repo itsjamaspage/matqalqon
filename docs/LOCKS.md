@@ -25,9 +25,9 @@ What the teacher sees: every topic as normal, a "Locked for students / Open to s
    - Teacher mode in the app shows "works on the claude.ai link".
 3. **APK:** uses the list baked in at build time (and the last list cached on the device). See DEPLOYMENT §3 for an online option.
 
-## Upgrade: live locks on the website (Supabase)
+## Live locks on the website (Supabase): done
 
-Use this when editing `locks.json` before each class is too slow.
+This is built: see `docs/ACCOUNTS.md` for the setup. Once `config.js` is filled in, the website reads `site_config.open` instead of `locks.json`. The teacher opens topics in `admin.html` or with 🔑 in the app (role teacher or admin), and students receive changes live. The notes below are the original design.
 
 - Create a free Supabase project with the table `locks(id int primary key default 1, open text[] not null, updated_at timestamptz default now())` and one row.
 - **Row-level security:**

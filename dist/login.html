@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MatQalqon — Kirish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<script type="importmap">{"imports":{"@supabase/supabase-js":"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm"}}</script>
+<script src="config.js"></script>
+<style>
+:root{--bg:#e9ebef;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#e2e5eb;--acc:#13a58a;--acc2:#0e8a73;--bad:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 50% 35%,#f7f8fa,#e4e7ec);display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+.top{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.top b{font-size:20px}.top small{display:block;color:var(--mut);font-size:12px}
+.top a.bk{margin-left:auto;color:var(--acc2);text-decoration:none;font-weight:700;font-size:14px}
+#langs{display:flex;gap:4px}#langs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 8px;font:700 12px Outfit,sans-serif;color:var(--mut);cursor:pointer}#langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 50px rgba(20,30,50,.10)}
+h1{font-size:22px;margin:0 0 4px}.lead{color:var(--mut);margin:0 0 18px;line-height:1.45;font-size:14.5px}
+.tabs{display:flex;background:#f1f3f6;border-radius:14px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;border-radius:10px;padding:9px;font:700 14px Outfit,sans-serif;color:var(--mut);cursor:pointer}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+label small{font-weight:500;color:var(--mut)}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:500 15px Outfit,sans-serif;color:var(--ink);background:#fbfcfd}
+input:focus{outline:2px solid rgba(19,165,138,.35);border-color:var(--acc)}
+.btn{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:18px;border:0;border-radius:14px;padding:12px;font:800 15px Outfit,sans-serif;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:wait}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.warn{background:#fff;color:var(--bad);border:1px solid #f3c5c7}
+.link{background:none;border:0;color:var(--acc2);font:700 13px Outfit,sans-serif;cursor:pointer;padding:0;margin-top:12px}
+.msg{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4;display:none}.msg.err{display:block;background:#ffe9ea;color:#a1262b}.msg.ok{display:block;background:#dcf7ee;color:#0b6b59}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:6px}.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#19c29f,#0e8a73);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.who b{display:block;font-size:18px}.who span{color:var(--mut);font-size:13px;word-break:break-all}
+.role{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:800;background:#eef1f5}.role.admin,.role.teacher{background:#ffc226;color:#3b2a00}.role.blocked{background:#ffe9ea;color:#a1262b}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0 4px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;max-width:90vw}#toast.bad{background:var(--bad)}
+.foot{color:var(--mut);font-size:12px;margin-top:16px;text-align:center;max-width:420px}
+</style>
+</head>
+<body>
+<div class="top"><span id="brand"></span><div><b>MatQalqon</b><small id="sub"></small></div><a class="bk" id="back" href="index.html"></a></div>
+<div class="top" style="margin:-8px 0 14px"><div id="langs"></div></div>
+<main class="card" id="card" aria-live="polite"></main>
+<p class="foot" id="foot"></p>
+<script type="module">
+// ===== shared by login.html and admin.html (inlined by build3d.py) =====
+const CONF = window.MQ_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let LANG = 'uz';
+try { const l = localStorage.getItem('matqalqon-lang'); if (['uz', 'ru', 'en'].includes(l)) LANG = l; } catch (e) {}
+const C = {
+  uz: { noconf: "Hisoblar hali sozlanmagan: config.js faylida Supabase manzili va kaliti yo'q (README → «Hisoblar»).", noload: "Yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang.", back: '‹ MatQalqon', out: 'Chiqish', roles: { student: 'Talaba', teacher: "O'qituvchi", admin: 'Admin', blocked: 'Bloklangan' } },
+  ru: { noconf: 'Аккаунты ещё не настроены: в config.js нет адреса и ключа Supabase (README → «Аккаунты»).', noload: 'Не удалось загрузить. Проверьте интернет и обновите страницу.', back: '‹ MatQalqon', out: 'Выйти', roles: { student: 'Студент', teacher: 'Преподаватель', admin: 'Админ', blocked: 'Заблокирован' } },
+  en: { noconf: 'Accounts are not set up yet: config.js has no Supabase URL and key (README → "Accounts").', noload: 'Could not load. Check the internet connection and reload the page.', back: '‹ MatQalqon', out: 'Sign out', roles: { student: 'Student', teacher: 'Teacher', admin: 'Admin', blocked: 'Blocked' } } };
+// t('key') looks in the page's own dictionary L first, then in C
+function t(k, ...a) { const v = (L[LANG] && L[LANG][k] !== undefined) ? L[LANG][k] : C[LANG][k]; return typeof v === 'function' ? v(...a) : (v === undefined ? k : v); }
+function langBar(onChange) {
+  const el = $('langs'); if (!el) return;
+  el.innerHTML = ['uz', 'ru', 'en'].map(l => `<button data-l="${l}" class="${l === LANG ? 'on' : ''}">${l.toUpperCase()}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.l === LANG) return; LANG = b.dataset.l;
+    try { localStorage.setItem('matqalqon-lang', LANG); } catch (_) {} document.documentElement.lang = LANG; langBar(onChange); onChange(); };
+  document.documentElement.lang = LANG;
+}
+function toast(msg, bad) {
+  let el = $('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.className = bad ? 'bad' : ''; el.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+// returns a Supabase client, or null (and shows why) when config.js is empty or the library cannot load
+async function client(opts) {
+  if (!CONF.supabaseUrl || !CONF.supabaseAnonKey) return null;
+  try { const { createClient } = await import('@supabase/supabase-js'); return createClient(CONF.supabaseUrl, CONF.supabaseAnonKey, opts || {}); }
+  catch (e) { return undefined; }
+}
+function signOutLocal() { ['matqalqon-v1', 'matqalqon-teacher'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); }
+const BRAND = '<svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="bgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c29f"/><stop offset="1" stop-color="#0e8a73"/></linearGradient></defs><path d="M32 4 56 13v17c0 15-10 26-24 30C18 56 8 45 8 30V13z" fill="url(#bgx)"/><path d="M38 17c-4-1-6 2-6.5 6l-2.5 18c-.5 3-2 4-4.5 3.4" fill="none" stroke="#ffc226" stroke-width="4" stroke-linecap="round"/></svg>';
+
+const L = {
+  uz: { sub: 'Hisob (Calculus) · 3D', in: 'Kirish', up: "Ro'yxatdan o'tish", hIn: 'Hisobingizga kiring', pIn: "Natijalaringiz har qanday qurilmada saqlanib qoladi.", hUp: 'Yangi hisob', pUp: "Ism-familiyangizni to'liq yozing: o'qituvchi sizni shu bo'yicha taniydi.",
+    name: 'Ism va familiya', group: 'Guruh', opt: "(ixtiyoriy)", email: 'Email', pass: 'Parol', pass2: "Parol (kamida 8 belgi)", forgot: 'Parolni unutdingizmi?', hForgot: 'Parolni tiklash', pForgot: "Emailingizni yozing — parolni tiklash havolasini yuboramiz.", send: 'Havolani yuborish', sent: "Havola yuborildi. Pochtangizni (va «Spam» papkasini) tekshiring.",
+    hRec: 'Yangi parol', pRec: 'Yangi parolni kiriting.', savePass: 'Parolni saqlash', passSaved: 'Parol yangilandi.', toIn: '‹ Kirishga qaytish',
+    hMail: 'Emailingizni tasdiqlang', pMail: e => `${e} manziliga xat yubordik. Xatdagi havolani bosing, so'ng shu yerda kiring.`,
+    openApp: 'MatQalqonni ochish ›', adminP: '⚙ Boshqaruv paneli', profile: "Ma'lumotlarim", saveP: 'Saqlash', saved: 'Saqlandi', changePass: "Parolni o'zgartirish", newPass: 'Yangi parol',
+    eCred: "Email yoki parol noto'g'ri.", eConf: "Email hali tasdiqlanmagan: pochtangizdagi havolani bosing.", eExists: "Bu email bilan hisob allaqachon bor. «Kirish»ni tanlang.", eShort: "Parol kamida 8 belgidan iborat bo'lsin.", eName: 'Ism va familiyani yozing.', eRate: "Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.", eNet: "Internet bilan aloqa yo'q.",
+    foot: "Hisob faqat MatQalqon uchun: ism, guruh, email va mashq natijalari saqlanadi. O'chirish uchun o'qituvchiga yozing." },
+  ru: { sub: 'Математический анализ · 3D', in: 'Вход', up: 'Регистрация', hIn: 'Войдите в аккаунт', pIn: 'Ваши результаты сохранятся на любом устройстве.', hUp: 'Новый аккаунт', pUp: 'Напишите имя и фамилию полностью: по ним вас узнает преподаватель.',
+    name: 'Имя и фамилия', group: 'Группа', opt: '(необязательно)', email: 'Email', pass: 'Пароль', pass2: 'Пароль (не меньше 8 символов)', forgot: 'Забыли пароль?', hForgot: 'Восстановление пароля', pForgot: 'Введите email — мы пришлём ссылку для смены пароля.', send: 'Отправить ссылку', sent: 'Ссылка отправлена. Проверьте почту (и папку «Спам»).',
+    hRec: 'Новый пароль', pRec: 'Введите новый пароль.', savePass: 'Сохранить пароль', passSaved: 'Пароль обновлён.', toIn: '‹ Назад ко входу',
+    hMail: 'Подтвердите email', pMail: e => `Мы отправили письмо на ${e}. Нажмите на ссылку в письме, затем войдите здесь.`,
+    openApp: 'Открыть MatQalqon ›', adminP: '⚙ Панель управления', profile: 'Мои данные', saveP: 'Сохранить', saved: 'Сохранено', changePass: 'Сменить пароль', newPass: 'Новый пароль',
+    eCred: 'Неверный email или пароль.', eConf: 'Email ещё не подтверждён: нажмите на ссылку в письме.', eExists: 'Аккаунт с этим email уже есть. Выберите «Вход».', eShort: 'Пароль должен быть не короче 8 символов.', eName: 'Напишите имя и фамилию.', eRate: 'Слишком много попыток. Попробуйте чуть позже.', eNet: 'Нет связи с интернетом.',
+    foot: 'Аккаунт нужен только для MatQalqon: хранятся имя, группа, email и результаты практики. Чтобы удалить его, напишите преподавателю.' },
+  en: { sub: 'Calculus · 3D', in: 'Sign in', up: 'Sign up', hIn: 'Sign in to your account', pIn: 'Your progress is kept on every device.', hUp: 'Create an account', pUp: 'Write your full name, so your teacher knows who you are.',
+    name: 'Full name', group: 'Group', opt: '(optional)', email: 'Email', pass: 'Password', pass2: 'Password (at least 8 characters)', forgot: 'Forgot your password?', hForgot: 'Reset your password', pForgot: 'Enter your email and we will send you a link to set a new password.', send: 'Send the link', sent: 'Link sent. Check your inbox (and the spam folder).',
+    hRec: 'New password', pRec: 'Enter your new password.', savePass: 'Save password', passSaved: 'Password updated.', toIn: '‹ Back to sign in',
+    hMail: 'Confirm your email', pMail: e => `We sent an email to ${e}. Click the link in it, then sign in here.`,
+    openApp: 'Open MatQalqon ›', adminP: '⚙ Admin panel', profile: 'My details', saveP: 'Save', saved: 'Saved', changePass: 'Change password', newPass: 'New password',
+    eCred: 'Wrong email or password.', eConf: 'Your email is not confirmed yet: click the link in the email we sent.', eExists: 'An account with this email already exists. Choose "Sign in".', eShort: 'The password must be at least 8 characters.', eName: 'Please write your full name.', eRate: 'Too many attempts. Please try again a little later.', eNet: 'No internet connection.',
+    foot: 'The account is only for MatQalqon: it keeps your name, group, email and practice results. To delete it, write to your teacher.' } };
+
+const params = new URLSearchParams(location.search), NEXT = params.get('next');
+const here = location.origin + location.pathname;
+let sb = null, view = 'signin', user = null, prof = null, mailTo = '';
+
+function errText(e) {
+  const m = String((e && e.message) || e || '');
+  if (/invalid login credentials/i.test(m)) return t('eCred');
+  if (/not confirmed/i.test(m)) return t('eConf');
+  if (/already (registered|exists)/i.test(m)) return t('eExists');
+  if (/password.*(at least|short|characters)/i.test(m)) return t('eShort');
+  if (/rate limit|too many/i.test(m) || (e && e.status === 429)) return t('eRate');
+  if (/fetch|network/i.test(m)) return t('eNet');
+  return m;
+}
+function showMsg(text, ok) { const m = $('msg'); if (!m) return; m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+async function busy(btn, fn) { btn.disabled = true; try { await fn(); } catch (e) { showMsg(errText(e)); } finally { btn.disabled = false; } }
+
+function render() {
+  document.title = 'MatQalqon — ' + (user ? t('profile') : t('in'));
+  $('brand').innerHTML = BRAND; $('sub').textContent = t('sub'); $('back').textContent = t('back'); $('foot').textContent = sb ? t('foot') : '';
+  const c = $('card');
+  if (sb === null) { c.innerHTML = `<h1>MatQalqon</h1><p class="lead">${esc(t('noconf'))}</p><a class="btn" href="index.html">${esc(t('openApp'))}</a>`; return; }
+  if (sb === undefined) { c.innerHTML = `<h1>MatQalqon</h1><p class="lead">${esc(t('noload'))}</p>`; return; }
+  if (view === 'signin' || view === 'signup') {
+    const up = view === 'signup';
+    c.innerHTML = `<div class="tabs" role="tablist"><button data-v="signin" class="${up ? '' : 'on'}" role="tab">${t('in')}</button><button data-v="signup" class="${up ? 'on' : ''}" role="tab">${t('up')}</button></div>
+      <h1>${up ? t('hUp') : t('hIn')}</h1><p class="lead">${up ? t('pUp') : t('pIn')}</p>
+      <form id="f" novalidate>${up ? `<label for="nm">${t('name')}</label><input id="nm" autocomplete="name" maxlength="80" required>
+      <label for="gr">${t('group')} <small>${t('opt')}</small></label><input id="gr" maxlength="40" placeholder="KI-123">` : ''}
+      <label for="em">${t('email')}</label><input id="em" type="email" autocomplete="email" required>
+      <label for="pw">${up ? t('pass2') : t('pass')}</label><input id="pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" minlength="8" required>
+      <button class="btn" id="go">${up ? t('up') : t('in')}</button></form>
+      ${up ? '' : `<button class="link" id="fg">${t('forgot')}</button>`}<div class="msg" id="msg"></div>`;
+    c.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; render(); } };
+    if (!up) $('fg').onclick = () => { view = 'forgot'; render(); };
+    $('f').onsubmit = e => { e.preventDefault(); const em = $('em').value.trim(), pw = $('pw').value;
+      busy($('go'), async () => {
+        if (up) {
+          const nm = $('nm').value.trim().replace(/\s+/g, ' '); if (nm.length < 3) { showMsg(t('eName')); return; }
+          if (pw.length < 8) { showMsg(t('eShort')); return; }
+          const { data, error } = await sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: here, data: { full_name: nm, student_group: $('gr').value.trim() } } });
+          if (error) throw error;
+          if (data.session) return afterSignIn();
+          if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) { showMsg(t('eExists')); return; }
+          mailTo = em; view = 'checkmail'; render();
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) throw error; await afterSignIn();
+        } }); };
+    return;
+  }
+  if (view === 'forgot') {
+    c.innerHTML = `<h1>${t('hForgot')}</h1><p class="lead">${t('pForgot')}</p><form id="f"><label for="em">${t('email')}</label><input id="em" type="email" autocomplete="email" required>
+      <button class="btn" id="go">${t('send')}</button></form><button class="link" id="bk">${t('toIn')}</button><div class="msg" id="msg"></div>`;
+    $('bk').onclick = () => { view = 'signin'; render(); };
+    $('f').onsubmit = e => { e.preventDefault(); busy($('go'), async () => { const { error } = await sb.auth.resetPasswordForEmail($('em').value.trim(), { redirectTo: here }); if (error) throw error; showMsg(t('sent'), true); }); };
+    return;
+  }
+  if (view === 'recover') {
+    c.innerHTML = `<h1>${t('hRec')}</h1><p class="lead">${t('pRec')}</p><form id="f"><label for="pw">${t('pass2')}</label><input id="pw" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" id="go">${t('savePass')}</button></form><div class="msg" id="msg"></div>`;
+    $('f').onsubmit = e => { e.preventDefault(); const pw = $('pw').value; if (pw.length < 8) { showMsg(t('eShort')); return; }
+      busy($('go'), async () => { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; toast(t('passSaved')); view = 'profile'; await loadProfile(); render(); }); };
+    return;
+  }
+  if (view === 'checkmail') {
+    c.innerHTML = `<h1>${t('hMail')}</h1><p class="lead">${esc(t('pMail', mailTo))}</p><button class="btn sec" id="bk">${t('toIn')}</button>`;
+    $('bk').onclick = () => { view = 'signin'; render(); };
+    return;
+  }
+  // profile
+  const role = prof ? prof.role : 'student', staff = role === 'teacher' || role === 'admin', nm = (prof && prof.full_name) || (user && user.email) || '';
+  c.innerHTML = `<div class="who"><div class="av">${esc((nm.trim()[0] || '?').toUpperCase())}</div><div><b>${esc(nm)}</b><span>${esc(user.email)}</span><br><span class="role ${esc(role)}">${esc(t('roles')[role] || role)}</span></div></div>
+    <a class="btn" href="index.html">${t('openApp')}</a>${staff ? `<a class="btn sec" href="admin.html">${t('adminP')}</a>` : ''}
+    <hr><form id="pf"><label for="nm">${t('name')}</label><input id="nm" maxlength="80" value="${esc(prof ? prof.full_name : '')}">
+    <label for="gr">${t('group')} <small>${t('opt')}</small></label><input id="gr" maxlength="40" value="${esc(prof ? prof.student_group : '')}">
+    <button class="btn sec" id="sv">${t('saveP')}</button></form>
+    <hr><form id="cp"><label for="pw">${t('newPass')}</label><input id="pw" type="password" autocomplete="new-password" minlength="8">
+    <button class="btn sec" id="cpb">${t('changePass')}</button></form>
+    <button class="btn warn" id="so">${t('out')}</button><div class="msg" id="msg"></div>`;
+  $('pf').onsubmit = e => { e.preventDefault(); busy($('sv'), async () => {
+    const { error } = await sb.from('profiles').update({ full_name: $('nm').value.trim().replace(/\s+/g, ' '), student_group: $('gr').value.trim() }).eq('id', user.id);
+    if (error) throw error; await loadProfile(); render(); toast(t('saved')); }); };
+  $('cp').onsubmit = e => { e.preventDefault(); const pw = $('pw').value; if (pw.length < 8) { showMsg(t('eShort')); return; }
+    busy($('cpb'), async () => { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; $('pw').value = ''; toast(t('passSaved')); }); };
+  $('so').onclick = async () => { await sb.auth.signOut().catch(() => {}); signOutLocal(); user = prof = null; view = 'signin'; render(); };
+}
+
+async function loadProfile() {
+  const { data } = await sb.from('profiles').select('id,email,full_name,student_group,role').eq('id', user.id).maybeSingle();
+  prof = data || null;
+}
+async function afterSignIn() {
+  const { data: { session } } = await sb.auth.getSession(); user = session && session.user; if (!user) return;
+  await loadProfile();
+  const staff = prof && (prof.role === 'teacher' || prof.role === 'admin');
+  if (NEXT === 'teacher' && staff) { try { localStorage.setItem('matqalqon-teacher', '1'); } catch (e) {} location.href = 'index.html'; return; }
+  if (NEXT === 'admin') { location.href = staff ? 'admin.html' : 'index.html'; return; }
+  if (NEXT === 'teacher') { location.href = 'index.html'; return; }
+  view = 'profile'; render();
+}
+
+(async () => {
+  langBar(render);
+  sb = await client({ auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  if (!sb) { render(); return; }
+  const recovery = /type=recovery/.test(location.hash);
+  sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') { view = 'recover'; setTimeout(render, 0); } });
+  const { data: { session } } = await sb.auth.getSession();
+  user = session ? session.user : null;
+  if (location.hash && /access_token|error/.test(location.hash)) {
+    const err = new URLSearchParams(location.hash.slice(1)).get('error_description');
+    history.replaceState(null, '', location.pathname + location.search);
+    if (err) { render(); showMsg(err); return; }
+  }
+  if (user) { await loadProfile(); view = recovery ? 'recover' : 'profile'; }
+  if (params.get('mode') === 'signup' && !user) view = 'signup';
+  render();
+})();
+</script>
+</body>
+</html>

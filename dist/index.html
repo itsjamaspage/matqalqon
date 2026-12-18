@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MatQalqon — Hisob 3D</title>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","@supabase/supabase-js":"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm"}}</script>
+<script src="config.js"></script>
 <meta name="claude:search" content="MatQalqon is an interactive 3D calculus explorer in Uzbek, Russian and English, built on the TATU textbook Hisob (Calculus). Each of its 32 sections, from complex numbers and derivatives to Fourier series, double and triple integrals and Stokes theorem, has a rotatable 3D scene with sliders, live values and a play button, plus why it matters in real life and cybersecurity, theory, three SymPy-checked worked examples, quiz lessons and an AI tutor that can solve photographed problems.">
 <link rel="icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -279,6 +280,10 @@ body{font-family:Outfit,Nunito,system-ui,sans-serif;background:radial-gradient(1
 .keys{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;text-transform:none;letter-spacing:0}
 .keyB,.nextB{border:1px solid var(--line);background:#fff;border-radius:16px;min-height:32px;padding:0 10px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--ink)}
 .keyB.on{background:#ffc226;border-color:#e0a800;color:#3b2a00}.nextB{background:var(--acc);border-color:var(--acc);color:#fff}
+.acct{display:contents}.acct a{text-decoration:none;text-transform:none;letter-spacing:0}.acct a span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#acctGate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(233,235,239,.82);backdrop-filter:blur(8px);padding:20px}
+#acctGate .lc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(20,30,50,.15)}
+#acctGate .lci{font-size:34px}#acctGate h3{margin:8px 0 6px;font-size:20px}#acctGate p{color:var(--mut);margin:0 0 16px;line-height:1.45}#acctGate .nextB{display:inline-flex;text-decoration:none;min-height:40px;padding:0 16px;font-size:14px}
 .ti .lk,.ti .lk2{position:absolute;right:26px;top:50%;transform:translateY(-50%);font-size:15px;line-height:1}
 .ti .lk{border:1px solid #f0c36b;background:#fff7e0;border-radius:10px;padding:4px 5px;cursor:pointer}.ti .lk.open{border-color:#bfe8dc;background:#e9f8f3}
 .ti .lk:hover{transform:translateY(-50%) scale(1.12)}
@@ -514,6 +519,7 @@ let DB = null, UPATH = null, chain = Promise.resolve();
 const save = () => {
   S.ts = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
+  if (window.MQB && MQB.onSave) MQB.onSave(S);
   if (DB && UPATH) { const copy = JSON.parse(JSON.stringify(S)); chain = chain.then(() => DB.doc(UPATH).set(copy)).catch(() => {}); }
 };
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
@@ -1127,7 +1133,7 @@ home();
     } else if (Object.keys(S.done).length) save();
   } catch(e) {}
 })();
-window.MQB = { get LANG(){return LANG}, get T(){return T}, get DATA(){return DATA}, get S(){return S}, save, start, lid, math, esc, openAI, onPhotoFile, toast: m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._mqT); window._mqT = setTimeout(() => { t.style.display = 'none'; }, 2600); }, connected: () => !!SAMPLE, onHome: null, topicCtx: null };
+window.MQB = { get LANG(){return LANG}, get T(){return T}, get DATA(){return DATA}, get S(){return S}, save, start, lid, math, esc, openAI, onPhotoFile, toast: m => { const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._mqT); window._mqT = setTimeout(() => { t.style.display = 'none'; }, 2600); }, connected: () => !!SAMPLE, onHome: null, topicCtx: null, onSave: null, refresh: () => { if ($('lesson').style.display !== 'block') home(); } };
 }
 </script>
 <script type="module">
@@ -2757,6 +2763,8 @@ $('nextB').onclick = () => { const t = TOPICS.find(x => isLocked(x.id)); if (!t)
         if (localStorage.getItem('matqalqon-teacher') === '1') { try { await db.doc('config/teacher').set({ ts: Date.now() }); LOCK.teacher = true; } catch (e) { localStorage.removeItem('matqalqon-teacher'); } renderList(); lockView(); }
         return; } }
   } catch (e) {}
+  // website with accounts (config.js → Supabase): live locks, teacher mode by role, progress sync (src/account.js)
+  if (await Promise.resolve().then(accountLocks)) return;
   // a website copy can ship a locks.json next to index.html (see docs/LOCKS.md)
   if (location.protocol.startsWith('http')) try { const r = await fetch('locks.json', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (Array.isArray(d.open)) lockSet(d.open); } } catch (e) {}
 })();
@@ -2826,6 +2834,90 @@ const h = decodeURIComponent((location.hash || '').slice(1)), hi = TOPICS.findIn
 select(hi >= 0 ? hi : 0, true);
 window.addEventListener('hashchange', () => { const i = TOPICS.findIndex(t => t.id === location.hash.slice(1)); if (i >= 0 && i !== cur) select(i, true); });
 window.MQ3 = { stage, select, get cur() { return cur; }, TOPICS };
+
+// ===== accounts on the website (Supabase): account chip, teacher mode by role, live locks, progress sync =====
+// Active only when config.js holds a Supabase URL and anon key, and not inside claude.ai (that copy uses claude.use('db')).
+// app.js calls accountLocks() at start; it returns true when Supabase took over the lock list.
+const AU = {
+  uz: { signIn: 'Kirish', admin: 'Boshqaruv', needH: 'Avval tizimga kiring', needP: "O'qituvchi bu saytni faqat ro'yxatdan o'tgan talabalar uchun ochgan.", needB: 'Kirish yoki ro\'yxatdan o\'tish', blockedH: 'Hisobingiz bloklangan', blockedP: "O'qituvchiga murojaat qiling.", out: 'Chiqish', synced: 'Natijalaringiz hisobingizga saqlandi' },
+  ru: { signIn: 'Войти', admin: 'Управление', needH: 'Сначала войдите', needP: 'Преподаватель открыл сайт только для зарегистрированных студентов.', needB: 'Войти или зарегистрироваться', blockedH: 'Ваш аккаунт заблокирован', blockedP: 'Обратитесь к преподавателю.', out: 'Выйти', synced: 'Ваши результаты сохранены в аккаунте' },
+  en: { signIn: 'Sign in', admin: 'Admin', needH: 'Please sign in first', needP: 'Your teacher has opened this site to registered students only.', needB: 'Sign in or sign up', blockedH: 'Your account is blocked', blockedP: 'Please contact your teacher.', out: 'Sign out', synced: 'Your progress is saved to your account' } };
+const au = k => AU[B.LANG][k];
+const ACC = { sb: null, user: null, prof: null, cfg: null, timer: null };
+const isStaff = () => !!ACC.prof && (ACC.prof.role === 'teacher' || ACC.prof.role === 'admin');
+const sbConf = () => { const c = window.MQ_CONFIG || {}; return c.supabaseUrl && c.supabaseAnonKey ? c : null; };
+
+function accChip() {
+  let el = $('acctB'); const keys = document.querySelector('#left .lfoot .keys');
+  if (!el && keys) { el = document.createElement('span'); el.id = 'acctB'; el.className = 'acct'; keys.prepend(el); }
+  if (!el) return;
+  const nm = ACC.prof ? (ACC.prof.full_name || ACC.prof.email) : '';
+  el.innerHTML = (ACC.user ? `<a class="keyB" href="login.html" title="${B.esc(ACC.prof ? ACC.prof.email : '')}">👤 <span>${B.esc(nm.split(' ')[0] || '…')}<\/span><\/a>` : `<a class="keyB" href="login.html">👤 <span>${au('signIn')}<\/span><\/a>`)
+    + (isStaff() ? `<a class="keyB" href="admin.html">⚙ <span>${au('admin')}<\/span><\/a>` : '');
+}
+function gate() {
+  const need = ACC.cfg && ACC.cfg.require_login, blocked = ACC.prof && ACC.prof.role === 'blocked';
+  let g = $('acctGate');
+  if (!(need && (!ACC.user || blocked))) { if (g) g.remove(); return; }
+  if (!g) { g = document.createElement('div'); g.id = 'acctGate'; document.body.appendChild(g); }
+  g.innerHTML = `<div class="lc"><div class="lci">${blocked ? '⛔' : '👤'}<\/div><h3>${blocked ? au('blockedH') : au('needH')}<\/h3><p>${blocked ? au('blockedP') : au('needP')}<\/p><a class="nextB" href="login.html">${blocked ? au('out') : au('needB')} ›<\/a><\/div>`;
+}
+function relabel() { accChip(); gate(); }
+
+// mimics the claude.ai db interface used by saveLocks() and the 🔑 button in app.js
+const SBDB = { doc: p => ({ set: async d => {
+  if (p === 'config/teacher') { if (!isStaff()) throw new Error('not staff'); return; }
+  if (p === 'config/locks') {
+    const { data, error } = await ACC.sb.from('site_config').update({ open: d.open }).eq('id', 1).select('id');
+    if (error || !data || !data.length) throw error || new Error('not saved'); return; }
+  throw new Error('unknown doc ' + p);
+} }) };
+
+async function syncProgress() {
+  const { data: row, error } = await ACC.sb.from('progress').select('data').eq('user_id', ACC.user.id).maybeSingle();
+  if (error) return;
+  const S = B.S, r = row && row.data, before = JSON.stringify([S.done, S.seen, S.xp]);
+  if (r) {
+    S.done = Object.assign({}, r.done || {}, S.done);
+    S.seen = Object.assign({}, r.seen || {}, S.seen);
+    S.xp = Math.max(S.xp || 0, r.xp || 0);
+    if ((r.ts || 0) > (S.ts || 0)) { S.streak = r.streak || 0; S.last = r.last || ''; }
+  }
+  B.onSave = S2 => { clearTimeout(ACC.timer); ACC.timer = setTimeout(() => {
+    ACC.sb.from('progress').upsert({ user_id: ACC.user.id, data: JSON.parse(JSON.stringify(S2)), updated_at: new Date().toISOString() }).then(() => {}, () => {}); }, 1200); };
+  if (!r || JSON.stringify([S.done, S.seen, S.xp]) !== before || JSON.stringify([r.done, r.seen, r.xp]) !== JSON.stringify([S.done, S.seen, S.xp])) B.save();
+  if (B.refresh) B.refresh(); renderList();
+}
+
+async function accountLocks() {
+  const c = sbConf(); if (!c) return false;
+  try {
+    const { createClient } = await import('@supabase/supabase-js');
+    ACC.sb = createClient(c.supabaseUrl, c.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+    const { data: cfg, error } = await ACC.sb.from('site_config').select('open,require_login').eq('id', 1).single();
+    if (error || !cfg) return false;
+    ACC.cfg = cfg; LOCK.db = SBDB; lockSet(cfg.open || []);
+    const { data: { session } } = await ACC.sb.auth.getSession();
+    ACC.user = session ? session.user : null;
+    if (ACC.user) {
+      const { data: prof } = await ACC.sb.from('profiles').select('id,email,full_name,role').eq('id', ACC.user.id).maybeSingle();
+      ACC.prof = prof || null;
+      ACC.sb.rpc('touch_last_seen').then(() => {}, () => {});
+    }
+    relabel();
+    if (isStaff() && localStorage.getItem('matqalqon-teacher') === '1') { LOCK.teacher = true; renderList(); lockView(); }
+    if (ACC.user && ACC.prof && ACC.prof.role !== 'blocked') syncProgress().catch(() => {});
+    const orig = $('keyB').onclick;   // the 🔑 button: signed-out visitors go to the sign-in page first
+    $('keyB').onclick = () => { if (!LOCK.teacher && !ACC.user) { location.href = 'login.html?next=teacher'; return; } return orig(); };
+    ACC.sb.channel('site_config').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'site_config' }, p => {
+      const d = p.new || {}; ACC.cfg = Object.assign({}, ACC.cfg, d);
+      if (Array.isArray(d.open) && !LOCK.saving && !LOCK.pending) lockSet(d.open);
+      gate();
+    }).subscribe();
+    document.querySelector('.lang').addEventListener('click', () => setTimeout(relabel, 0));
+    return true;
+  } catch (e) { return false; }
+}
 
 // ===== voice: ask by voice, hear answers and explanations (UZ / RU / EN); paste or drop screenshots =====
 const VL = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US' };

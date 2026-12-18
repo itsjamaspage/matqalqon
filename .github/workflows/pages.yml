@@ -2,7 +2,7 @@ name: Deploy website (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['dist/**', 'locks.json', '.github/workflows/pages.yml']
+    paths: ['dist/**', 'locks.json', 'config.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
-      - run: cp locks.json dist/locks.json
+      - run: cp locks.json config.js dist/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
