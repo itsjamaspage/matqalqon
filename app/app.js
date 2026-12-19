@@ -4,13 +4,13 @@ window.MQ = { lang: () => B.LANG, dec: () => B.LANG === 'en' ? '.' : ',' };
 const TOPICS = /*TOPICS*/null, CHS = /*CHS*/null, DEFAULT_OPEN = /*OPEN*/null;
 const U = {
  uz: { brandSub: 'Hisob (Calculus) · 3D', teacher: "O'qituvchi", teacherOn: "O'qituvchi rejimi", nextT: 'Keyingi mavzuni ochish', lockedS: 'Hali ochilmagan', lockedH: 'Bu mavzu hali yopiq', lockedP: "O'qituvchi bu mavzuni darsda ochadi. Hozircha ochiq mavzularni takrorlang.", closedForSt: 'Talabalar uchun yopiq', openForSt: 'Talabalarga ochiq', openT: 'Talabalarga ochish', lockT: 'Yopish', lockCh: 'Bobni yopish', openCh: 'Bobni ochish', closedT: 'Yopildi', openedT: 'Ochildi', noSave: "Faqat shu qurilmada o'zgardi: saqlash uchun claude.ai havolasida tizimga kirgan holda oching.", saveFail: 'Saqlanmadi — internetni tekshiring.', noDb: "O'qituvchi rejimi claude.ai havolasida, tizimga kirgan holda ishlaydi.", teacherOk: "O'qituvchi rejimi yoqildi: qulf belgilarini bosing.", onlyTeacher: "Bu tugma faqat o'qituvchi uchun.", allOpen: 'Hamma mavzular ochiq.', lay: 'Chiziqlar', lreset: 'tiklash', lhint: "Nomini bosing — faqat o'sha chiziq ajralib turadi. Sahnadagi chiziqni ushlab suring — chetga suriladi.", ch: 'bob', pg: p => `darslik, ${p}-bet`, sil: 'sillabus', ov: "Ko'rsatkichlar", ms: 'Missiyalar',
-   why: 'Nima uchun kerak?', why_d: 'Tarixi va hayotda qayerda ishlatiladi', hist: 'Qachon va nima uchun yaratilgan?', uses: 'Hayotda qayerda ishlatiladi?', short: 'Qisqacha', listenS: 'Tinglash', th: 'Nazariya', th_d: 'Asosiy formulalar', ex: '5 ta misol', ex_d: 'Qadamma-qadam yechim', pr: 'Mashq', pr_d: 'Test darslari va AI bilan yangi misollar',
+   why: 'Nima uchun kerak?', why_d: 'Tarixi va hayotda qayerda ishlatiladi', hist: 'Qachon va nima uchun yaratilgan?', uses: 'Hayotda qayerda ishlatiladi?', short: 'Qisqacha', listenS: 'Tinglash', th: 'Nazariya', th_d: 'Asosiy formulalar', ex: '5 ta misol', ex_d: 'Qadamma-qadam yechim', pr: 'Amaliy mashq', pr_d: 'Test darslari va AI bilan yangi misollar',
    reset: "Ko'rinish", play: 'Ijro', pause: "To'xtat", spin: 'Aylantir', pres: 'Taqdimot', exitp: 'Chiqish', menu: 'Mavzular', sel: 'TANLANGAN',
    hint: "Rangli nuqtalarni (atrofida halqa bor) ushlab suring — sonlar o'zgaradi. Qiymatni qo'lda ham yozish mumkin: 0,8 yoki 1/3, pi/2. Bo'sh joyni suring — sahna aylanadi. Klaviatura: ← → mavzu, Probel — ijro, F — taqdimot.", drag: 'Nuqtalarni suring',
    seen: "Ko'rilgan mavzular", lsn: 'Test darslari', step: 'Keyingi qadam', all: "Hammasini ko'rsatish", ans: 'Javob', exN: n => `${n}-misol`,
    lessons: "Shu mavzuga bog'liq test darslari", noles: "Bu bo'lim uchun test darslari yo'q (u 1-semestrda o'tilgan yoki sillabusda alohida dars emas). Pastdagi tugma bilan AI yangi misollar tuzib beradi.",
    aigen: 'AI bilan 5 ta yangi misol', aigenq: t => `"${t}" mavzusi bo'yicha har xil qiyinlikdagi 5 ta yangi misol tuz. Har biri uchun: shart, qadamma-qadam qisqa yechim va javob. O'zbek tilida, formulalar LaTeX ($...$) bilan.`,
-   semN: n => `${n}-semestr`, p1: '1-qism', p2: '2-qism', pa: 'Amaliy', ai: 'AI yordamchi', on: 'Claude ulangan', off: "AI ilovalari orqali", t: '§', verified: 'Misollar javobi SymPy bilan tekshirilgan' },
+   semN: n => `${n}-semestr`, p1: '1-qism', p2: '2-qism', pa: 'Amaliy', ai: 'AI yordamchi', on: 'Claude ulangan', off: "AI ilovalari orqali", t: '§', verified: 'Misollar javobi SymPy bilan tekshirilgan', plan: 'Reja', pgS: p => `${p}-bet` },
  ru: { brandSub: 'Математический анализ · 3D', teacher: 'Преподаватель', teacherOn: 'Режим преподавателя', nextT: 'Открыть следующую тему', lockedS: 'Ещё закрыта', lockedH: 'Эта тема пока закрыта', lockedP: 'Преподаватель откроет её на занятии. А пока повторите открытые темы.', closedForSt: 'Закрыта для студентов', openForSt: 'Открыта студентам', openT: 'Открыть студентам', lockT: 'Закрыть', lockCh: 'Закрыть главу', openCh: 'Открыть главу', closedT: 'Закрыто', openedT: 'Открыто', noSave: 'Изменено только на этом устройстве: чтобы сохранить, откройте по ссылке claude.ai, войдя в аккаунт.', saveFail: 'Не сохранено — проверьте интернет.', noDb: 'Режим преподавателя работает по ссылке claude.ai после входа в аккаунт.', teacherOk: 'Режим преподавателя включён: нажимайте на замки.', onlyTeacher: 'Эта кнопка только для преподавателя.', allOpen: 'Все темы открыты.', lay: 'Кривые', lreset: 'сбросить', lhint: 'Нажмите на название — выделится только эта кривая. Кривую в сцене можно взять и отодвинуть в сторону.', ch: 'глава', pg: p => `учебник, с. ${p}`, sil: 'силлабус', ov: 'Показатели', ms: 'Миссии',
    why: 'Зачем это нужно?', why_d: 'История и где применяется', hist: 'Когда и зачем появилось?', uses: 'Где применяется в жизни?', short: 'Коротко', listenS: 'Слушать', th: 'Теория', th_d: 'Основные формулы', ex: '5 примеров', ex_d: 'Решение по шагам', pr: 'Практика', pr_d: 'Тестовые уроки и новые примеры от ИИ',
    reset: 'Вид', play: 'Пуск', pause: 'Пауза', spin: 'Вращать', pres: 'Презентация', exitp: 'Выход', menu: 'Темы', sel: 'ВЫБРАНО',
@@ -18,7 +18,7 @@ const U = {
    seen: 'Просмотрено тем', lsn: 'Тестовые уроки', step: 'Следующий шаг', all: 'Показать всё', ans: 'Ответ', exN: n => `Пример ${n}`,
    lessons: 'Тестовые уроки по этой теме', noles: 'Для этого раздела тестовых уроков нет (он пройден в 1-м семестре или не выделен в силлабусе). Кнопка ниже попросит ИИ составить новые примеры.',
    aigen: '5 новых примеров от ИИ', aigenq: t => `Составь 5 новых примеров разной сложности по теме «${t}». Для каждого: условие, краткое решение по шагам и ответ. На русском, формулы в LaTeX ($...$).`,
-   semN: n => `${n}-й семестр`, p1: 'Часть 1', p2: 'Часть 2', pa: 'Практика', ai: 'ИИ-помощник', on: 'Claude подключён', off: 'Через ИИ-приложения', t: '§', verified: 'Ответы примеров проверены SymPy' },
+   semN: n => `${n}-й семестр`, p1: 'Часть 1', p2: 'Часть 2', pa: 'Практика', ai: 'ИИ-помощник', on: 'Claude подключён', off: 'Через ИИ-приложения', t: '§', verified: 'Ответы примеров проверены SymPy', plan: 'План', pgS: p => `с. ${p}` },
  en: { brandSub: 'Calculus · 3D', teacher: 'Teacher', teacherOn: 'Teacher mode', nextT: 'Open next topic', lockedS: 'Not open yet', lockedH: 'This topic is still locked', lockedP: 'Your teacher will open it in class. Meanwhile, review the open topics.', closedForSt: 'Locked for students', openForSt: 'Open to students', openT: 'Open to students', lockT: 'Lock', lockCh: 'Lock chapter', openCh: 'Open chapter', closedT: 'Locked', openedT: 'Opened', noSave: 'Changed on this device only: to save, open the claude.ai link while signed in.', saveFail: 'Not saved. Check the internet connection.', noDb: 'Teacher mode works on the claude.ai link while signed in.', teacherOk: 'Teacher mode is on: tap the lock icons.', onlyTeacher: 'This button is for the teacher only.', allOpen: 'All topics are open.', lay: 'Curves', lreset: 'reset', lhint: 'Tap a name to highlight only that curve. Grab a curve in the scene and drag it aside.', ch: 'chapter', pg: p => `textbook p. ${p}`, sil: 'syllabus', ov: 'Overview', ms: 'Missions',
    why: 'Why do we need it?', why_d: 'Its history and where it is used', hist: 'When and why was it created?', uses: 'Where is it used in real life?', short: 'In short', listenS: 'Listen', th: 'Theory', th_d: 'Key formulas', ex: '5 examples', ex_d: 'Step-by-step solutions', pr: 'Practice', pr_d: 'Quiz lessons and new problems from AI',
    reset: 'View', play: 'Play', pause: 'Pause', spin: 'Spin', pres: 'Present', exitp: 'Exit', menu: 'Topics', sel: 'SELECTED',
@@ -26,7 +26,7 @@ const U = {
    seen: 'Topics explored', lsn: 'Quiz lessons', step: 'Next step', all: 'Show all', ans: 'Answer', exN: n => `Example ${n}`,
    lessons: 'Quiz lessons for this topic', noles: 'There are no quiz lessons for this section (it was covered in semester 1 or is not a separate syllabus lesson). The button below asks AI to make new problems.',
    aigen: '5 new problems from AI', aigenq: t => `Make 5 new practice problems of different difficulty on "${t}". For each: the problem, a short step-by-step solution and the answer. In English, formulas in LaTeX ($...$).`,
-   semN: n => `Semester ${n}`, p1: 'Part 1', p2: 'Part 2', pa: 'Practical', ai: 'AI helper', on: 'Claude connected', off: 'Via AI apps', t: '§', verified: 'Example answers checked with SymPy' } };
+   semN: n => `Semester ${n}`, p1: 'Part 1', p2: 'Part 2', pa: 'Practical', ai: 'AI helper', on: 'Claude connected', off: 'Via AI apps', t: '§', verified: 'Example answers checked with SymPy', plan: 'Plan', pgS: p => `p. ${p}` } };
 const u = k => U[B.LANG][k];
 const tx = o => o == null ? '' : typeof o === 'string' ? o : (o[B.LANG] || o.uz);
 const $ = id => document.getElementById(id);
@@ -50,6 +50,7 @@ function renderList() {
     const lk = isLocked(t.id);
     h += `<button class="ti${i === cur ? ' on' : ''}${lk ? ' locked' : ''}" data-i="${i}" style="--tc:${t.col}"><span class="orb">${lk && !LOCK.teacher ? '🔒' : t.id}</span><span style="min-width:0"><b>${tx(t.t)}</b><small>${lk && !LOCK.teacher ? u('lockedS') : tx(t.sub)}</small></span>`
       + (LOCK.teacher ? `<span class="lk${lk ? '' : ' open'}" role="button" tabindex="0" data-id="${t.id}" title="${lk ? u('openT') : u('lockT')}">${lk ? '🔒' : '🔓'}</span>` : (lk ? '<span class="lk2">🔒</span>' : '')) + `<span class="vtag">${u('sel')}</span></button>`;
+    if (i === cur && !(lk && !LOCK.teacher) && t.plan.length) h += `<ol class="tplan" style="--tc:${t.col}">${t.plan.map(p => `<li data-th="1"><b>${p.n}</b>${B.esc(tx(p.t))}</li>`).join('')}</ol>`;
   });
   $('list').innerHTML = h;
   const n = Object.keys(B.S.seen).length; $('seenN').textContent = n + ' / ' + TOPICS.length; $('seenBar').style.width = (100 * n / TOPICS.length) + '%';
@@ -58,6 +59,7 @@ $('list').addEventListener('click', e => {
   const k = e.target.closest('.lk[data-id]'), c = e.target.closest('.chk');
   if (k) { e.stopPropagation(); toggleLock([k.dataset.id]); return; }
   if (c) { const ids = TOPICS.filter(x => x.ch === +c.dataset.ch).map(x => x.id); toggleLock(ids, ids.every(id => !isLocked(id))); return; }
+  if (e.target.closest('.tplan li')) { openSheet('th'); document.body.classList.remove('menu'); return; }
   const b = e.target.closest('.ti'); if (!b) return; select(+b.dataset.i); document.body.classList.remove('menu'); });
 
 function select(i, fromHash) {
@@ -66,6 +68,7 @@ function select(i, fromHash) {
   const P = {}; curSc.params.forEach(q => P[q.k] = q.v);
   stage.load(curSc, P);
   B.S.seen[t.id] = 1; B.save();
+  if ($('sheet').style.display === 'block') closeSheet();
   renderHead(); renderParams(); renderReads(); renderLayers(); renderList(); setPlay(false); lockView();
   const on = $('list').querySelector('.ti.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   if (!fromHash) { try { history.replaceState(null, '', '#' + t.id); } catch (e) {} }
@@ -105,10 +108,10 @@ function commitNum(inp) {
   if (v < q.min || v > q.max) { inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 900); B.toast && B.toast(`${tx(q.l)}: ${fmtN(q.min, 2)} … ${fmtN(q.max, 2)}`); }
   v = Math.max(q.min, Math.min(q.max, v)); if (q.step >= 1) v = Math.round(v);
   stage.set(k, v); const r = inp.closest('.prm').querySelector('input[type=range]'); r.value = v; r.style.setProperty('--p', pct(q, v) + '%');
-  inp.value = q.step >= 1 ? String(v) : fmtN(v, 4);
+  inp.value = q.step >= 1 ? String(v) : fmtN(v, 4); inp.dataset.shown = inp.value;   // the box shows a rounded value; committing it again must not round the stored one (sqrt(3) stays √3)
   if (curSc.params.some(x => x.show)) renderParams();
 }
-$('params').addEventListener('change', e => { if (e.target.classList.contains('num')) commitNum(e.target); });
+$('params').addEventListener('change', e => { const t = e.target; if (t.classList.contains('num') && t.value !== t.dataset.shown) commitNum(t); });
 $('params').addEventListener('keydown', e => { if (e.target.classList.contains('num') && e.key === 'Enter') { e.preventDefault(); commitNum(e.target); e.target.blur(); } });
 $('params').addEventListener('focusin', e => { if (e.target.classList.contains('num')) e.target.select(); });
 $('params').addEventListener('click', e => {
@@ -241,7 +244,8 @@ function openSheet(m) {
     body.innerHTML = `<h4 class="wh">💡 ${u('short')}</h4><p class="why" id="w1"></p><h4 class="wh">📜 ${u('hist')}</h4><p class="why" id="w2"></p><h4 class="wh">🌍 ${u('uses')}</h4><ul class="uses">${t.uses.map(() => '<li></li>').join('')}</ul>`;
     $('w1').textContent = tx(t.why); $('w2').textContent = tx(t.hist); body.querySelectorAll('.uses li').forEach((li, i) => li.textContent = tx(t.uses[i]));
   }
-  if (m === 'th') body.innerHTML = `<ol class="thl">${t.th.map(r => `<li>${tx(r)}</li>`).join('')}</ol>`;
+  if (m === 'th') body.innerHTML = (t.plan.length ? `<h4 class="wh">📋 ${u('plan')}</h4><ol class="rj">${t.plan.map(p => `<li><b>${p.n}</b><span>${B.esc(tx(p.t))}</span><small>${u('pgS')(p.pg)}</small></li>`).join('')}</ol><h4 class="wh">📐 ${u('th_d')}</h4>` : '')
+    + `<ol class="thl">${t.th.map(r => `<li>${tx(r)}</li>`).join('')}</ol>`;
   if (m === 'ex') {
     body.innerHTML = t.ex.map((x, i) => `<div class="exc" data-i="${i}"><div class="eh">${u('exN')(i + 1)}</div><div class="eq">${tx(x.q)}</div><div class="stp2"></div>
       <div class="row"><button class="b3 p nx">${u('step')}</button><button class="b3 al">${u('all')}</button></div></div>`).join('') + `<p class="note" style="font-size:12px;color:var(--mut)">✓ ${u('verified')}</p>`;
@@ -265,7 +269,7 @@ function openSheet(m) {
 function closeSheet() { $('sheet').style.display = 'none'; window.MQV && MQV.stopSpeak(); }
 function sheetText(m) { const t = TOPICS[cur];
   if (m === 'why') return [tx(t.t), tx(t.why), u('hist'), tx(t.hist), u('uses'), t.uses.map(x => tx(x)).join('. ')].join('. ');
-  if (m === 'th') return tx(t.t) + '. ' + t.th.map(r => tx(r)).join(' ');
+  if (m === 'th') return tx(t.t) + '. ' + (t.plan.length ? u('plan') + ': ' + t.plan.map(p => p.n + ' ' + tx(p.t)).join('. ') + '. ' : '') + t.th.map(r => tx(r)).join(' ');
   if (m === 'ex') return t.ex.map((x, i) => `${u('exN')(i + 1)}. ${tx(x.q)}. ${x.s.map(s => tx(s)).join('. ')}. ${u('ans')}: ${tx(x.a)}.`).join(' ');
   return $('shB').innerText; }
 $('shSpk').onclick = () => { const b = $('shSpk'); if (b.classList.contains('on')) { MQV.stopSpeak(); return; } MQV.speak(sheetText(b.dataset.m), b); };

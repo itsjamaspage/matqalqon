@@ -1,6 +1,6 @@
 # content/ — the textbook
 
-- `topics/` the 32 sections of *Hisob (Calculus)*, one file per chapter: `ch1.py` … `ch7.py`. Each topic is a `T(...)` (title, why, theory, 3 worked examples) followed by an `M(...)` (history, 4 real-life uses, 2 more worked examples). `_base.py` holds the SymPy symbols, the chapter names and these two functions.
+- `topics/` the 32 sections of *Hisob (Calculus)*, one file per chapter: `ch1.py` … `ch7.py`. Each topic is a `T(...)` (title, why, theory, 3 worked examples) followed by an `M(...)` (history, 4 real-life uses, 2 more worked examples). `_base.py` holds the SymPy symbols, the chapter names and these two functions. `plan.py` holds each topic's plan (reja): its numbered subsections and textbook pages, copied from the book's table of contents.
 - `quiz/` the 25 quiz lessons of the first version, used by the Practice mission: `lessons.py`, `lessons_extra.py`, and RU/EN in `translations_*.py`.
 
 **Why Python:** every answer has a SymPy check right next to it (`chk=lambda: ...`), see `docs/DECISIONS.md`.

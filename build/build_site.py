@@ -9,6 +9,7 @@ ROOT = os.path.dirname(HERE); APP = os.path.join(ROOT, 'app'); DIST = os.path.jo
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
 import quiz_data as OLD        # quiz lessons for uz/ru/en (DATA_ALL)
 from content.topics import TOPICS, CH, MORE
+from content.topics.plan import PLAN   # each topic's subsections (the textbook's table of contents)
 L3 = ('uz', 'ru', 'en')
 SUPA_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm'   # keep in step with package.json
 SUPA = '"@supabase/supabase-js":"' + SUPA_URL + '"'
@@ -24,6 +25,7 @@ def ml(v):
 out = []
 for t in TOPICS:
     out.append(dict(id=t['id'], ch=t['ch'], pg=t['pg'], les=t['les'], sc=t['sc'], col=t['col'],
+        plan=[dict(n=n, pg=pg, t=ml(tt)) for n, pg, tt in PLAN[t['id']]],
         t=ml(t['t']), sub=ml(t['sub']), why=ml(t['why']), th=[ml(r) for r in t['th']],
         hist=ml(MORE[t['id']]['hist']), uses=[ml(u) for u in MORE[t['id']]['uses']],
         ex=[dict(q=ml(e['q']), s=[ml(x) for x in e['s']], a=ml(e['a'])) for e in t['ex'] + MORE[t['id']]['ex']]))

@@ -239,7 +239,7 @@ export function createStage(host) {
     return b;
   }
   function resetView() {
-    if (!SC) return; layers.forEach(L => L.g.position.set(0, 0, 0)); const c = SC.cam || [6, 4, 8], t = SC.tgt || [0, 0, 0];
+    if (!SC) return; layers.forEach(L => L.g.position.set(0, 0, 0)); const cf = v => typeof v === 'function' ? v(P) : v, c = cf(SC.cam) || [6, 4, 8], t = cf(SC.tgt) || [0, 0, 0];   // cam/tgt may depend on the params (2D/3D view)
     const dir = new THREE.Vector3(c[0] - t[0], c[1] - t[1], c[2] - t[2]).normalize();
     root.updateMatrixWorld(true); const b = bbox();
     if (b.isEmpty() || SC.fit === false) { camera.position.set(c[0], c[1], c[2]); controls.target.set(t[0], t[1], t[2]); controls.update(); return; }
@@ -248,7 +248,8 @@ export function createStage(host) {
     const d = R / Math.sin(f / 2) * (SC.zoom || .86);
     controls.target.copy(ctr); camera.position.copy(ctr).addScaledVector(dir, d); camera.near = d / 100; camera.far = d * 10; camera.updateProjectionMatrix(); controls.update();
   }
-  function set(k, v) { P[k] = v; dirty = true; }
+  let reframe = false;
+  function set(k, v) { P[k] = v; dirty = true; const q = SC && SC.params.find(x => x.k === k); if (q && q.view) reframe = true; }   // a 'view' param (2D/3D) moves the camera
   // ---------- direct manipulation ----------
   const cv = renderer.domElement, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let drag = null;
   const shown = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
@@ -305,7 +306,7 @@ export function createStage(host) {
       if (spec.step >= 1) v = Math.round(v);
       if (v !== P[pl.k]) { P[pl.k] = v; dirty = true; onTick && onTick('param', pl.k, v); }
     }
-    if (SC && dirty) { SC.update(K, P); dirty = false; applyFocus(); onTick && onTick('read'); }
+    if (SC && dirty) { SC.update(K, P); dirty = false; applyFocus(); onTick && onTick('read'); if (reframe) { reframe = false; root.updateMatrixWorld(true); resetView(); } }
     handles.forEach((h, i) => { const s = h.userData.haloM; if (s) s.scale.setScalar(1 + .14 * Math.sin(time * 3 + i)); });
     if (SC && SC.tick) SC.tick(K, P, dt, time);
     controls.update(); renderer.render(scene, camera); lab.render(scene, camera);

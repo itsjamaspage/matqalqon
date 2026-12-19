@@ -7,42 +7,114 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const deg = Math.PI / 180;
 export const SC = {};
 
-// ---------- 1.1 complex numbers: plane, powers, Euler helix ----------
+// ---------- 1.1 complex numbers: step by step along the textbook plan, 2D first, then 3D ----------
+// Exact forms for readouts (teacher review #9): 3, 1/2, √13, 2√3/3 rather than long decimals.
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const sqf = M => { let k = 1; for (let d = 2; d * d <= M; d++) while (M % (d * d) === 0) { M /= d * d; k *= d; } return [k, M]; };   // M = k²·m
+function exactSqrt(x2) {   // x2 ≥ 0 → '√13', '2√3', '5/2' or null
+  for (const q of [1, 2, 3, 4, 5, 10]) { const M = x2 * q * q, R = Math.round(M); if (Math.abs(M - R) > 1e-7 || R > 100000) continue;
+    const [k, m] = sqf(R), g = gcd(k, q), kk = k / g, qq = q / g;
+    if (m === 1) return qq === 1 ? String(kk) : `${kk}/${qq}`;
+    return (kk === 1 ? '' : kk) + '√' + m + (qq === 1 ? '' : '/' + qq); }
+  return null; }
+function exactNum(v) {
+  if (Math.abs(v) < 1e-9) return '0'; const sg = v < 0 ? '−' : '', a = Math.abs(v);
+  for (const q of [1, 2, 3, 4, 5, 10]) { const P = Math.round(a * q); if (Math.abs(a * q - P) < 1e-7) { const g = gcd(P, q); return sg + (q / g === 1 ? P / g : `${P / g}/${q / g}`); } }
+  const e = exactSqrt(a * a); return e ? sg + e : sg + F(a, 3); }
+function exactAng(rad) {   // in [0, 2π): multiples of π/12 as π-fractions, else degrees
+  let d = rad / deg; d = ((d % 360) + 360) % 360; const k = Math.round(d / 15);
+  if (Math.abs(d - 15 * k) < 1e-6) { if (k === 0 || k === 24) return '0'; const g = gcd(k, 12), p = k / g, q = 12 / g; return (p === 1 ? '' : p) + 'π' + (q === 1 ? '' : '/' + q) + ` (${15 * k}°)`; }
+  return F(d, 2) + '°'; }
+// arg z as the textbook writes it: π/3 for special angles, arctg(b/a) in the first quadrant, else degrees
+function argTxt(a, b) {   // textbook formula (1.2): φ = arctg(b/a), π + arctg(b/a) or 2π + arctg(b/a), principal value 0 ≤ φ < 2π
+  const f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f, e = exactAng(fp); if (/π|^0$/.test(e) || Math.abs(a) < 1e-9) return e;
+  const q = exactNum(Math.abs(b / a)), at = (window.MQ && window.MQ.lang()) === 'en' ? 'arctan' : 'arctg';
+  if (/[√.,]/.test(q) || q.length > 6) return e; const neg = (a < 0) !== (b < 0) && Math.abs(b) > 1e-9;
+  const core = `${at}(${neg ? '−' : ''}${q})`; return (a > 0 ? (b >= 0 ? core : `2π + ${core}`) : `π + ${core}`) + ` ≈ ${e}`; }
+const cplx = (a, b) => { const A = exactNum(a), Bm = exactNum(Math.abs(b)); if (Math.abs(b) < 1e-9) return A; const bi = (Bm === '1' ? '' : Bm) + 'i';
+  return Math.abs(a) < 1e-9 ? (b < 0 ? '−' : '') + bi : A + (b < 0 ? ' − ' : ' + ') + bi; };
 SC.complex = {
-  cam: [5.5, 6.5, 7.5], tgt: [0, 1.4, 0],
-  params: [{ k: 'r', l: '|z| = r', min: .5, max: 1.25, step: .01, v: 1.1 },
-           { k: 'f', l: 'φ, °', min: 0, max: 360, step: 1, v: 40 },
-           { k: 'n', l: 'n (zⁿ)', min: 1, max: 6, step: 1, v: 4 }],
-  play: { k: 'f', dur: 10 },
+  cam: p => p.d ? [5.5, 6.5, 7.5] : [0, 14, 0.02], tgt: [0, 0, 0],
+  params: [{ k: 'st', l: W("Qadam (reja)", 'Шаг (план)', 'Step (plan)'), min: 1, max: 5, step: 1, v: 1, opts: ['1.1.1  z', '1.1.2  r, φ', '1.1.4  z·w', '1.1.4  zⁿ', '1.1.5  e^{iφ}'] },
+           { k: 'd', l: W("Ko'rinish", 'Вид', 'View'), min: 0, max: 1, step: 1, v: 0, opts: ['2D', '3D'], view: true },
+           { k: 'a', l: 'a = Re z', min: -4, max: 4, step: .1, v: 3 },
+           { k: 'b', l: 'b = Im z', min: -4, max: 4, step: .1, v: 2 },
+           { k: 't', l: W('w ning burchagi θ, °', 'угол w: θ, °', 'angle of w: θ, °'), min: -180, max: 180, step: 1, v: 90, show: p => p.st === 3 },
+           { k: 'n', l: 'n (zⁿ)', min: 1, max: 8, step: 1, v: 3, show: p => p.st === 4 }],
+  play: { k: 't', from: -180, to: 180, dur: 10 },
   init(K) {
-    const { V } = K; this.s = 1.6;
-    K.axes3({ x: [-2.6, 2.8], y: [-2.6, 2.8], z: [0, 4.6], lx: 'Re', ly: 'Im', lz: 'φ' });
-    const c = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * 2 * Math.PI; c.push(V(this.s * Math.cos(a), this.s * Math.sin(a), 0)); }
-    K.line(c, COL.grey, true);
-    this.zA = K.arrow(COL.pur, .035); this.zDot = K.sphere(.09, COL.pur);
-    this.zl = K.label('z', 'pt pur');
-    this.spiral = K.tube(null, COL.org, .025); this.pw = []; for (let i = 0; i < 7; i++) { this.pw.push(K.sphere(.07, COL.org)); }
-    this.pl = K.label('zⁿ', 'pt org');
-    this.helix = K.tube(null, COL.teal, .03); this.hd = K.sphere(.08, COL.teal); this.drop = K.line(null, COL.teal, true);
-    this.hl = K.label('e^{iφ}', 'pt teal');
+    const { V } = K, u = this.u = .5, L = 4.6;
+    K.floorGrid(-4 * u, 4 * u, -4 * u, 4 * u, u, -.002);
+    const ax = (a, b, lab) => { const ar = K.arrow(COL.dark, .014); ar.userData.set(a, b); const l = K.label(lab, 'ax'); l.position.copy(b).add(b.clone().sub(a).normalize().multiplyScalar(.25)); };
+    ax(V(-L * u, 0, 0), V(L * u, 0, 0), 'Re'); ax(V(0, -L * u, 0), V(0, L * u, 0), 'Im');
+    for (let v = -4; v <= 4; v++) if (v) { K.label(String(v).replace('-', '−'), 'tk').position.copy(V(v * u, -.2, 0)); K.label(String(v).replace('-', '−') + 'i', 'tk').position.copy(V(-.25, v * u, 0)); }
+    this.zAx = K.arrow(COL.dark, .012); this.zAx.userData.set(V(0, 0, 0), V(0, 0, 4.4)); this.zAxL = K.label('φ', 'ax'); this.zAxL.position.copy(V(0, 0, 4.7));
+    // z itself
+    this.zA = K.arrow(COL.pur, .035); this.zDot = K.sphere(.09, COL.pur); this.zl = K.label('z', 'pt pur');
+    // 1.1.1 projections a, b and the conjugate
+    this.pa = K.line(null, COL.pur, true); this.pb = K.line(null, COL.pur, true); this.la = K.label('a', 'pt pur'); this.lb = K.label('b', 'pt pur');
+    this.cD = K.sphere(.07, COL.grey); this.cA = K.line(null, COL.grey, true); this.cl = K.label('z̄', 'pt');
+    // 1.1.2 modulus circle and angle arc
+    this.circ = K.line(null, COL.grey, true); this.arc = K.tube(null, COL.org, .022); this.lphi = K.label('φ', 'pt org'); this.lr = K.label('r', 'pt pur');
+    // 1.1.4 multiplication: w on the unit circle, z·w
+    this.unit = K.line(null, COL.teal, true); this.wA = K.arrow(COL.teal, .028); this.wl = K.label('w', 'pt teal');
+    this.zwA = K.arrow(COL.org, .035); this.zwD = K.sphere(.08, COL.org); this.zwl = K.label('z·w', 'pt org'); this.arcT = K.tube(null, COL.teal, .02);
+    // 1.1.4 powers
+    this.spiral = K.tube(null, COL.org, .025); this.pw = []; for (let i = 0; i < 8; i++) { this.pw.push(K.sphere(.07, COL.org)); } this.pl = K.label('zⁿ', 'pt org'); this.far = K.label('', 'cap org');
+    // 1.1.5 Euler: e^{iφ} on the unit circle; in 3D it climbs a helix (height = φ)
+    this.helix = K.tube(null, COL.teal, .03); this.hd = K.sphere(.08, COL.teal); this.drop = K.line(null, COL.teal, true); this.hl = K.label('e^{iφ}', 'pt teal');
+    this.cosL = K.line(null, COL.teal, true); this.sinL = K.line(null, COL.teal, true);
   },
   update(K, p) {
-    const { V } = K, s = this.s, f = p.f * deg;
-    const z = V(p.r * s * Math.cos(f), p.r * s * Math.sin(f), 0);
-    this.zA.userData.set(V(0, 0, 0), z); this.zDot.position.copy(z); this.zl.position.copy(z).add(V(.15, .15, .25));
-    const pts = []; for (let k = 1; k <= p.n; k++) { const R = Math.pow(p.r, k) * s, a = k * f; pts.push(V(R * Math.cos(a), R * Math.sin(a), 0)); }
-    const sp = []; for (let i = 0; i <= 80 * p.n; i++) { const t = 1 + (p.n - 1) * i / (80 * p.n), R = Math.pow(p.r, t) * s, a = t * f; sp.push(V(R * Math.cos(a), R * Math.sin(a), 0)); }
-    K.retube(this.spiral, p.n > 1 ? sp : null);
-    this.pw.forEach((m, i) => { m.visible = i < p.n; if (i < p.n) m.position.copy(pts[i]); });
-    this.pl.position.copy(pts[p.n - 1]).add(V(.15, -.15, .3)); this.pl.userData.set('z' + (p.n > 1 ? sup(p.n) : ''));
-    const h = []; const N = Math.max(2, Math.round(p.f / 4));
-    for (let i = 0; i <= N; i++) { const a = f * i / N; h.push(V(s * Math.cos(a), s * Math.sin(a), a * .65)); }
-    K.retube(this.helix, p.f > 1 ? h : null); const top = V(s * Math.cos(f), s * Math.sin(f), f * .65);
-    this.hd.position.copy(top); K.setLine(this.drop, [top, V(s * Math.cos(f), s * Math.sin(f), 0)]); this.hl.position.copy(top).add(V(.2, .2, .2));
+    const { V } = K, u = this.u, st = p.st, a = p.a, b = p.b, r = Math.hypot(a, b), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f;
+    const Z = V(a * u, b * u, 0), O = V(0, 0, 0), C = (R, A, h = 0) => V(R * u * Math.cos(A), R * u * Math.sin(A), h);
+    const ring = (R, n = 120) => { const c = []; for (let i = 0; i <= n; i++) c.push(C(R, i / n * 2 * Math.PI)); return c; };
+    const arcPts = (R, a0, a1, n = 48) => { const c = []; for (let i = 0; i <= n; i++) c.push(C(R, a0 + (a1 - a0) * i / n)); return c; };
+    const vis = (on, ...o) => o.forEach(x => x.visible = on);
+    this.zA.userData.set(O, Z); this.zDot.position.copy(Z); this.zl.position.copy(Z).add(V(.18, .18, .15));
+    this.zl.userData.set('z = ' + cplx(a, b));
+    vis(!!p.d, this.zAx, this.zAxL);
+    // step 1
+    vis(st === 1, this.pa, this.pb, this.la, this.lb, this.cD, this.cA, this.cl);
+    if (st === 1) { K.setLine(this.pa, [Z, V(a * u, 0, 0)]); K.setLine(this.pb, [Z, V(0, b * u, 0)]);
+      this.la.position.copy(V(a * u, b >= 0 ? -.42 : .42, 0)); this.la.userData.set('a = ' + exactNum(a)); this.lb.position.copy(V(a >= 0 ? -.55 : .55, b * u, 0)); this.lb.userData.set('b = ' + exactNum(b));
+      const Zc = V(a * u, -b * u, 0); this.cD.position.copy(Zc); K.setLine(this.cA, [O, Zc]); this.cl.position.copy(Zc).add(V(.18, -.18, .15)); this.cl.userData.set('z̄ = ' + cplx(a, -b)); }
+    // step 2
+    vis(st === 2, this.circ, this.arc, this.lphi, this.lr);
+    if (st === 2) { K.setLine(this.circ, ring(r)); const ra = Math.min(.9, r * .45);
+      K.retube(this.arc, fp > .01 ? arcPts(ra, 0, fp) : null); this.lphi.position.copy(C(ra + .55, fp / 2)); this.lphi.userData.set('φ = ' + argTxt(a, b));
+      this.lr.position.copy(V(a * u / 2, b * u / 2, 0).add(V(-.2 * Math.sin(f), .2 * Math.cos(f), .15))); this.lr.userData.set('r = ' + (exactSqrt(a * a + b * b) || F(r, 3))); }
+    // step 3: multiply by w = cos θ + i sin θ (|w| = 1): z turns by θ
+    const th = p.t * deg; vis(st === 3, this.unit, this.wA, this.wl, this.zwA, this.zwD, this.zwl, this.arcT);
+    if (st === 3) { K.setLine(this.unit, ring(1)); const W_ = C(1, th), ZW = C(r, f + th);
+      this.wA.userData.set(O, W_); this.wl.position.copy(W_).add(V(.15, .15, .15)); this.wl.userData.set('w = ' + cplx(Math.cos(th), Math.sin(th)));
+      this.zwA.userData.set(O, ZW); this.zwD.position.copy(ZW); this.zwl.position.copy(ZW).add(V(.18, .18, .15)); this.zwl.userData.set('z·w = ' + cplx(r * Math.cos(f + th), r * Math.sin(f + th)));
+      K.retube(this.arcT, Math.abs(th) > .01 && r > .05 ? arcPts(r * .7, f, f + th) : null); }
+    // step 4: powers z, z², …, zⁿ (De Moivre); points outside the picture are hidden
+    const lim = 4.6; vis(st === 4, this.spiral, this.pl);
+    this.pw.forEach((m, i) => { const k = i + 1, R = Math.pow(r, k); m.visible = st === 4 && k <= p.n && R <= lim; if (m.visible) m.position.copy(C(R, k * f)); });
+    if (st === 4) { const sp = []; for (let i = 0; i <= 80 * p.n; i++) { const t = 1 + (p.n - 1) * i / (80 * p.n), R = Math.pow(r, t); if (R > lim) break; sp.push(C(R, t * f)); }
+      K.retube(this.spiral, p.n > 1 && sp.length > 1 ? sp : null); const Rn = Math.pow(r, p.n);
+      this.pl.visible = Rn <= lim; this.pl.position.copy(C(Rn, p.n * f)).add(V(.18, -.18, .2)); this.pl.userData.set('z' + (p.n > 1 ? sup(p.n) : ''));
+      this.far.position.copy(V(0, -4.4 * u, 0)); this.far.userData.set(Rn > lim ? tr(W(`|zⁿ| = ${F(Rn, 1)}: rasmdan tashqarida — |z| ni 1 ga yaqinroq qiling`, `|zⁿ| = ${F(Rn, 1)}: за рамкой рисунка — возьмите |z| ближе к 1`, `|zⁿ| = ${F(Rn, 1)}: outside the picture; make |z| closer to 1`)) : ''); }
+    this.far.visible = st === 4;
+    // step 5: Euler, e^{iφ} = cos φ + i sin φ, with φ = arg z
+    vis(st === 5, this.hd, this.hl, this.cosL, this.sinL); vis(st === 5 && !!p.d, this.helix, this.drop);
+    if (st === 5) { K.setLine(this.unit, ring(1)); this.unit.visible = true; const E = C(1, fp);
+      K.setLine(this.cosL, [E, V(Math.cos(fp) * u, 0, 0)]); K.setLine(this.sinL, [E, V(0, Math.sin(fp) * u, 0)]);
+      const hz = .65, top = C(1, fp, fp * hz);
+      if (p.d) { const h = [], N = Math.max(2, Math.round(fp / deg / 4)); for (let i = 0; i <= N; i++) { const A = fp * i / N; h.push(C(1, A, A * hz)); }
+        K.retube(this.helix, fp > .02 ? h : null); K.setLine(this.drop, [top, E]); }
+      const P_ = p.d ? top : E; this.hd.position.copy(P_); this.hl.position.copy(P_).add(V(.2, .2, .2)); }
   },
-  read(p) { const f = p.f * deg, n = p.n;
-    return [['a = Re z', F(p.r * Math.cos(f)), null], ['b = Im z', F(p.r * Math.sin(f)), null], ['|z|', F(p.r), p.r / 1.25],
-            ['arg z', F(p.f, 0) + '°', p.f / 360], ['|zⁿ| = rⁿ', F(Math.pow(p.r, n)), clamp(Math.pow(p.r, n) / 4, 0, 1)], ['arg zⁿ', F((n * p.f) % 360, 0) + '°', ((n * p.f) % 360) / 360]]; }
+  read(p) { const a = p.a, b = p.b, r2 = a * a + b * b, r = Math.sqrt(r2), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f, R = exactSqrt(r2) || F(r, 3), FI = exactAng(fp);
+    const rows = [['z = a + bi', cplx(a, b), null], ['a = Re z', exactNum(a), null], ['b = Im z', exactNum(b), null]];
+    if (p.st === 1) rows.push(['z̄ = a − bi', cplx(a, -b), null], ['−z', cplx(-a, -b), null]);
+    if (p.st === 2) rows.push(['|z| = r = √(a² + b²)', R + (exactSqrt(r2) && !/^\d+$/.test(R) ? ' ≈ ' + F(r, 2) : ''), clamp(r / 5.7, 0, 1)], ['arg z = φ', argTxt(a, b), fp / (2 * Math.PI)], [W('trigonometrik shakl', 'тригонометрическая форма', 'trigonometric form'), `${R}(cos φ + i sin φ)`, null]);
+    if (p.st === 3) { const th = p.t * deg; rows.push(['w = cos θ + i sin θ', cplx(Math.cos(th), Math.sin(th)), null], ['|z·w| = |z|·|w|', R, null], ['arg(z·w) = φ + θ', exactAng(fp + th), null]); }
+    if (p.st === 4) { const n = p.n; rows.push(['|zⁿ| = rⁿ', exactSqrt(Math.pow(r2, n)) || F(Math.pow(r, n), 3), clamp(Math.pow(r, n) / 4.6, 0, 1)], ['arg zⁿ = nφ', exactAng(n * fp), null], ['zⁿ', cplx(Math.pow(r, n) * Math.cos(n * f), Math.pow(r, n) * Math.sin(n * f)), null]); }
+    if (p.st === 5) rows.push(['e^{iφ} = cos φ + i sin φ', cplx(Math.cos(fp), Math.sin(fp)), null], ['z = r·e^{iφ}', `${R}·e^{i·${FI.split(' ')[0]}}`, null]);
+    return rows; }
 };
 const sup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
 
