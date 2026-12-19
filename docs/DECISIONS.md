@@ -26,7 +26,7 @@ The constraints behind most choices:
 - **What:** a Python library for symbolic maths (algebra, limits, derivatives, integrals).
 - **Why:** every worked example carries `chk=lambda: ...`, and every quiz question a machine check, that SymPy evaluates. A typo in an answer fails CI instead of reaching students.
 - **Alternatives:** checking by hand (does not scale, and misses mistakes); Mathematica or Maple (paid, not usable in CI); numeric checks only (miss sign and exact-value errors).
-- **Expected result:** `tests/check_maths.py` prints `160 worked examples, 0 failed` and `FAILS: 0` for 225 quiz questions on every change.
+- **Expected result:** `tests/check_maths.py` prints `198 worked examples and lesson checks, 0 failed` and `FAILS: 0` for 225 quiz questions on every change.
 
 ## Python for content and build
 - **What:** the textbook content (`content/`) is Python data, and the build scripts (`build/`) are Python.

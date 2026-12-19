@@ -17,7 +17,8 @@ MatQalqon is an interactive 3D calculus explorer for first-year cybersecurity st
 
 - a 3D scene (three.js) you can rotate, with sliders, number inputs (type `0,8`, `1/3`, `pi/2`), draggable handles and curve layers you can focus, hide or drag aside;
 - live readouts, each with a "?" that explains the symbol (`app/glossary.js`);
-- four "missions": **why** (summary, history, 4 real-life uses), **theory**, **5 worked examples** (every answer verified with SymPy), **practice** (old quiz lessons and AI-generated problems);
+- four "missions": **why** (summary, history, real-life uses), **theory**, **worked examples** (at least 5; every answer verified with SymPy), **practice** (old quiz lessons and AI-generated problems);
+- topic 1.1 is a full 80-minute lesson (`content/topics/sections.py`): theory one subsection at a time, the left list driving the scene step, "taught" marks, practice from taught subsections only, 21 examples;
 - an AI helper (Claude inside claude.ai, deep links to ChatGPT, Gemini, Perplexity, DeepSeek and Grok elsewhere), photo/screenshot solving, voice questions and read-aloud;
 - teacher locks: the teacher opens topics class by class (`docs/LOCKS.md`).
 
@@ -28,7 +29,7 @@ The website copy also has accounts (Supabase): sign in with Google at `login.htm
 ```bash
 npm ci                                       # three, katex (pinned 0.16.9), esbuild, fonts (for the Android build and tests)
 pip install -r requirements.txt && playwright install chromium
-python3 tests/check_maths.py                 # all 160 worked examples + 225 quiz questions with SymPy (must print "0 failed", "FAILS: 0")
+python3 tests/check_maths.py                 # all 176 worked examples + lesson checks + 225 quiz questions with SymPy (must print "0 failed", "FAILS: 0")
 python3 build/build_site.py                  # -> dist/ (the website; index.html is one self-contained file)
 python3 build/build_android.py               # -> android/app/src/main/assets/www/ (offline copy; needs dist/)
 python3 tests/check_site.py                  # CI gate: all scenes, every handle, typed values, sheets x 3 languages, locks (exits 1 on failure)

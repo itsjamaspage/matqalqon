@@ -35,5 +35,22 @@ This file lists what the teacher asked for, so a developer does not have to watc
 - The teacher's notes divide complex numbers with the denominator c² − d²; it must be **c² + d²** ((c + di)(c − di) = c² + d²). Tell the teacher; the app already uses the correct formula.
 - The notes and the book use their own examples (z = −3 + 2i on the plane, z = 1 + √3 i with r = 2, φ = π/3). The app's 1.1 examples should include them (part of request 5).
 
+- The textbook's printed answer to example 1.1.13 reads "5^{3+2i} = 124.63 9.65i": the minus signs are missing. The value is **−124,63 − 9,65i** (2 ln 5 ≈ 3,22 rad is just past π). The app gives the correct value and says so in the lesson. Tell the teacher.
+
+## The owner's feedback after the first changes (2026-12-19)
+After PR #6 went live, the owner checked 1.1 and asked for:
+
+| # | Request |
+|---|---|
+| 13 | Keep only concrete uses; "Why do we need it?" should be general, not about cybersecurity only. |
+| 14 | Clicking a subsection (1.1.1, 1.1.2, …) in the left list must change the main page; "Why do we need it?" should come up first. |
+| 15 | Focus on Kompleks sonlar only for now. |
+| 16 | The 2D/3D switch was not visible (the docked sheet covered the right panel). |
+| 17 | At least 10 worked examples. |
+| 18 | Highlight the subsections the teacher actually explained, in another colour; an accidental click should not count, while working with the topic (why, 2D/3D, other buttons) should. |
+| 19 | Amaliy mashq: problems only from the taught subsections (skip 1.1.3 if it was skipped). |
+| 20 | Theory: one subsection at a time, explained fully with the key formulas, with ‹ › buttons. |
+| 21 | The content is for universities and schools: enough to teach an **80-minute** class. |
+
 ## Status
-Ticked in `docs/PLAN.md`, Priority 4.
+Ticked in `docs/PLAN.md`, Priority 4 (step 2b covers 13–21 for topic 1.1).
