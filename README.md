@@ -26,7 +26,7 @@ npm ci
 pip install -r requirements.txt && playwright install chromium
 python3 tests/check_maths.py      # verify the maths (176 examples, lesson checks, 225 quiz questions)
 python3 build/build_site.py       # build dist/ (the website)
-python3 tests/check_site.py       # all scenes, handles, sheets in 3 languages, locks
+python3 tests/check_site.py       # all scenes, handles, mission panes in 3 languages, typed readouts, locks
 python3 tests/check_accounts.py   # accounts: Google sign-in, admin panel (fake Supabase)
 ```
 Open `dist/index.html` in a browser. Use a local server (`python3 -m http.server -d dist`) so `locks.json`, `config.js` and the import map load.

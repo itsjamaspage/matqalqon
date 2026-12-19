@@ -58,18 +58,18 @@ settings/config.js, settings/locks.json ─────────────�
     formula?: {v, l, presets[]}, setFormula?(f, text),   // a typed formula box above the sliders (2.1 aₙ = …); kit.js compileFn checks it
     note?(P) -> {t, d, pg},                             // the textbook's words for the current step, shown above the drawing
     // a param 'st' (step) ties the scene to the lesson: each subsection in content/topics/sections.py lists its steps (st: [...]);
-    // app.js moves the left list, the theory sheet and the scene together (goSec, stepChanged), and tracks which subsections were taught
+    // app.js moves the left list, the theory pane and the scene together (goSec, stepChanged), and tracks which subsections were taught
     params: [{k, l, min, max, step, v, opts?, show?(P), view?}],   // view: changing it re-aims the camera (2D/3D)
     play: {k, from?, to?, dur, ease?: 'exp'} | null,   // null or no k → Play rotates the camera; may be a getter that depends on the step (1.1)
     cam: [x,y,z] | P => [x,y,z], tgt: same, zoom?,     // camera direction (may depend on the params, e.g. 2D top view); distance is auto-fitted
-    init(K, P), update(K, P), read(P) → [[label, value, fraction|null], ...],
+    init(K, P), update(K, P), read(P) → [[label, value, fraction|null, set?(text) → {param: value}], ...],   // set: the readout can be typed (1.1; kit.js parseC reads complex values)
     tick?(K, P, dt, t), post?(K, P)                    // per-frame animation; after first update
   }
   ```
   - Coordinates: `K.P(x, y, d)` is a vertical plane at depth `d`; `K.V(x, y, z)` is maths 3D with z up.
   - **Handles** (`app/interact.js`, `ext('<key>', {...})`): `K.handle(obj, {plane(P) → THREE.Plane, map(point, P) → {k: v}})` or `{screen: [{k, axis, per}]}`. Values are clamped to the slider range and step.
   - **Layers:** `K.layer(name, color)` or `K.byDepth([{name, color, d}])` groups curves. A tap focuses a layer, a drag moves it aside, 👁 hides it.
-- **Explorer (`app/app.js`):** topic list, head, params (range + typed input with `parseNum`: `0,8`, `1/3`, `pi/2`, `sqrt(2)`), readouts with glossary "?", curve-layer chips, missions sheet (why / theory / 5 examples / practice), teacher locks, keyboard shortcuts (← → topic, Space play, F present), presentation mode.
+- **Explorer (`app/app.js`):** topic list, head, params (range + typed input with `parseNum`: `0,8`, `1/3`, `pi/2`, `sqrt(2)`), readouts with glossary "?" (typed when the scene gives a setter), curve-layer chips, missions as panes in the center (why / theory / drawing / examples / practice: toggles, one fills the center, at most two side by side; `showM`, `toggleM`, `layout`, `renderPane`), side-panel toggles (`body.noL` / `body.noR`), teacher locks, keyboard shortcuts (← → topic, Space play, F present), presentation mode.
 - **Accounts (`app/account.js`, `app/web/`):** only when `config.js` is filled in and the page is not inside claude.ai. See `docs/ACCOUNTS.md`.
 - **Voice (`app/voice.js`):** voice questions, read-aloud, screenshot paste and drop. See `docs/AI_AND_VOICE.md`.
 - **Quiz engine (inside `app/quiz/template.html`):**

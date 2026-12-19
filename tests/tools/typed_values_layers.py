@@ -50,7 +50,7 @@ async def main():
                 for m_ in ['why','th','ex','pr']:
                     await pg.click(f'.ms[data-m="{m_}"]'); 
                     if m_=='ex': await pg.evaluate("document.querySelectorAll('.exc .al').forEach(b=>b.click())")
-                    txt+=' '+await pg.inner_text('#sheet'); await pg.click('#shX')
+                    txt+=' '+await pg.inner_text(f'.pane[data-m="{m_}"]'); await pg.click(f'.pane[data-m="{m_}"] .x2')
                 hits=set(w.lower() for w in uzw.findall(txt))
                 if lang=='en': hits|=set(re.findall(r'[А-Яа-яЁё]{3,}',txt))
                 else: hits|=set(w for w in re.findall(r"\b[a-z]{5,}\b",txt) if w not in {'sin','cos','sqrt','limit'})

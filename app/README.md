@@ -1,13 +1,13 @@
 # app/ — what runs in the browser
 
-- `kit.js` the 3D stage (three.js): camera, auto-fit, drawing helpers, drag handles, curve layers.
+- `kit.js` the 3D stage (three.js): camera, auto-fit (again when the drawing pane changes shape), drawing helpers, drag handles, curve layers; `parseC` reads typed complex values for the readouts.
 - `scenes.js` the 32 scenes, `SC.<key> = {params, play, init, update, read}`.
 - `interact.js` adds drag handles and curve layers to each scene: `ext('<key>', {...})`.
 - `glossary.js` the "?" next to each readout: symbol → name and meaning in uz/ru/en.
-- `app.js` the explorer: topic list, sliders and typed values, missions, teacher locks, presenter mode.
+- `app.js` the explorer: topic list, sliders and typed values, typed readouts, missions as panes (one fills the center, two side by side), side-panel toggles, teacher locks, presenter mode.
 - `account.js` website accounts (Supabase), only when `settings/config.js` is filled in.
 - `voice.js` voice questions, read-aloud, screenshot paste and drop.
-- `shell.html` markup and CSS of the 3-column explorer.
+- `shell.html` markup and CSS of the 3-column explorer; the center holds the mission panes (`#panes`, the drawing is `#dz`).
 - `quiz/template.html` the first version (the quiz game). It is the base page that `build/build_site.py` builds on.
 - `web/` the account pages `login.html` and `admin.html`, `common.js` which both include, and `privacy.html` (the privacy policy in three languages, linked from the sign-in page; Google asks for one).
 

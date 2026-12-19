@@ -87,7 +87,7 @@ Step 2: topic 1.1 as the model for all topics (this PR too)
 - [x] One step at a time along the plan: 1.1.1 z on the plane (a, b, z̄) → 1.1.2 r and φ → 1.1.4 z·w turns z by θ → 1.1.4 zⁿ (Muavr) → 1.1.5 e^{iφ} (the helix in 3D) (#5).
 - [x] Textbook example 1.1.4 (z = √3 − i = 2(cos 11π/6 + i sin 11π/6)) in "5 examples", with a SymPy check.
 - [x] Theory per step: each 1.1 step shows the textbook's explanation and page above the drawing (#5). (PR #7)
-- [ ] Typing the modulus and argument directly (#6).
+- [x] Typing the modulus and argument directly (#6): done in step 2c, every 1.1 readout can be typed.
 
 Step 2b: Kompleks sonlar (1.1) as a full 80-minute lesson (the owner's feedback of 2026-12-19, after PR #6 went live; `docs/TEACHER_REVIEW.md`, second part). Only 1.1 for now, as the owner asked.
 - [x] The whole lesson in `content/topics/sections.py`: 6 subsections from the textbook, each with a goal, definitions, the numbered formulas (1.1)–(1.23), remarks, the textbook's examples solved, and check questions with answers. Suggested minutes add up to 80 (10 + 15 + 20 + 15 + 10 + 10). Every number quoted there is re-checked by `check_maths.py` (`SECTION_CHECKS`).
@@ -101,6 +101,11 @@ Step 2b: Kompleks sonlar (1.1) as a full 80-minute lesson (the owner's feedback 
 - [x] **Amaliy mashq uses only the taught subsections:** their check questions, their examples to solve alone, and an AI prompt that names the taught subsections and excludes the others. With nothing taught it uses all and says so.
 - [ ] **Owner:** run `supabase/schema.sql` again in the Supabase SQL Editor. It adds the `taught` column to `site_config` (safe to re-run). Until then the website shares open topics but not the taught marks; everything else works.
 
+Step 2c: missions as panes, typed readouts, side toggles (the owner's feedback of 2026-12-19 with a screenshot; `docs/TEACHER_REVIEW.md` #22–24)
+- [x] **The drawing is a mission too: "Chizma (2D/3D)".** Missions are toggles and the chosen ones are highlighted in their colour. One chosen mission fills the center; two sit side by side (order: why, theory, drawing, examples, practice). Pressing a chosen mission again turns it off (theory off → the drawing fills the page). At most two: a third closes the oldest, with a note. With nothing chosen the drawing comes back. Each pane has Listen and ×. Phones stack the panes.
+- [x] **Every Ko'rsatkichlar value of 1.1 can be typed** (all 8 steps): z, a, b, z̄, −z, |z|, arg z, the trigonometric form, z₂, z₁ ± z₂, |z₁ − z₂|, z₁·z₂, w, |z·w|, arg(z·w), |zⁿ|, arg zⁿ, zⁿ, ⁿ√r, the first root's angle, the step 2π/n, w₀…w₂, e^{iφ}, r·e^{iφ}, b, x, x·ln b, b^{ix}. The drawing follows. A new modulus keeps the angle and a new angle keeps the modulus; a bare angle number means degrees (π/3 or "rad" for radians). Values outside a slider's range are kept at its edge, with a note. |b^{ix}| = 1 stays read-only (it is always 1). The parser (`parseC` in `kit.js`) reads 3+2i, 2,5−i, √13, π/3, 60°, 2(cos 60° + i sin 60°), √13·e^(i·33,69°), (1+i)^4, and the value as shown ("π/3 (60°)", "arctg(2/3) ≈ 33,69°").
+- [x] **Two buttons hide and show the side panels** (wide screens): ◧ left of the title hides the topic list, ◨ right of it hides the missions panel. The choice is remembered on the device.
+- [ ] The other topics' readouts are still read-only (step 3).
 Step 3: the same for the other topics, then
 - [x] Type your own sequence in 2.1 (`aₙ = …` box with 7 presets). The limit is found numerically (a(10⁵), a(10⁶), a(10⁶+1) agree), so N(ε) and the ε band follow; a sequence without a limit says so. (PR #7)
 - [ ] Your own function wherever another scene has a fixed one (#8).

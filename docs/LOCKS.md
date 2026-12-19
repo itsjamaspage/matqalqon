@@ -8,7 +8,7 @@ One list of open section ids, for example `["1.1","2.1",…,"3.6","5.1"]`. Anyth
 
 What students see on a locked topic:
 - In the list: a grey item with 🔒 and "Hali ochilmagan / Ещё закрыта / Not open yet".
-- On the stage: a blurred scene with a lock card. Sliders, readouts, missions and the AI sheet for that topic are hidden.
+- On the stage: a blurred scene with a lock card. Sliders, readouts and missions for that topic are hidden; only the drawing pane (with the lock card) shows.
 
 What the teacher sees: every topic as normal, a "Locked for students / Open to students" badge, a 🔒/🔓 button on each topic, a 🔒/🔓 per chapter, and **"Keyingi mavzuni ochish"**, which opens the next locked topic in book order.
 

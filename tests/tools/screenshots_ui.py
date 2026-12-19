@@ -19,7 +19,7 @@ async def main():
                 await pg.click('.exc[data-i="0"] .nx'); await pg.click('.exc[data-i="1"] .al'); await pg.wait_for_timeout(200)
                 print('ex steps', await pg.locator('.exc .es').count(), 'answers', await pg.locator('.exc .ea').count())
             await pg.screenshot(path=ROOT+f'/.shots/m_{m}.png')
-            if m!='pr': await pg.click('#shX')
+            if m!='pr': await pg.click(f'.pane[data-m="{m}"] .x2')
         # practice -> lesson
         await pg.click('.lsn .b3 >> nth=0'); await pg.wait_for_timeout(400)
         print('lesson open', await pg.evaluate("document.getElementById('lesson').style.display"))

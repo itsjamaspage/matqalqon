@@ -93,3 +93,9 @@ The constraints behind most choices:
 - **Why:** the website address then carries the project's name, not the owner's: `https://matqalqon.github.io/`. The owner did not want a personal name or account in any public link (the website, the privacy page, Google's sign-in screen).
 - **Alternatives:** keep `itsjamaspage.github.io/matqalqon/` (shows the personal account); buy a domain such as `matqalqon.uz` (yearly fee, DNS setup). A domain can still be added later on top of the organization.
 - **Expected result:** the site, the privacy page and the Google sign-in all use `matqalqon.github.io`. The owner's account stays the organization's owner, so nothing about permissions changes. GitHub redirects the old repository address.
+
+## Our own parser for typed complex values (`parseC` in `app/kit.js`)
+- **What:** about 70 lines that read what a teacher types into a 1.1 readout: 3+2i, 2,5−i, √13, π/3, 60°, 2(cos 60° + i sin 60°), √13·e^(i·33,69°), (1+i)^4, and the values exactly as the readouts show them ("π/3 (60°)", "arctg(2/3) ≈ 33,69°").
+- **Why:** the textbook's notation (decimal comma, √, °, `cos π/3` without brackets, i written after the number) is not what general maths libraries read, and the single-file build should not grow by a library for one panel. It never runs `eval`.
+- **Alternatives:** math.js (about 170 kB minified, needs its own rewriting of the notation); `Function(...)` like `parseNum` (no complex numbers, and it would run typed text as code).
+- **Expected result:** `tests/check_site.py` types every 1.1 readout back as shown (the drawing must stay) and some new values (it must move).

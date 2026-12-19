@@ -52,5 +52,13 @@ After PR #6 went live, the owner checked 1.1 and asked for:
 | 20 | Theory: one subsection at a time, explained fully with the key formulas, with ‹ › buttons. |
 | 21 | The content is for universities and schools: enough to teach an **80-minute** class. |
 
+Then, with a screenshot of theory docked beside the 2D drawing:
+
+| # | Request |
+|---|---|
+| 22 | Theory should cover the whole page. The 2D/3D drawing becomes a mission ("design") in the missions list. Chosen missions are highlighted; one chosen covers the page, two show side by side (as in the screenshot), pressing one again turns it off, at most two at a time (e.g. examples + practice). |
+| 23 | Make **all** Ko'rsatkichlar editable, not only two or three: edit |z|, arg z, z̄, z₁ + z₂ … and see the result in the 2D/3D drawing. |
+| 24 | A toggle that hides the left side and shows it again; the same for the right side (missions). |
+
 ## Status
-Ticked in `docs/PLAN.md`, Priority 4 (step 2b covers 13–21 for topic 1.1).
+Ticked in `docs/PLAN.md`, Priority 4 (step 2b covers 13–21 for topic 1.1, step 2c covers 22–24).

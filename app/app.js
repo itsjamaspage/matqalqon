@@ -13,6 +13,8 @@ const U = {
    semN: n => `${n}-semestr`, p1: '1-qism', p2: '2-qism', pa: 'Amaliy', ai: 'AI yordamchi', on: 'Claude ulangan', off: "AI ilovalari orqali", t: '§', verified: 'Misollar javobi SymPy bilan tekshirilgan', plan: 'Reja', pgS: p => `${p}-bet`, fbad: "Formulani o'qib bo'lmadi. Ishlating: n, sonlar, + − * / ^, ( ), sin, cos, tg, sqrt, ln, exp, pi, e", fhint: "O'z formulangizni yozing yoki tanlang", exT: n => `${n} ta misol`, secMin: m => `~${m} daqiqa`, goal: 'Maqsad', chkQ: "O'zingizni tekshiring", showA: "Javobni ko'rsatish", prevS: 'Oldingi', nextS: 'Keyingi',
    taughtB: "✓ Darsda o'tildi", markB: "Darsda o'tildi deb belgilash", taughtT: n => `✓ ${n}: darsda o'tildi deb belgilandi`, untaughtT: n => `${n}: belgi olib tashlandi`, exOf: k => `Shu bo'lim misollari (${k})`, allS: 'Hammasi',
    toTh: 'Nazariya', prInc: "Mashqlar faqat darsda o'tilgan bo'limlardan:", prAll: "Hali hech bir bo'lim o'tildi deb belgilanmagan — mashqlar hamma bo'limlardan. Bo'limni o'tish uchun uni chapdagi ro'yxatdan tanlang va tushuntiring (yoki ✓ tugmasini bosing).", prSelf: 'Mustaqil yechish (javoblari bilan)', taughtL: "yashil — darsda o'tilgan", lesson: (m, k) => `Dars: ${k} bo'lim, ~${m} daqiqa`,
+   dz: 'Chizma', dz_d: "Sahna: aylantiring, nuqtalarni suring", max2: m => `Bir vaqtda 2 ta missiya: «${m}» yopildi`, hideL: "Mavzular ro'yxatini yopish", showL: "Mavzular ro'yxatini ochish", hideR: 'Missiyalar panelini yopish', showR: 'Missiyalar panelini ochish', closeP: 'Yopish',
+   rvT: "Qiymatni yozing va Enter bosing: 3+2i, √13, π/3 yoki 60°", rbad: "Qiymatni o'qib bo'lmadi. Misollar: 3+2i, −1,5, √13, π/3, 60°, 2(cos 60° + i sin 60°)", rclamp: (k, a, b) => `${k}: ${a} … ${b} oralig'ida qoldi`,
    aigenS: (t, inc, exc) => `"${t}" mavzusining quyidagi bo'limlari bo'yicha har xil qiyinlikdagi 5 ta yangi misol tuz: ${inc}.` + (exc ? ` Bu bo'limlardan misol berma (ular hali o'tilmagan): ${exc}.` : '') + ` Har biri uchun: shart, qadamma-qadam qisqa yechim va javob. O'zbek tilida, formulalar LaTeX ($...$) bilan.` },
  ru: { brandSub: 'Математический анализ · 3D', teacher: 'Преподаватель', teacherOn: 'Режим преподавателя', nextT: 'Открыть следующую тему', lockedS: 'Ещё закрыта', lockedH: 'Эта тема пока закрыта', lockedP: 'Преподаватель откроет её на занятии. А пока повторите открытые темы.', closedForSt: 'Закрыта для студентов', openForSt: 'Открыта студентам', openT: 'Открыть студентам', lockT: 'Закрыть', lockCh: 'Закрыть главу', openCh: 'Открыть главу', closedT: 'Закрыто', openedT: 'Открыто', noSave: 'Изменено только на этом устройстве: чтобы сохранить, откройте по ссылке claude.ai, войдя в аккаунт.', saveFail: 'Не сохранено — проверьте интернет.', noDb: 'Режим преподавателя работает по ссылке claude.ai после входа в аккаунт.', teacherOk: 'Режим преподавателя включён: нажимайте на замки.', onlyTeacher: 'Эта кнопка только для преподавателя.', allOpen: 'Все темы открыты.', lay: 'Кривые', lreset: 'сбросить', lhint: 'Нажмите на название — выделится только эта кривая. Кривую в сцене можно взять и отодвинуть в сторону.', ch: 'глава', pg: p => `учебник, с. ${p}`, sil: 'силлабус', ov: 'Показатели', ms: 'Миссии',
    why: 'Зачем это нужно?', why_d: 'История и где применяется', hist: 'Когда и зачем появилось?', uses: 'Где применяется в жизни?', short: 'Коротко', listenS: 'Слушать', th: 'Теория', th_d: 'Основные формулы', ex: '5 примеров', ex_d: 'Решение по шагам', pr: 'Практика', pr_d: 'Тестовые уроки и новые примеры от ИИ',
@@ -24,6 +26,8 @@ const U = {
    semN: n => `${n}-й семестр`, p1: 'Часть 1', p2: 'Часть 2', pa: 'Практика', ai: 'ИИ-помощник', on: 'Claude подключён', off: 'Через ИИ-приложения', t: '§', verified: 'Ответы примеров проверены SymPy', plan: 'План', pgS: p => `с. ${p}`, fbad: 'Не удалось прочитать формулу. Можно: n, числа, + − * / ^, ( ), sin, cos, tg, sqrt, ln, exp, pi, e', fhint: 'Введите свою формулу или выберите', exT: n => `Примеры: ${n}`, secMin: m => `~${m} мин`, goal: 'Цель', chkQ: 'Проверьте себя', showA: 'Показать ответ', prevS: 'Назад', nextS: 'Далее',
    taughtB: '✓ Пройдено на занятии', markB: 'Отметить как пройденное', taughtT: n => `✓ ${n}: отмечено как пройденное`, untaughtT: n => `${n}: отметка снята`, exOf: k => `Примеры этого пункта (${k})`, allS: 'Все',
    toTh: 'Теория', prInc: 'Задания только по пунктам, пройденным на занятии:', prAll: 'Ни один пункт ещё не отмечен как пройденный, поэтому задания по всем пунктам. Чтобы пройти пункт, выберите его в списке слева и объясните (или нажмите ✓).', prSelf: 'Решите сами (с ответами)', taughtL: 'зелёный — пройдено на занятии', lesson: (m, k) => `Занятие: пунктов ${k}, ~${m} мин`,
+   dz: 'Чертёж', dz_d: 'Сцена: вращайте, тяните точки', max2: m => `Одновременно 2 миссии: «${m}» закрыта`, hideL: 'Скрыть список тем', showL: 'Показать список тем', hideR: 'Скрыть панель миссий', showR: 'Показать панель миссий', closeP: 'Закрыть',
+   rvT: 'Введите значение и нажмите Enter: 3+2i, √13, π/3 или 60°', rbad: 'Не удалось прочитать значение. Примеры: 3+2i, −1,5, √13, π/3, 60°, 2(cos 60° + i sin 60°)', rclamp: (k, a, b) => `${k}: оставлено в пределах ${a} … ${b}`,
    aigenS: (t, inc, exc) => `Составь 5 новых примеров разной сложности по следующим пунктам темы «${t}»: ${inc}.` + (exc ? ` Не давай примеров по этим пунктам (они ещё не пройдены): ${exc}.` : '') + ` Для каждого: условие, краткое решение по шагам и ответ. На русском, формулы в LaTeX ($...$).` },
  en: { brandSub: 'Calculus · 3D', teacher: 'Teacher', teacherOn: 'Teacher mode', nextT: 'Open next topic', lockedS: 'Not open yet', lockedH: 'This topic is still locked', lockedP: 'Your teacher will open it in class. Meanwhile, review the open topics.', closedForSt: 'Locked for students', openForSt: 'Open to students', openT: 'Open to students', lockT: 'Lock', lockCh: 'Lock chapter', openCh: 'Open chapter', closedT: 'Locked', openedT: 'Opened', noSave: 'Changed on this device only: to save, open the claude.ai link while signed in.', saveFail: 'Not saved. Check the internet connection.', noDb: 'Teacher mode works on the claude.ai link while signed in.', teacherOk: 'Teacher mode is on: tap the lock icons.', onlyTeacher: 'This button is for the teacher only.', allOpen: 'All topics are open.', lay: 'Curves', lreset: 'reset', lhint: 'Tap a name to highlight only that curve. Grab a curve in the scene and drag it aside.', ch: 'chapter', pg: p => `textbook p. ${p}`, sil: 'syllabus', ov: 'Overview', ms: 'Missions',
    why: 'Why do we need it?', why_d: 'Its history and where it is used', hist: 'When and why was it created?', uses: 'Where is it used in real life?', short: 'In short', listenS: 'Listen', th: 'Theory', th_d: 'Key formulas', ex: '5 examples', ex_d: 'Step-by-step solutions', pr: 'Practice', pr_d: 'Quiz lessons and new problems from AI',
@@ -35,6 +39,8 @@ const U = {
    semN: n => `Semester ${n}`, p1: 'Part 1', p2: 'Part 2', pa: 'Practical', ai: 'AI helper', on: 'Claude connected', off: 'Via AI apps', t: '§', verified: 'Example answers checked with SymPy', plan: 'Plan', pgS: p => `p. ${p}`, fbad: 'Could not read the formula. Use: n, numbers, + − * / ^, ( ), sin, cos, tan, sqrt, ln, exp, pi, e', fhint: 'Type your own formula or pick one', exT: n => `${n} examples`, secMin: m => `~${m} min`, goal: 'Goal', chkQ: 'Check yourself', showA: 'Show answer', prevS: 'Previous', nextS: 'Next',
    taughtB: '✓ Taught in class', markB: 'Mark as taught', taughtT: n => `✓ ${n}: marked as taught`, untaughtT: n => `${n}: mark removed`, exOf: k => `Examples for this part (${k})`, allS: 'All',
    toTh: 'Theory', prInc: 'Problems only from the parts taught in class:', prAll: 'No part is marked as taught yet, so the problems cover all parts. To teach a part, pick it in the list on the left and explain it (or press ✓).', prSelf: 'Solve on your own (with answers)', taughtL: 'green: taught in class', lesson: (m, k) => `Class: ${k} parts, ~${m} min`,
+   dz: 'Drawing', dz_d: 'The scene: rotate it, drag the points', max2: m => `Two missions at a time: "${m}" was closed`, hideL: 'Hide the topic list', showL: 'Show the topic list', hideR: 'Hide the missions panel', showR: 'Show the missions panel', closeP: 'Close',
+   rvT: 'Type a value and press Enter: 3+2i, √13, π/3 or 60°', rbad: 'Could not read the value. Examples: 3+2i, −1.5, √13, π/3, 60°, 2(cos 60° + i sin 60°)', rclamp: (k, a, b) => `${k}: kept within ${a} … ${b}`,
    aigenS: (t, inc, exc) => `Make 5 new practice problems of different difficulty on these parts of the topic "${t}": ${inc}.` + (exc ? ` Do not use these parts (they have not been taught yet): ${exc}.` : '') + ` For each: the problem, a short step-by-step solution and the answer. In English, formulas in LaTeX ($...$).` } };
 const u = k => U[B.LANG][k];
 const tx = o => o == null ? '' : typeof o === 'string' ? o : (o[B.LANG] || o.uz);
@@ -44,8 +50,10 @@ const ICON = {
   why: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zm-3 17h6v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/></svg>',
   th: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zm4 4v2h6V8zm0 4v2h6v-2z"/></svg>',
   ex: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
-  pr: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7l10 5 10-5zm-8 9v5l8 4 8-4v-5l-8 4z"/></svg>' };
-const MS = [['why', '#13a58a'], ['th', '#ff8a3d'], ['ex', '#7c5cff'], ['pr', '#2f80ed']];
+  pr: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7l10 5 10-5zm-8 9v5l8 4 8-4v-5l-8 4z"/></svg>',
+  dz: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.4v6.6l-6-3.3zm8 10v-6.6l6-3.4v6.7z"/></svg>' };
+// the missions are panes in the center (teacher review 2026-12-19): 'dz' is the drawing (the 3D / 2D scene)
+const MS = [['why', '#13a58a'], ['th', '#ff8a3d'], ['dz', '#0f9bd7'], ['ex', '#7c5cff'], ['pr', '#2f80ed']];
 
 const stage = createStage($('stage'));
 let cur = 0, curSc = null, readQ = false;
@@ -74,10 +82,10 @@ $('list').addEventListener('click', e => {
   if (k) { e.stopPropagation(); toggleLock([k.dataset.id]); return; }
   if (c) { const ids = TOPICS.filter(x => x.ch === +c.dataset.ch).map(x => x.id); toggleLock(ids, ids.every(id => !isLocked(id))); return; }
   const li = e.target.closest('.tplan li');
-  if (li) { if (li.dataset.s !== undefined) goSec(+li.dataset.s, true); else openSheet('th'); document.body.classList.remove('menu'); return; }
+  if (li) { if (li.dataset.s !== undefined) goSec(+li.dataset.s, true); else showM('th'); document.body.classList.remove('menu'); return; }
   const b = e.target.closest('.ti'); if (!b) return; const again = +b.dataset.i === cur; select(+b.dataset.i); document.body.classList.remove('menu');
   // a topic with a full lesson starts with "Why do we need it?" (teacher review), once per visit
-  const t = TOPICS[cur]; if (!again && (t.sec || []).length && !WHY_SHOWN[t.id] && !(isLocked(t.id) && !LOCK.teacher)) { WHY_SHOWN[t.id] = 1; openSheet('why'); } });
+  const t = TOPICS[cur]; if (!again && (t.sec || []).length && !WHY_SHOWN[t.id] && !(isLocked(t.id) && !LOCK.teacher)) { WHY_SHOWN[t.id] = 1; setSel(['why', 'dz']); } });
 $('list').addEventListener('keydown', e => { const li = e.target.closest('.tplan li'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); li.click(); } });
 const WHY_SHOWN = {};
 
@@ -87,15 +95,14 @@ function select(i, fromHash) {
   const P = {}; curSc.params.forEach(q => P[q.k] = q.v);
   stage.load(curSc, P);
   B.S.seen[t.id] = 1; B.save();
-  if ($('sheet').style.display === 'block') closeSheet();
   secI = (t.sec || []).length ? Math.max(0, secOfStep()) : -1; startTrack();
-  renderHead(); renderParams(); renderReads(); renderLayers(); renderList(); renderMissions(); viewBtn(); setPlay(false); lockView();
+  renderHead(); renderParams(); renderReads(); renderLayers(); renderList(); renderMissions(); viewBtn(); setPlay(false); lockView(); layout(true);
   const on = $('list').querySelector('.ti.on'); if (on) on.scrollIntoView({ block: 'nearest' });
   if (!fromHash) { try { history.replaceState(null, '', '#' + t.id); } catch (e) {} }
 }
 
 // ----- the lesson, one subsection at a time (teacher review): the left list, the scene step and the theory sheet move together -----
-let secI = -1, QUIET = false, sheetM = null, exF = '';
+let secI = -1, QUIET = false, exF = '';
 if (!B.S.taught) B.S.taught = {};
 const secs = () => TOPICS[cur].sec || [];
 function secOfStep() { const S = secs(), st = stage.params.st; if (!S.length || st === undefined) return S.length ? 0 : -1; const j = S.findIndex(x => x.st.includes(st)); return j < 0 ? (secI >= 0 ? secI : 0) : j; }
@@ -104,14 +111,14 @@ function goSec(j, open) {
   const same = j === secI; secI = j;
   if (stage.params.st !== undefined && !S[j].st.includes(stage.params.st)) { QUIET = true; stage.set('st', S[j].st[0]); QUIET = false; renderParams(); }
   if (!same) startTrack();
-  renderList(); if (open || sheetM === 'th') openSheet('th', { keep: !open });
+  renderList(); if (open) showM('th', { auto: true }); else if (has('th')) renderPane('th');
 }
 // every change of a parameter, from the panel, a drag or play: the step moves the subsection, and the teacher is working with it
 function paramChanged(k) { if (k === 'st') stepChanged(); if (!QUIET) engage(); if (curSc.params.some(q => q.view && q.k === k)) viewBtn(); }
 function setParam(k, v) { stage.set(k, v); paramChanged(k); }
 function stepChanged() {   // the step buttons in the right panel also move the active subsection
   setPlay(stage.playing ? stage.play(false) : false);   // what Play animates depends on the step
-  const j = secOfStep(); if (secs().length && j !== secI) { secI = j; startTrack(); renderList(); if (sheetM === 'th') openSheet('th', { keep: true }); }
+  const j = secOfStep(); if (secs().length && j !== secI) { secI = j; startTrack(); renderList(); if (has('th')) renderPane('th'); }
 }
 // "taught": a subsection counts as explained when it stays open for 45 s, or when the teacher works with it
 // (moves a point or a slider, plays, switches 2D/3D, opens why / examples / practice) after the first 6 s.
@@ -126,8 +133,8 @@ function markTaught(n, on) {
   if (!on && LOCK.taught && LOCK.taught.has(n) && !LOCK.teacher) { B.toast(u('onlyTeacher')); return; }
   if (on) L[n] = Date.now(); else delete L[n]; B.save();
   if (LOCK.teacher) { const T = new Set(LOCK.taught || []); if (on) T.add(n); else T.delete(n); LOCK.taught = T; saveLocks([...LOCK.open]); }
-  renderList(); if (sheetM === 'th') { const b = $('shB').querySelector('.tgb'); if (b) { b.classList.toggle('on', on); b.textContent = on ? u('taughtB') : u('markB'); } }
-  if (sheetM === 'th' || sheetM === 'pr') { const ch = $('shB').querySelector(`.sch [data-s="${secs().findIndex(x => x.n === n)}"]`); if (ch) ch.classList.toggle('tg', on); }
+  renderList(); if (has('th')) { const b = paneB('th').querySelector('.tgb'); if (b) { b.classList.toggle('on', on); b.textContent = on ? u('taughtB') : u('markB'); } }
+  ['th', 'pr'].forEach(m => { if (has(m)) { const ch = paneB(m).querySelector(`.sch [data-s="${secs().findIndex(x => x.n === n)}"]`); if (ch) ch.classList.toggle('tg', on); } });
   B.toast(on ? u('taughtT')(n) : u('untaughtT')(n));
 }
 function taughtSecs() { const id = TOPICS[cur].id, S = secs(), T = S.filter(x => isTaught(id, x.n)); return { inc: T.length ? T : S, none: !T.length, exc: T.length ? S.filter(x => !T.includes(x)) : [] }; }
@@ -246,12 +253,34 @@ function renderNote() {   // a scene may explain its current step with the textb
   el.innerHTML = n ? `<div class="nt"><b>${B.esc(tx(n.t))}${n.pg ? `<small>${u('pgS')(n.pg)}</small>` : ''}</b><div>${tx(n.d)}</div></div>` : ''; if (n) B.math(el);
 }
 function renderReads() {
-  readQ = false; renderNote(); const rows = curSc.read(stage.params);
-  $('reads').innerHTML = rows.map(([k, v, f], i) => {
+  readQ = false; renderNote(); if (readFocus()) { readQ = 'later'; return; }   // never redraw under the teacher's typing
+  const rows = curSc.read(stage.params);
+  $('reads').innerHTML = rows.map(([k, v, f, set], i) => {
     const seg = (f === null || f === undefined || !isFinite(f)) ? '' : `<span class="sg">${Array.from({ length: 12 }, (_, j) => `<i class="${j < Math.round(Math.max(0, Math.min(1, f)) * 12) ? 'f' : ''}"></i>`).join('')}</span>`;
-    return `<div class="rd"><span class="ic">${'αβγδεζ'[i] || '·'}</span><span class="k">${B.esc(fixDec(tx(k)))}${qm(fixDec(tx(k)))}</span><span class="v">${B.esc(fixDec(tx(v)))}</span>${seg}</div>`;
+    const val = B.esc(fixDec(tx(v))), lab = B.esc(fixDec(tx(k)));
+    return `<div class="rd${set ? ' ed' : ''}"><span class="ic">${'αβγδεζηθ'[i] || '·'}</span><span class="k">${lab}${qm(fixDec(tx(k)))}</span>`
+      + (set ? `<input class="rv" data-i="${i}" value="${val}" spellcheck="false" autocomplete="off" aria-label="${lab}" title="${B.esc(u('rvT'))}">` : `<span class="v">${val}</span>`) + `${seg}</div>`;
   }).join('');
 }
+// typed readouts (teacher review 2026-12-19): |z|, arg z, z̄, z₁ + z₂ … can all be typed; the scene's setter turns the value into parameters
+const readFocus = () => { const a = document.activeElement; return a && a.classList.contains('rv') && $('reads').contains(a); };
+function commitRead(inp) {
+  const row = curSc.read(stage.params)[+inp.dataset.i]; if (!row || !row[3]) return;
+  let P = null; try { P = row[3](inp.value.trim(), stage.params); } catch (e) { P = null; }
+  const ks = P ? Object.keys(P) : [];
+  if (!ks.length || ks.some(k => !isFinite(P[k]) || !curSc.params.find(q => q.k === k))) {
+    inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 900); B.toast(u('rbad')); inp.value = fixDec(tx(row[1])); return; }
+  const out = [];
+  ks.forEach(k => { const q = curSc.params.find(x => x.k === k); let v = P[k];
+    if (v < q.min - 1e-9 || v > q.max + 1e-9) out.push(u('rclamp')(fixDec(tx(q.l)), fmtN(q.min, 2), fmtN(q.max, 2)));
+    v = Math.max(q.min, Math.min(q.max, v)); v = q.step >= 1 ? Math.round(v) : Math.round(v * 1e9) / 1e9; setParam(k, v); });
+  if (out.length) B.toast(out.join(' · '));
+  inp.dataset.v0 = inp.value; renderParams(); inp.blur(); renderReads();
+}
+$('reads').addEventListener('keydown', e => { if (!e.target.classList.contains('rv')) return; if (e.key === 'Enter') { e.preventDefault(); commitRead(e.target); } else if (e.key === 'Escape') { e.target.dataset.cancel = '1'; e.target.blur(); } });
+$('reads').addEventListener('focusin', e => { if (e.target.classList.contains('rv')) { e.target.dataset.v0 = e.target.value; e.target.select(); } });
+$('reads').addEventListener('focusout', e => { const t = e.target; if (!t.classList.contains('rv')) return;
+  if (!t.dataset.cancel && t.value !== t.dataset.v0) { commitRead(t); return; } t.dataset.cancel = ''; setTimeout(() => { if (!readFocus()) renderReads(); }, 0); });
 stage.onTick((ev, k, v) => {
   if (ev === 'param') paramChanged(k);
   if (ev === 'param') { const r = $('params').querySelector(`.prm[data-k="${k}"] input[type=range]`); if (r) { r.value = v; r.style.setProperty('--p', pct(curSc.params.find(x => x.k === k), v) + '%'); const n = r.previousElementSibling.querySelector('.num'); if (n !== document.activeElement) n.value = fmtV(curSc.params.find(x => x.k === k), v); } else if ($('params').querySelector(`.prm[data-k="${k}"] .popts`)) renderParams(); }
@@ -275,8 +304,8 @@ function present(on) {
 $('presB').onclick = () => present();
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('present')) present(false); });
 document.addEventListener('keydown', e => {
-  if (sheetM === 'th' && secs().length && !e.target.closest('input,textarea') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { engage(); goSec(secI + (e.key === 'ArrowRight' ? 1 : -1), true); return; }
-  if (e.target.closest('input,textarea') || $('sheet').style.display === 'block' || $('lesson').style.display === 'block' || $('ai').style.display === 'block') { if (e.key === 'Escape') closeSheet(); return; }
+  if (has('th') && secs().length && !e.target.closest('input,textarea') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { engage(); goSec(secI + (e.key === 'ArrowRight' ? 1 : -1), true); return; }
+  if (e.target.closest('input,textarea') || $('lesson').style.display === 'block' || $('ai').style.display === 'block') return;
   if (e.key === 'ArrowRight') select(cur + 1); else if (e.key === 'ArrowLeft') select(cur - 1);
   else if (e.key === ' ') { e.preventDefault(); engage(); setPlay(stage.play()); } else if (e.key === 'f' || e.key === 'F') present();
   else if (e.key === 'Escape' && document.body.classList.contains('present')) present(false);
@@ -297,6 +326,7 @@ function lockView() {
   $('tBadge').className = 'tbadge' + (LOCK.teacher ? (lk ? ' cl' : ' op') : '');
   $('keyB').classList.toggle('on', LOCK.teacher); $('keyL').textContent = LOCK.teacher ? u('teacherOn') : u('teacher');
   $('nextB').style.display = LOCK.teacher ? '' : 'none';
+  layout();   // a locked topic shows only the drawing (with the lock card)
 }
 async function saveLocks(open) {
   lockSet(open);
@@ -336,24 +366,62 @@ $('nextB').onclick = () => { const t = TOPICS.find(x => isLocked(x.id)); if (!t)
   if (location.protocol.startsWith('http')) try { const r = await fetch('locks.json', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (Array.isArray(d.open)) lockSet(d.open); taughtSet(d.taught); } } catch (e) {}
 })();
 
-// ----- missions -----
+// ----- missions: panes in the center (teacher review 2026-12-19) -----
+// A mission is a toggle. One chosen mission fills the center; two sit side by side (why, theory, drawing, examples, practice, in that order).
+// Choosing a third closes the oldest. Turning every mission off leaves the drawing. 'dz' is the drawing: the scene with its note and dock.
+let SEL = ['dz'];
+const ORD = MS.map(x => x[0]);
+const locked = () => isLocked(TOPICS[cur].id) && !LOCK.teacher;
+const shownM = () => locked() ? ['dz'] : SEL;
+const has = m => shownM().includes(m);
+const pane = m => document.querySelector(`.pane[data-m="${m}"]`), paneB = m => pane(m).querySelector('.pb');
+const mName = m => m === 'ex' ? u('exT')(TOPICS[cur].ex.length) : m === 'dz' ? u('dz') + (curSc && curSc.params.some(q => q.view) ? ' (2D/3D)' : ' (3D)') : u(m);
+(function buildPanes() {   // the four text panes, before the drawing pane that holds #note and #stage
+  const dz = $('dz'); MS.filter(x => x[0] !== 'dz').forEach(([m, c]) => {
+    const p = document.createElement('section'); p.className = 'pane txt'; p.dataset.m = m; p.style.setProperty('--mc', c);
+    p.innerHTML = `<div class="ph"><span class="mi" style="background:${c}">${ICON[m]}</span><h2></h2><button class="spk2"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span></span></button><button class="x2" aria-label="close">×</button></div><div class="pb"></div>`;
+    dz.parentNode.insertBefore(p, dz); });
+})();
 function renderMissions() {
-  $('missions').innerHTML = MS.map(([k, c]) => `<button class="ms" data-m="${k}"><span class="mi" style="background:${c}">${ICON[k]}</span><span><b>${k === 'ex' ? u('exT')(TOPICS[cur].ex.length) : u(k)}</b><small>${u(k + '_d')}</small></span><span class="ch">›</span></button>`).join('');
+  const V = shownM();
+  $('missions').innerHTML = MS.map(([k, c]) => `<button class="ms${V.includes(k) ? ' on' : ''}" data-m="${k}" aria-pressed="${V.includes(k)}" style="--mc:${c}"><span class="mi" style="background:${c}">${ICON[k]}</span><span><b>${mName(k)}</b><small>${u(k + '_d')}</small></span><span class="ch">${V.includes(k) ? '✓' : '+'}</span></button>`).join('');
 }
-$('missions').addEventListener('click', e => { const b = e.target.closest('.ms'); if (b) openSheet(b.dataset.m); });
-function openSheet(m, opt = {}) {
-  if (isLocked(TOPICS[cur].id) && !LOCK.teacher) return;
-  const t = TOPICS[cur], c = MS.find(x => x[0] === m)[1], S = secs(), body = $('shB'), scroll = body.parentNode.scrollTop, again = sheetM === m;
-  if (m !== 'th' && !opt.auto) engage();
-  sheetM = m;
-  $('shI').style.background = c; $('shI').innerHTML = ICON[m]; $('shT').innerHTML = `<small>§ ${t.id} · ${tx(t.t)}</small>${m === 'ex' ? u('exT')(t.ex.length) : u(m)}`;
-  $('shSpk').querySelector('span').textContent = u('listenS'); $('shSpk').classList.remove('on'); $('shSpk').dataset.m = m; window.MQV && MQV.stopSpeak();
+$('missions').addEventListener('click', e => { const b = e.target.closest('.ms'); if (b) toggleM(b.dataset.m); });
+function setSel(list, opt = {}) { SEL = list.length ? list : ['dz']; layout(); list.forEach(m => m !== 'dz' && !opt.keep && renderPane(m, opt)); }
+function toggleM(m) { if (locked()) return; if (SEL.includes(m)) { setSel(SEL.filter(x => x !== m), { keep: true }); return; } showM(m); }
+function showM(m, opt = {}) {   // open a mission pane; opt.replace: the pane it takes the place of (why → theory)
+  if (locked()) return;
+  if (m !== 'th' && m !== 'dz' && !opt.auto) engage();
+  if (!SEL.includes(m)) {
+    let L = SEL.slice();
+    if (opt.replace && L.includes(opt.replace)) L[L.indexOf(opt.replace)] = m;
+    else { L.push(m); if (L.length > 2) { const d = L.shift(); B.toast(u('max2')(mName(d))); } }
+    SEL = L; layout();
+  }
+  if (m !== 'dz') renderPane(m, opt);
+  if (!opt.auto && window.matchMedia && matchMedia('(max-width:980px)').matches) pane(m).scrollIntoView({ block: 'start' });   // phones: the panes stack above the missions
+}
+// show the chosen panes; re-render a text pane that was drawn for another topic or language
+function layout(fresh) {
+  const V = shownM(), key = cur + B.LANG;
+  document.querySelectorAll('.pane').forEach(p => { const on = V.includes(p.dataset.m); p.classList.toggle('on', on); p.style.order = ORD.indexOf(p.dataset.m);
+    if (!on) { const s = p.querySelector('.spk2.on'); if (s && window.MQV) MQV.stopSpeak(); } });
+  document.body.classList.toggle('paneTxt', V.some(m => m !== 'dz')); document.body.classList.toggle('panes2', V.length > 1); document.body.classList.toggle('noDz', !V.includes('dz'));
+  V.forEach(m => { if (m !== 'dz' && (fresh || paneB(m).dataset.key !== key)) renderPane(m); });
+  renderMissions();
+}
+function renderPane(m, opt = {}) {
+  if (locked() || m === 'dz') return;
+  const t = TOPICS[cur], c = MS.find(x => x[0] === m)[1], S = secs(), P = pane(m), body = paneB(m), key = cur + B.LANG, scroll = body.scrollTop, again = body.dataset.key === key;
+  body.dataset.key = key;
+  P.querySelector('h2').innerHTML = `<small>§ ${t.id} · ${B.esc(tx(t.t))}</small>${mName(m)}`;
+  const sp = P.querySelector('.spk2'); sp.querySelector('span').textContent = u('listenS'); sp.dataset.m = m; P.querySelector('.x2').title = u('closeP');
   body.style.setProperty('--tc', c);
   if (m === 'why') {
     body.innerHTML = `<h4 class="wh">💡 ${u('short')}</h4><p class="why" id="w1"></p><h4 class="wh">📜 ${u('hist')}</h4><p class="why" id="w2"></p><h4 class="wh">🌍 ${u('uses')}</h4><ul class="uses">${t.uses.map(() => '<li></li>').join('')}</ul>`
       + `<div class="row" style="margin-top:14px"><button class="b3 p" id="toTh">${u('toTh')}${S.length ? ': ' + S[Math.max(0, secI)].n : ''} ›</button></div>`;
     $('w1').textContent = tx(t.why); $('w2').textContent = tx(t.hist); body.querySelectorAll('.uses li').forEach((li, i) => li.textContent = tx(t.uses[i]));
-    $('toTh').onclick = () => openSheet('th');
+    $('toTh').onclick = () => showM('th', { replace: 'why' });
   }
   if (m === 'th' && S.length) {
     renderSecTheory(body);
@@ -361,7 +429,7 @@ function openSheet(m, opt = {}) {
     body.querySelector('.sp').onclick = () => { engage(); goSec(secI - 1, true); };
     body.querySelector('.sx').onclick = () => { engage(); goSec(secI + 1, true); };
     body.querySelector('.tgb').onclick = () => { const n = S[secI].n; markTaught(n, !isTaught(t.id, n)); };
-    const eo = body.querySelector('.exo'); if (eo) eo.onclick = () => openSheet('ex', { sec: S[secI].n });
+    const eo = body.querySelector('.exo'); if (eo) eo.onclick = () => showM('ex', { sec: S[secI].n, replace: 'dz' });
   } else if (m === 'th') body.innerHTML = (t.plan.length ? `<h4 class="wh">📋 ${u('plan')}</h4><ol class="rj">${t.plan.map(p => `<li><b>${p.n}</b><span>${B.esc(tx(p.t))}</span><small>${u('pgS')(p.pg)}</small></li>`).join('')}</ol><h4 class="wh">📐 ${u('th_d')}</h4>` : '')
     + `<ol class="thl">${t.th.map(r => `<li>${tx(r)}</li>`).join('')}</ol>`;
   if (m === 'ex') {
@@ -380,7 +448,7 @@ function openSheet(m, opt = {}) {
         else if (k === x.s.length) { const d = document.createElement('div'); d.className = 'ea'; d.innerHTML = `${u('ans')}: ${tx(x.a)}`; st.appendChild(d); B.math(d); k++; row.remove(); } };
       card.querySelector('.nx').onclick = () => { engage(); next(); }; card.querySelector('.al').onclick = () => { engage(); while (k <= x.s.length) next(); };
     });
-    const f = body.querySelector('.exf'); if (f) f.onclick = e => { const b = e.target.closest('[data-f]'); if (b) openSheet('ex', { sec: b.dataset.f }); };
+    const f = body.querySelector('.exf'); if (f) f.onclick = e => { const b = e.target.closest('[data-f]'); if (b) renderPane('ex', { sec: b.dataset.f }); };
   }
   if (m === 'pr') {
     const L = t.les.map(id => B.DATA.find(x => B.lid(x) === id)).filter(Boolean), TS = S.length ? taughtSecs() : null;
@@ -393,22 +461,35 @@ function openSheet(m, opt = {}) {
     h += L.length ? `<p class="note">${u('lessons')}</p>` + L.map(x => `<div class="lsn"><b><small>${u('semN')(x.sem)} · ${x.code}</small>${x.title}</b>${[['1', 'p1'], ['2', 'p2'], ['p', 'pa']].map(([p, l]) =>
       `<button class="b3${B.S.done[B.lid(x) + '~' + p] ? ' done' : ''}" data-l="${B.lid(x)}" data-p="${p}">${B.S.done[B.lid(x) + '~' + p] ? '✓ ' : ''}${u(l)}</button>`).join('')}</div>`).join('') : (TS ? '' : `<p class="note">${u('noles')}</p>`);
     body.innerHTML = h + `<div class="row" style="margin-top:14px"><button class="b3 p" id="aiGen">✦ ${u('aigen')}</button></div>`;
-    body.querySelectorAll('.lsn .b3').forEach(b => b.onclick = () => { closeSheet(); B.start(B.DATA.find(x => B.lid(x) === b.dataset.l), b.dataset.p); });
-    $('aiGen').onclick = () => { closeSheet(); if (!TS) { B.openAI(u('aigenq')(tx(t.t))); return; }
+    body.querySelectorAll('.lsn .b3').forEach(b => b.onclick = () => B.start(B.DATA.find(x => B.lid(x) === b.dataset.l), b.dataset.p));
+    $('aiGen').onclick = () => { if (!TS) { B.openAI(u('aigenq')(tx(t.t))); return; }
       const nm = list => list.map(x => `${x.n} ${secTitle(x.n)}`).join('; '); B.openAI(u('aigenS')(tx(t.t), nm(TS.inc), nm(TS.exc))); };
   }
   body.querySelectorAll('.qa .sa').forEach(b => b.onclick = () => { engage(); b.parentNode.classList.add('open'); });
-  $('sheet').style.display = 'block'; document.body.classList.add('sheetOn'); B.math(body); body.parentNode.scrollTop = opt.keep && again && m !== 'th' ? scroll : 0;
+  B.math(body); body.scrollTop = opt.keep !== false && again && m !== 'th' ? scroll : 0;
 }
-function closeSheet() { $('sheet').style.display = 'none'; document.body.classList.remove('sheetOn'); sheetM = null; window.MQV && MQV.stopSpeak(); }
 function sheetText(m) { const t = TOPICS[cur];
   if (m === 'why') return [tx(t.t), tx(t.why), u('hist'), tx(t.hist), u('uses'), t.uses.map(x => tx(x)).join('. ')].join('. ');
   if (m === 'th' && (t.sec || []).length) { const x = t.sec[Math.max(0, secI)]; return [x.n + ' ' + secTitle(x.n), tx(x.goal)].concat(x.body.filter(b => b.k !== 'f' && b.k !== 'e').map(b => tx(b.t))).join('. '); }
   if (m === 'th') return tx(t.t) + '. ' + (t.plan.length ? u('plan') + ': ' + t.plan.map(p => p.n + ' ' + tx(p.t)).join('. ') + '. ' : '') + t.th.map(r => tx(r)).join(' ');
   if (m === 'ex') return t.ex.map((x, i) => `${u('exN')(i + 1)}. ${tx(x.q)}. ${x.s.map(s => tx(s)).join('. ')}. ${u('ans')}: ${tx(x.a)}.`).join(' ');
-  return $('shB').innerText; }
-$('shSpk').onclick = () => { const b = $('shSpk'); if (b.classList.contains('on')) { MQV.stopSpeak(); return; } MQV.speak(sheetText(b.dataset.m), b); };
-$('shX').onclick = closeSheet; $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+  return paneB(m).innerText; }
+$('panes').addEventListener('click', e => {
+  const sp = e.target.closest('.spk2'), x = e.target.closest('.x2');
+  if (sp) { if (sp.classList.contains('on')) { MQV.stopSpeak(); return; } document.querySelectorAll('.pane .spk2.on').forEach(b => b.classList.remove('on')); MQV.speak(sheetText(sp.dataset.m), sp); }
+  if (x) toggleM(x.closest('.pane').dataset.m);
+});
+
+// ----- side panels: the topic list (left) and the missions panel (right) can be hidden on wide screens -----
+function sides(save) {
+  const b = document.body, L = b.classList.contains('noL'), R = b.classList.contains('noR');
+  $('tgL').title = L ? u('showL') : u('hideL'); $('tgL').classList.toggle('off', L); $('tgL').setAttribute('aria-pressed', !L);
+  $('tgR').title = R ? u('showR') : u('hideR'); $('tgR').classList.toggle('off', R); $('tgR').setAttribute('aria-pressed', !R);
+  if (save) try { localStorage.setItem('matqalqon-sides', JSON.stringify({ L, R })); } catch (e) {}
+}
+try { const s = JSON.parse(localStorage.getItem('matqalqon-sides') || 'null'); if (s) { document.body.classList.toggle('noL', !!s.L); document.body.classList.toggle('noR', !!s.R); } } catch (e) {}
+$('tgL').onclick = () => { document.body.classList.toggle('noL'); sides(true); };
+$('tgR').onclick = () => { document.body.classList.toggle('noR'); sides(true); };
 
 // ----- AI -----
 [$('aiBtn2'), $('aiBtn3')].forEach(b => b.onclick = () => B.openAI(''));
@@ -421,7 +502,7 @@ function statics() {
   ['brandSub', 'ov', 'ms', 'hint', 'drag'].forEach(k => { const el = $(k === 'drag' ? 'dragHint' : k === 'ov' ? 'ovL' : k === 'ms' ? 'msL' : k === 'hint' ? 'hintL' : k); if (el) el.textContent = u(k); });
   $('resetL').textContent = u('reset'); $('presL').textContent = document.body.classList.contains('present') ? u('exitp') : u('pres');
   $('seenL').textContent = u('seen'); $('nextL').textContent = u('nextT'); lockView(); $('lsnL').textContent = u('lsn'); $('aiL').textContent = u('ai'); $('menuL').textContent = u('menu');
-  renderMissions(); aiState();
+  renderMissions(); aiState(); sides();
 }
 let lastLang = B.LANG;
 B.onHome = () => { statics(); if (B.LANG !== lastLang) { lastLang = B.LANG; select(cur, true); } else { renderList(); renderHead(); renderParams(); renderReads(); renderLayers(); setPlay(stage.playing); } };
@@ -429,4 +510,4 @@ statics();
 const h = decodeURIComponent((location.hash || '').slice(1)), hi = TOPICS.findIndex(t => t.id === h);
 select(hi >= 0 ? hi : 0, true);
 window.addEventListener('hashchange', () => { const i = TOPICS.findIndex(t => t.id === location.hash.slice(1)); if (i >= 0 && i !== cur) select(i, true); });
-window.MQ3 = { stage, select, get cur() { return cur; }, TOPICS, get taught() { return TG; } };
+window.MQ3 = { stage, select, get cur() { return cur; }, get sc() { return curSc; }, TOPICS, get taught() { return TG; } };

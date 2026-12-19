@@ -1,5 +1,5 @@
 // ===== 32 interactive scenes, one per textbook section =====
-import { COL, fmtN as F, simpson, compileFn } from './kit.js';
+import { COL, fmtN as F, simpson, compileFn, parseC } from './kit.js';
 
 const tr = o => typeof o === 'string' ? o : (o[(window.MQ && window.MQ.lang()) || 'uz'] || o.uz);
 const W = (uz, ru, en) => ({ uz, ru, en });
@@ -33,6 +33,13 @@ function argTxt(a, b) {   // textbook formula (1.2): φ = arctg(b/a), π + arctg
   const core = `${at}(${neg ? '−' : ''}${q})`; return (a > 0 ? (b >= 0 ? core : `2π + ${core}`) : `π + ${core}`) + ` ≈ ${e}`; }
 const cplx = (a, b) => { const A = exactNum(a), Bm = exactNum(Math.abs(b)); if (Math.abs(b) < 1e-9) return A; const bi = (Bm === '1' ? '' : /\//.test(Bm) ? `(${Bm})` : Bm) + 'i';   // (3/2)i, not 3/2i
   return Math.abs(a) < 1e-9 ? (b < 0 ? '−' : '') + bi : A + (b < 0 ? ' − ' : ' + ') + bi; };
+// typed readouts: complex values, real values, angles (a bare number is degrees, as the readouts show angles)
+const cIn = t => parseC(t), rIn = t => { const v = parseC(t); if (Math.abs(v.im) > 1e-9) throw 'real'; return v.re; };
+const ANGX = /\s*\(\s*[-+−]?[\d.,]+\s*°\s*\)\s*$/;
+const angIn = t => { const s = String(t).replace(/^[^=]*=/, '').replace(/≈.*$/, '').replace(ANGX, ''); return rIn(/π|pi|°|rad|arc|[a-z]\(/i.test(s) ? s : s + '°'); };
+const hasI = t => /i/i.test(String(t).replace(/^[^=]*=/, '').replace(/arcsin|sin|pi/gi, ''));
+const cl0 = v => Math.abs(v) < 1e-9 ? 0 : v, pol = (r, g) => ({ a: cl0(r * Math.cos(g)), b: cl0(r * Math.sin(g)) });
+const near = (g, A) => g + 2 * Math.PI * Math.round((A - g) / (2 * Math.PI));   // the branch of an angle nearest to the current one
 // 8 steps, one or more per textbook subsection (content/topics/sections.py 'st'): the left list and the theory sheet set 'st'
 const CX_STEPS = ['1.1.1  z, z̄', '1.1.2  r, φ', '1.1.3  z₁ ± z₂', '1.1.4  z·w', '1.1.4  zⁿ', '1.1.4  ⁿ√z', '1.1.5  eⁱᵠ', '1.1.6  bⁱˣ'];
 SC.complex = {
@@ -184,20 +191,32 @@ SC.complex = {
       if (p.d) { const h = [], N = 90; for (let i = 0; i <= N; i++) { const X = -3 + 6 * i / N; h.push(C(1, X * Math.log(p.bb), X * hz)); } K.retube(this.bHx, h); K.setLine(this.bDrop, [top, E]); }
       const P_ = p.d ? top : E; this.bD.position.copy(P_); this.bl.position.copy(P_).add(V(.2, .2, .2)); this.bl.userData.set(`bⁱˣ = ${F(p.bb, 1)}^(${F(p.x, 2)}i)`); }
   },
-  read(p) { const a = p.a, b = p.b, r2 = a * a + b * b, r = Math.sqrt(r2), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f, R = exactSqrt(r2) || F(r, 3), FI = exactAng(fp);
-    if (p.st === 8) { const A = p.x * Math.log(p.bb); return [['b', F(p.bb, 2), null], ['x', F(p.x, 2), null], ['x·ln b', F(A, 3), null],
-      ['bⁱˣ = cos(x·ln b) + i·sin(x·ln b)', cplx(+Math.cos(A).toFixed(3), +Math.sin(A).toFixed(3)), null], ['|bⁱˣ|', '1', null]]; }
-    const rows = [[p.st === 3 ? 'z₁ = a + bi' : 'z = a + bi', cplx(a, b), null], ['a = Re z', exactNum(a), null], ['b = Im z', exactNum(b), null]];
-    if (p.st === 1) rows.push(['z̄ = a − bi', cplx(a, -b), null], ['−z', cplx(-a, -b), null]);
-    if (p.st === 2) rows.push(['|z| = r = √(a² + b²)', R + (exactSqrt(r2) && !/^\d+$/.test(R) ? ' ≈ ' + F(r, 2) : ''), clamp(r / 5.7, 0, 1)], ['arg z = φ', argTxt(a, b), fp / (2 * Math.PI)], [W('trigonometrik shakl', 'тригонометрическая форма', 'trigonometric form'), `${R}(cos φ + i sin φ)`, null]);
+  // every readout can be typed (teacher review 2026-12-19): the 4th element turns the typed value back into the parameters
+  read(p) { const a = p.a, b = p.b, r2 = a * a + b * b, r = Math.sqrt(r2), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f, R = exactSqrt(r2) || F(r, 3), FI = exactAng(fp), FS = FI.split(' ')[0];
+    const keepR = v => { if (!(v >= 0)) throw 'neg'; return pol(v, r ? f : 0); }, keepF = g => pol(r || 1, g);   // a new modulus keeps the angle, a new angle keeps the modulus
+    const zSet = t => { const z = cIn(t); return { a: z.re, b: z.im }; };
+    if (p.st === 8) { const L = Math.log(p.bb), A = p.x * L, byL = () => { if (Math.abs(L) < 1e-9) throw 'b1'; return L; };
+      return [['b', F(p.bb, 2), null, t => ({ bb: rIn(t) })], ['x', F(p.x, 2), null, t => ({ x: rIn(t) })], ['x·ln b', F(A, 3), null, t => ({ x: rIn(t) / byL() })],
+        ['bⁱˣ = cos(x·ln b) + i·sin(x·ln b)', cplx(+Math.cos(A).toFixed(3), +Math.sin(A).toFixed(3)), null, t => { const w = cIn(t); return { x: near(Math.atan2(w.im, w.re), A) / byL() }; }], ['|bⁱˣ|', '1', null]]; }
+    const rows = [[p.st === 3 ? 'z₁ = a + bi' : 'z = a + bi', cplx(a, b), null, zSet], ['a = Re z', exactNum(a), null, t => ({ a: rIn(t) })], ['b = Im z', exactNum(b), null, t => ({ b: rIn(t) })]];
+    if (p.st === 1) rows.push(['z̄ = a − bi', cplx(a, -b), null, t => { const z = cIn(t); return { a: z.re, b: -z.im }; }], ['−z', cplx(-a, -b), null, t => { const z = cIn(t); return { a: -z.re, b: -z.im }; }]);
+    if (p.st === 2) rows.push(['|z| = r = √(a² + b²)', R + (exactSqrt(r2) && !/^\d+$/.test(R) ? ' ≈ ' + F(r, 2) : ''), clamp(r / 5.7, 0, 1), t => keepR(rIn(t))], ['arg z = φ', argTxt(a, b), fp / (2 * Math.PI), t => keepF(angIn(t))],
+      [W('trigonometrik shakl', 'тригонометрическая форма', 'trigonometric form'), `${R}(cos ${FS} + i sin ${FS})`, null, t => zSet(/π|pi|°|rad/i.test(t) ? t : String(t).replace(/(cos|sin)\s*(-?\d+(?:[.,]\d+)?)(?![\d.,])/g, '$1 $2°'))]);   // cos 60 means 60°
     if (p.st === 3) { const c = p.c, d = p.dd, D2 = (a - c) ** 2 + (b - d) ** 2;
-      rows.push(['z₂ = c + di', cplx(c, d), null], ['z₁ + z₂', cplx(a + c, b + d), null], ['z₁ − z₂', cplx(a - c, b - d), null], ['|z₁ − z₂|', exactSqrt(D2) || F(Math.sqrt(D2), 3), null], ['z₁ · z₂', cplx(+(a * c - b * d).toFixed(4), +(a * d + b * c).toFixed(4)), null]); }
-    if (p.st === 4) { const th = p.t * deg; rows.push(['w = cos θ + i sin θ', cplx(Math.cos(th), Math.sin(th)), null], ['|z·w| = |z|·|w|', R, null], ['arg(z·w) = φ + θ', exactAng(fp + th), null]); }
-    if (p.st === 5) { const n = p.n; rows.push(['|zⁿ| = rⁿ', exactSqrt(Math.pow(r2, n)) || F(Math.pow(r, n), 3), clamp(Math.pow(r, n) / 4.6, 0, 1)], ['arg zⁿ = nφ', exactAng(n * fp), null], ['zⁿ', cplx(Math.pow(r, n) * Math.cos(n * f), Math.pow(r, n) * Math.sin(n * f)), null]); }
+      rows.push(['z₂ = c + di', cplx(c, d), null, t => { const z = cIn(t); return { c: z.re, dd: z.im }; }], ['z₁ + z₂', cplx(a + c, b + d), null, t => { const s = cIn(t); return { c: s.re - a, dd: s.im - b }; }],
+        ['z₁ − z₂', cplx(a - c, b - d), null, t => { const s = cIn(t); return { c: a - s.re, dd: b - s.im }; }],
+        ['|z₁ − z₂|', exactSqrt(D2) || F(Math.sqrt(D2), 3), null, t => { const L = rIn(t), D = Math.sqrt(D2); if (L < 0) throw 'neg'; const ux = D ? (a - c) / D : 1, uy = D ? (b - d) / D : 0; return { c: a - L * ux, dd: b - L * uy }; }],   // z₂ moves along the line through z₁
+        ['z₁ · z₂', cplx(+(a * c - b * d).toFixed(4), +(a * d + b * c).toFixed(4)), null, t => { const q = cIn(t); if (!r2) throw 'z0'; return { c: (q.re * a + q.im * b) / r2, dd: (q.im * a - q.re * b) / r2 }; }]); }   // z₂ = (z₁z₂)/z₁
+    if (p.st === 4) { const th = p.t * deg;
+      rows.push(['w = cos θ + i sin θ', cplx(Math.cos(th), Math.sin(th)), null, t => { const w = hasI(t) ? cIn(t) : null; return { t: (w ? Math.atan2(w.im, w.re) : angIn(t)) / deg }; }], ['|z·w| = |z|·|w|', R, null, t => keepR(rIn(t))],
+        ['arg(z·w) = φ + θ', exactAng(fp + th), null, t => ({ t: (((angIn(t) - fp) / deg + 180) % 360 + 360) % 360 - 180 })]); }
+    if (p.st === 5) { const n = p.n;
+      rows.push(['|zⁿ| = rⁿ', exactSqrt(Math.pow(r2, n)) || F(Math.pow(r, n), 3), clamp(Math.pow(r, n) / 4.6, 0, 1), t => keepR(Math.pow(rIn(t), 1 / n))], ['arg zⁿ = nφ', exactAng(n * fp), null, t => keepF(angIn(t) / n)],
+        ['zⁿ', cplx(Math.pow(r, n) * Math.cos(n * f), Math.pow(r, n) * Math.sin(n * f)), null, t => { const q = cIn(t), g = Math.atan2(q.im, q.re); return pol(Math.pow(Math.hypot(q.re, q.im), 1 / n), (g < 0 ? g + 2 * Math.PI : g) / n); }]); }   // the principal root
     if (p.st === 6) { const n = p.n, Rr = Math.pow(r, 1 / n), Rt = exactSqrt(Math.pow(r2, 1 / n)) || F(Rr, 3);
-      rows.push(['ⁿ√r', Rt, null], ['(φ + 2kπ)/n, k = 0', exactAng(fp / n), null], [W('qadam 2π/n', 'шаг 2π/n', 'step 2π/n'), exactAng(2 * Math.PI / n), null]);
-      for (let k = 0; k < Math.min(n, 3); k++) { const A = (fp + 2 * k * Math.PI) / n; rows.push(['w' + '₀₁₂'[k], cplx(+(Rr * Math.cos(A)).toFixed(3), +(Rr * Math.sin(A)).toFixed(3)), null]); } }
-    if (p.st === 7) rows.push(['eⁱᵠ = cos φ + i sin φ', cplx(Math.cos(fp), Math.sin(fp)), null], ['z = r·eⁱᵠ', `${R}·e^(i·${FI.split(' ')[0]})`, null]);
+      rows.push(['ⁿ√r', Rt, null, t => keepR(Math.pow(rIn(t), n))], ['(φ + 2kπ)/n, k = 0', exactAng(fp / n), null, t => keepF(angIn(t) * n)], [W('qadam 2π/n', 'шаг 2π/n', 'step 2π/n'), exactAng(2 * Math.PI / n), null, t => ({ n: 2 * Math.PI / angIn(t) })]);
+      for (let k = 0; k < Math.min(n, 3); k++) { const A = (fp + 2 * k * Math.PI) / n; rows.push(['w' + '₀₁₂'[k], cplx(+(Rr * Math.cos(A)).toFixed(3), +(Rr * Math.sin(A)).toFixed(3)), null, t => { const q = cIn(t); return pol(Math.pow(Math.hypot(q.re, q.im), n), Math.atan2(q.im, q.re) * n); }]); } }   // z = wₖⁿ
+    if (p.st === 7) rows.push(['eⁱᵠ = cos φ + i sin φ', cplx(Math.cos(fp), Math.sin(fp)), null, t => { const w = hasI(t) ? cIn(t) : null; return keepF(w ? Math.atan2(w.im, w.re) : angIn(t)); }], ['z = r·eⁱᵠ', `${R}·e^(i·${FS})`, null, zSet]);
     return rows; }
 };
 const sup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');

@@ -35,10 +35,13 @@ export function createStage(host) {
   let root = new THREE.Group(); scene.add(root); let tgt = root; let handles = [], layers = [], focusI = null;
   let deco = new THREE.Group(); scene.add(deco);
 
+  let lastAsp = 0;
   function resize() {
     const w = host.clientWidth || 300, h = host.clientHeight || 300;
     renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
     lab.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    // the drawing pane changes shape when missions open beside it or a side panel is hidden: fit the scene again
+    if (host.clientWidth && host.clientHeight) { if (lastAsp && Math.abs(w / h / lastAsp - 1) > .15) resetView(); lastAsp = w / h; }
   }
   new ResizeObserver(resize).observe(host); resize();
 
@@ -358,3 +361,67 @@ export function compileFn(text, v = 'n') {
 export function simpson(f, a, b, n = 400) { if (n % 2) n++; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
 
 export const fixDec = t => (window.MQ && window.MQ.dec && window.MQ.dec() === '.') ? String(t).replace(/(\d),(\d)/g, '$1.$2') : String(t);
+
+// ---------- complex expressions typed into the readouts (1.1, teacher review 2026-12-19) ----------
+// 3+2i · 2,5−i · (3/2)i · 2(cos π/3 + i sin π/3) · √13·e^(i·33,69°) · (1+i)^4 · arctg(2/3) · "z = …" · "π/3 (60°)"
+// Returns { re, im }; throws on anything it cannot read. Decimal comma or dot; ° turns degrees into radians.
+const CF = { sqrt: 1, sin: 1, cos: 1, tan: 1, tg: 1, ctg: 1, cot: 1, exp: 1, ln: 1, log: 1, abs: 1, arg: 1, conj: 1, arctg: 1, arctan: 1, atan: 1, arcsin: 1, arccos: 1 };
+const CN = ['arctan', 'arctg', 'arcsin', 'arccos', 'atan', 'sqrt', 'conj', 'sin', 'cos', 'tan', 'ctg', 'cot', 'exp', 'abs', 'arg', 'rad', 'log', 'ln', 'tg', 'pi', 'π', 'e', 'i', 'j'];
+const cm = (x, y) => [x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]];
+const cdv = (x, y) => { const d = y[0] * y[0] + y[1] * y[1]; if (!d) throw 'div0'; return [(x[0] * y[0] + x[1] * y[1]) / d, (x[1] * y[0] - x[0] * y[1]) / d]; };
+const cexp = z => [Math.exp(z[0]) * Math.cos(z[1]), Math.exp(z[0]) * Math.sin(z[1])];
+const clog = z => { if (!z[0] && !z[1]) throw 'log0'; return [Math.log(Math.hypot(z[0], z[1])), Math.atan2(z[1], z[0])]; };
+function cpow(z, w) {
+  if (!w[1] && Number.isInteger(w[0]) && Math.abs(w[0]) <= 64) { let r = [1, 0]; for (let k = 0; k < Math.abs(w[0]); k++) r = cm(r, z); return w[0] < 0 ? cdv([1, 0], r) : r; }
+  if (!z[0] && !z[1]) { if (w[0] > 0) return [0, 0]; throw 'pow0'; }
+  return cexp(cm(w, clog(z))); }
+const creal = z => { if (Math.abs(z[1]) > 1e-9) throw 'real'; return z[0]; };
+function cfun(f, z) {
+  const ch = Math.cosh(z[1]), sh = Math.sinh(z[1]);
+  if (f === 'sqrt') return cpow(z, [.5, 0]); if (f === 'exp') return cexp(z); if (f === 'ln' || f === 'log') return clog(z);
+  if (f === 'sin') return [Math.sin(z[0]) * ch, Math.cos(z[0]) * sh]; if (f === 'cos') return [Math.cos(z[0]) * ch, -Math.sin(z[0]) * sh];
+  if (f === 'tan' || f === 'tg') return cdv(cfun('sin', z), cfun('cos', z)); if (f === 'ctg' || f === 'cot') return cdv(cfun('cos', z), cfun('sin', z));
+  if (f === 'abs') return [Math.hypot(z[0], z[1]), 0]; if (f === 'arg') return [Math.atan2(z[1], z[0]), 0]; if (f === 'conj') return [z[0], -z[1]];
+  if (f === 'arctg' || f === 'arctan' || f === 'atan') return [Math.atan(creal(z)), 0];
+  if (f === 'arcsin') return [Math.asin(creal(z)), 0]; if (f === 'arccos') return [Math.acos(creal(z)), 0];
+  throw 'fn'; }
+export function parseC(text) {
+  const s = String(text).replace(/^[^=]*=/, '').replace(/≈.*$/, '').replace(/\s*\(\s*[-+−]?[\d.,]+\s*°\s*\)\s*$/, '')
+    .replace(/[−–]/g, '-').replace(/[·×⋅∙]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').trim();
+  const T = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i], rest = s.slice(i);
+    if (/\s/.test(c)) { i++; continue; }
+    let m = /^(\d+(?:[.,]\d+)?|[.,]\d+)/.exec(rest);
+    if (m) { T.push({ t: 'n', v: parseFloat(m[0].replace(',', '.')) }); i += m[0].length; continue; }
+    m = /^[a-zA-Zπ]+/.exec(rest);
+    if (m) { let w = m[0]; i += w.length;
+      while (w) { const k = CN.find(x => w.toLowerCase().startsWith(x)); if (!k) throw 'name'; w = w.slice(k.length);
+        T.push(CF[k] ? { t: 'f', v: k } : k === 'rad' ? { t: 'rad' } : { t: 'n', v: k === 'pi' || k === 'π' ? [Math.PI, 0] : k === 'e' ? [Math.E, 0] : [0, 1] }); }
+      continue; }
+    if (c === '√') T.push({ t: 'f', v: 'sqrt', atom: true }); else if (c === '°') T.push({ t: 'deg' });
+    else if ('+-*/^()'.includes(c)) T.push({ t: c }); else throw 'char';
+    i++;
+  }
+  let p = 0; const pk = () => T[p] || {}, eat = t => { if (pk().t !== t) throw 'syntax'; p++; };
+  const starts = x => x.t === 'n' || x.t === 'f' || x.t === '(';
+  const num = v => Array.isArray(v) ? v : [v, 0];
+  function expr() { let v = term(); while (pk().t === '+' || pk().t === '-') { const o = T[p++].t, w = term(); v = o === '+' ? [v[0] + w[0], v[1] + w[1]] : [v[0] - w[0], v[1] - w[1]]; } return v; }
+  function term(inFn) { let v = unary();
+    for (;;) { const t = pk();
+      if (t.t === '*' || t.t === '/') { p++; const w = unary(); v = t.t === '*' ? cm(v, w) : cdv(v, w); }
+      else if (starts(t) && !(inFn && t.t === 'f')) v = cm(v, unary());   // implicit product: 2i, 3(1+i), √13(cos …)
+      else return v; } }
+  function unary() { if (pk().t === '-') { p++; const v = unary(); return [-v[0] || 0, -v[1] || 0]; } if (pk().t === '+') { p++; return unary(); } return power(); }
+  function power() { const v = post(); if (pk().t === '^') { p++; return cpow(v, unary()); } return v; }
+  function post() { let v = prim(); for (;;) { if (pk().t === 'deg') { p++; v = [v[0] * Math.PI / 180, v[1] * Math.PI / 180]; } else if (pk().t === 'rad') p++; else return v; } }
+  function prim() { const t = T[p++] || {};
+    if (t.t === 'n') return num(t.v);
+    if (t.t === '(') { const v = expr(); eat(')'); return v; }
+    if (t.t === 'f') { const a = t.atom || pk().t === '(' ? post() : term(true); return cfun(t.v, a); }   // cos π/3 = cos(π/3); √13(…) = √13·(…)
+    throw 'syntax'; }
+  if (!T.length) throw 'empty';
+  const v = expr(); if (p < T.length) throw 'syntax';
+  if (!isFinite(v[0]) || !isFinite(v[1])) throw 'nan';
+  return { re: Math.abs(v[0]) < 1e-12 ? 0 : v[0], im: Math.abs(v[1]) < 1e-12 ? 0 : v[1] };
+}
