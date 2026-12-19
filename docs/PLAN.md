@@ -2,7 +2,7 @@
 
 The single place for "where are we and what's next". Update it in the same pull request as the work it describes.
 
-Last updated: 2026-12-18 (Priority 4 started: the teacher's review of the live site).
+Last updated: 2026-12-19 (Priority 4: step notes in 1.1, typed sequences in 2.1).
 
 ## How we work (the owner's rules)
 
@@ -86,10 +86,12 @@ Step 2: topic 1.1 as the model for all topics (this PR too)
 - [x] 2D first (flat, with integer grid and ticks, like the textbook figure), then a 3D button; the camera moves with it (#7).
 - [x] One step at a time along the plan: 1.1.1 z on the plane (a, b, z̄) → 1.1.2 r and φ → 1.1.4 z·w turns z by θ → 1.1.4 zⁿ (Muavr) → 1.1.5 e^{iφ} (the helix in 3D) (#5).
 - [x] Textbook example 1.1.4 (z = √3 − i = 2(cos 11π/6 + i sin 11π/6)) in "5 examples", with a SymPy check.
-- [ ] Theory per step: each step's own text from the textbook beside the drawing (#5). Typing the modulus and argument directly (#6).
+- [x] Theory per step: each 1.1 step shows the textbook's explanation and page above the drawing (#5). (PR #7)
+- [ ] Typing the modulus and argument directly (#6).
 
 Step 3: the same for the other topics, then
-- [ ] Type your own sequence in 2.1, and your own function wherever a scene has a fixed one (#8).
+- [x] Type your own sequence in 2.1 (`aₙ = …` box with 7 presets). The limit is found numerically (a(10⁵), a(10⁶), a(10⁶+1) agree), so N(ε) and the ε band follow; a sequence without a limit says so. (PR #7)
+- [ ] Your own function wherever another scene has a fixed one (#8).
 - [ ] "Why do we need it?" rewritten short and mathematical, without unverified claims (#10).
 - [ ] Practice by subsection at textbook level, with points (#11); this joins the problem generator below.
 - [ ] A short bonus animation of a real use at the end of each topic (#12).

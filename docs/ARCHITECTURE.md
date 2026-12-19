@@ -55,6 +55,8 @@ settings/config.js, settings/locks.json ─────────────�
 - **Scene contract (`app/scenes.js`):**
   ```js
   SC.key = {
+    formula?: {v, l, presets[]}, setFormula?(f, text),   // a typed formula box above the sliders (2.1 aₙ = …); kit.js compileFn checks it
+    note?(P) -> {t, d, pg},                             // the textbook's words for the current step, shown above the drawing
     params: [{k, l, min, max, step, v, opts?, show?(P), view?}],   // view: changing it re-aims the camera (2D/3D)
     play: {k, from?, to?, dur, ease?: 'exp'} | null,   // null → Play rotates the camera
     cam: [x,y,z] | P => [x,y,z], tgt: same, zoom?,     // camera direction (may depend on the params, e.g. 2D top view); distance is auto-fitted
