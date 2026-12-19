@@ -31,7 +31,8 @@ function relabel() { accChip(); gate(); }
 const SBDB = { doc: p => ({ set: async d => {
   if (p === 'config/teacher') { if (!isStaff()) throw new Error('not staff'); return; }
   if (p === 'config/locks') {
-    const { data, error } = await ACC.sb.from('site_config').update({ open: d.open }).eq('id', 1).select('id');
+    const row = { open: d.open }; if (ACC.cfg && Array.isArray(ACC.cfg.taught) && Array.isArray(d.taught)) row.taught = d.taught;   // the taught column exists once supabase/schema.sql has been run again
+    const { data, error } = await ACC.sb.from('site_config').update(row).eq('id', 1).select('id');
     if (error || !data || !data.length) throw error || new Error('not saved'); return; }
   throw new Error('unknown doc ' + p);
 } }) };
@@ -57,9 +58,9 @@ async function accountLocks() {
   try {
     const { createClient } = await import('@supabase/supabase-js');
     ACC.sb = createClient(c.supabaseUrl, c.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
-    const { data: cfg, error } = await ACC.sb.from('site_config').select('open,require_login').eq('id', 1).single();
+    const { data: cfg, error } = await ACC.sb.from('site_config').select('*').eq('id', 1).single();   // open, require_login and (newer schema) taught
     if (error || !cfg) return false;
-    ACC.cfg = cfg; LOCK.db = SBDB; lockSet(cfg.open || []);
+    ACC.cfg = cfg; LOCK.db = SBDB; lockSet(cfg.open || []); taughtSet(cfg.taught);
     const { data: { session } } = await ACC.sb.auth.getSession();
     ACC.user = session ? session.user : null;
     if (ACC.user) {
@@ -74,7 +75,7 @@ async function accountLocks() {
     $('keyB').onclick = () => { if (!LOCK.teacher && !ACC.user) { location.href = 'login.html?next=teacher'; return; } return orig(); };
     ACC.sb.channel('site_config').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'site_config' }, p => {
       const d = p.new || {}; ACC.cfg = Object.assign({}, ACC.cfg, d);
-      if (Array.isArray(d.open) && !LOCK.saving && !LOCK.pending) lockSet(d.open);
+      if (Array.isArray(d.open) && !LOCK.saving && !LOCK.pending) { lockSet(d.open); taughtSet(d.taught); }
       gate();
     }).subscribe();
     document.querySelector('.lang').addEventListener('click', () => setTimeout(relabel, 0));
