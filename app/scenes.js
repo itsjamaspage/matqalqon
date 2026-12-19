@@ -31,17 +31,24 @@ function argTxt(a, b) {   // textbook formula (1.2): φ = arctg(b/a), π + arctg
   const q = exactNum(Math.abs(b / a)), at = (window.MQ && window.MQ.lang()) === 'en' ? 'arctan' : 'arctg';
   if (/[√.,]/.test(q) || q.length > 6) return e; const neg = (a < 0) !== (b < 0) && Math.abs(b) > 1e-9;
   const core = `${at}(${neg ? '−' : ''}${q})`; return (a > 0 ? (b >= 0 ? core : `2π + ${core}`) : `π + ${core}`) + ` ≈ ${e}`; }
-const cplx = (a, b) => { const A = exactNum(a), Bm = exactNum(Math.abs(b)); if (Math.abs(b) < 1e-9) return A; const bi = (Bm === '1' ? '' : Bm) + 'i';
+const cplx = (a, b) => { const A = exactNum(a), Bm = exactNum(Math.abs(b)); if (Math.abs(b) < 1e-9) return A; const bi = (Bm === '1' ? '' : /\//.test(Bm) ? `(${Bm})` : Bm) + 'i';   // (3/2)i, not 3/2i
   return Math.abs(a) < 1e-9 ? (b < 0 ? '−' : '') + bi : A + (b < 0 ? ' − ' : ' + ') + bi; };
+// 8 steps, one or more per textbook subsection (content/topics/sections.py 'st'): the left list and the theory sheet set 'st'
+const CX_STEPS = ['1.1.1  z, z̄', '1.1.2  r, φ', '1.1.3  z₁ ± z₂', '1.1.4  z·w', '1.1.4  zⁿ', '1.1.4  ⁿ√z', '1.1.5  eⁱᵠ', '1.1.6  bⁱˣ'];
 SC.complex = {
   cam: p => p.d ? [5.5, 6.5, 7.5] : [0, 14, 0.02], tgt: [0, 0, 0],
-  params: [{ k: 'st', l: W("Qadam (reja)", 'Шаг (план)', 'Step (plan)'), min: 1, max: 5, step: 1, v: 1, opts: ['1.1.1  z', '1.1.2  r, φ', '1.1.4  z·w', '1.1.4  zⁿ', '1.1.5  e^{iφ}'] },
+  params: [{ k: 'st', l: W("Qadam (reja)", 'Шаг (план)', 'Step (plan)'), min: 1, max: 8, step: 1, v: 1, opts: CX_STEPS },
            { k: 'd', l: W("Ko'rinish", 'Вид', 'View'), min: 0, max: 1, step: 1, v: 0, opts: ['2D', '3D'], view: true },
-           { k: 'a', l: 'a = Re z', min: -4, max: 4, step: .1, v: 3 },
-           { k: 'b', l: 'b = Im z', min: -4, max: 4, step: .1, v: 2 },
-           { k: 't', l: W('w ning burchagi θ, °', 'угол w: θ, °', 'angle of w: θ, °'), min: -180, max: 180, step: 1, v: 90, show: p => p.st === 3 },
-           { k: 'n', l: 'n (zⁿ)', min: 1, max: 8, step: 1, v: 3, show: p => p.st === 4 }],
-  play: { k: 't', from: -180, to: 180, dur: 10 },
+           { k: 'a', l: 'a = Re z', min: -4, max: 4, step: .1, v: 3, show: p => p.st !== 8 },
+           { k: 'b', l: 'b = Im z', min: -4, max: 4, step: .1, v: 2, show: p => p.st !== 8 },
+           { k: 'c', l: 'c = Re z₂', min: -4, max: 4, step: .1, v: -1, show: p => p.st === 3 },
+           { k: 'dd', l: 'd = Im z₂', min: -4, max: 4, step: .1, v: 2, show: p => p.st === 3 },
+           { k: 't', l: W('w ning burchagi θ, °', 'угол w: θ, °', 'angle of w: θ, °'), min: -180, max: 180, step: 1, v: 90, show: p => p.st === 4 },
+           { k: 'n', l: 'n', min: 1, max: 8, step: 1, v: 3, show: p => p.st === 5 || p.st === 6 },
+           { k: 'bb', l: W('asos b', 'основание b', 'base b'), min: .2, max: 5, step: .1, v: 2, show: p => p.st === 8 },
+           { k: 'x', l: W('daraja x (bⁱˣ)', 'показатель x (bⁱˣ)', 'exponent x (bⁱˣ)'), min: -3, max: 3, step: .05, v: 1, show: p => p.st === 8 }],
+  // what the play button animates depends on the step; with no k the stage spins
+  get play() { return this._st === 4 ? { k: 't', from: -180, to: 180, dur: 10 } : this._st === 8 ? { k: 'x', from: -3, to: 3, dur: 9 } : this._st === 5 || this._st === 6 ? { k: 'n', from: 1, to: 8, dur: 8 } : {}; },
   // the textbook's explanation of each step, shown above the drawing (teacher review #5); keys = step
   notes: {
     1: { pg: 7, t: W("1.1.1 Kompleks sonning geometrik shakli", "1.1.1 Геометрическое изображение", "1.1.1 The geometric form"),
@@ -52,18 +59,30 @@ SC.complex = {
          d: W("Modul $r=|z|=\\sqrt{a^2+b^2}$ — nuqtadan koordinata boshigacha masofa. Argument $\\varphi$ — $Ox$ dan vektorgacha burchak, $0\\le\\varphi<2\\pi$. $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$, demak $z=r(\\cos\\varphi+i\\sin\\varphi)$.",
               "Модуль $r=|z|=\\sqrt{a^2+b^2}$ — расстояние от точки до начала координат. Аргумент $\\varphi$ — угол от $Ox$ до вектора, $0\\le\\varphi<2\\pi$. $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$, значит $z=r(\\cos\\varphi+i\\sin\\varphi)$.",
               "The modulus $r=|z|=\\sqrt{a^2+b^2}$ is the distance from the point to the origin. The argument $\\varphi$ is the angle from $Ox$ to the vector, $0\\le\\varphi<2\\pi$. $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$, so $z=r(\\cos\\varphi+i\\sin\\varphi)$.") },
-    3: { pg: 13, t: W("1.1.4 Ko'paytirish — burish", "1.1.4 Умножение — поворот", "1.1.4 Multiplying is turning"),
+    3: { pg: 11, t: W("1.1.3 Qo'shish va ayirish", "1.1.3 Сложение и вычитание", "1.1.3 Adding and subtracting"),
+         d: W("$z_1+z_2=(a+c)+(b+d)i$ — vektorlar parallelogramm qoidasi bilan qo'shiladi. $z_1-z_2$ vektori $z_2$ dan $z_1$ ga boradi, uning uzunligi $|z_1-z_2|$ — ikki nuqta orasidagi masofa. Ikkala nuqtani suring.",
+              "$z_1+z_2=(a+c)+(b+d)i$ — векторы складываются по правилу параллелограмма. Вектор $z_1-z_2$ идёт от $z_2$ к $z_1$, его длина $|z_1-z_2|$ — расстояние между точками. Потяните обе точки.",
+              "$z_1+z_2=(a+c)+(b+d)i$: the vectors add by the parallelogram rule. The vector $z_1-z_2$ goes from $z_2$ to $z_1$; its length $|z_1-z_2|$ is the distance between the points. Drag both points.") },
+    4: { pg: 13, t: W("1.1.4 Ko'paytirish — burish", "1.1.4 Умножение — поворот", "1.1.4 Multiplying is turning"),
          d: W("Trigonometrik shaklda ko'paytirishda modullar ko'paytiriladi, argumentlar qo'shiladi: $z_1z_2=r_1r_2\\big(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2)\\big)$. $|w|=1$ bo'lsa, $z\\cdot w$ — $z$ ni $\\theta$ burchakka burish.",
               "При умножении в тригонометрической форме модули перемножаются, аргументы складываются: $z_1z_2=r_1r_2\\big(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2)\\big)$. Если $|w|=1$, то $z\\cdot w$ — поворот $z$ на угол $\\theta$.",
               "In trigonometric form, moduli multiply and arguments add: $z_1z_2=r_1r_2\\big(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2)\\big)$. If $|w|=1$, then $z\\cdot w$ turns $z$ by the angle $\\theta$.") },
-    4: { pg: 13, t: W("1.1.4 Darajaga ko'tarish (Muavr)", "1.1.4 Возведение в степень (Муавр)", "1.1.4 Powers (De Moivre)"),
+    5: { pg: 14, t: W("1.1.4 Darajaga ko'tarish (Muavr)", "1.1.4 Возведение в степень (Муавр)", "1.1.4 Powers (De Moivre)"),
          d: W("Muavr formulasi: $z^n=r^n(\\cos n\\varphi+i\\sin n\\varphi)$ — modul $r^n$ ga, argument $n\\varphi$ ga teng. $r>1$ bo'lsa nuqtalar koordinata boshidan uzoqlashadi, $r<1$ bo'lsa yaqinlashadi, $r=1$ bo'lsa aylanada qoladi.",
               "Формула Муавра: $z^n=r^n(\\cos n\\varphi+i\\sin n\\varphi)$ — модуль $r^n$, аргумент $n\\varphi$. При $r>1$ точки удаляются от начала координат, при $r<1$ приближаются, при $r=1$ остаются на окружности.",
               "De Moivre's formula: $z^n=r^n(\\cos n\\varphi+i\\sin n\\varphi)$: the modulus is $r^n$, the argument $n\\varphi$. For $r>1$ the points move away from the origin, for $r<1$ they move in, for $r=1$ they stay on the circle.") },
-    5: { pg: 16, t: W("1.1.5 Ko'rsatkichli shakl. Eyler formulasi", "1.1.5 Показательная форма. Формула Эйлера", "1.1.5 Exponential form. Euler's formula"),
+    6: { pg: 15, t: W("1.1.4 Ildiz chiqarish", "1.1.4 Извлечение корня", "1.1.4 Roots"),
+         d: W("$\\sqrt[n]{z}=\\sqrt[n]{r}\\left(\\cos\\frac{\\varphi+2k\\pi}{n}+i\\sin\\frac{\\varphi+2k\\pi}{n}\\right)$, $k=0,\\dots,n-1$: aniq $n$ ta ildiz, ular radiusi $\\sqrt[n]{r}$ bo'lgan aylanada muntazam $n$-burchak uchlarida yotadi.",
+              "$\\sqrt[n]{z}=\\sqrt[n]{r}\\left(\\cos\\frac{\\varphi+2k\\pi}{n}+i\\sin\\frac{\\varphi+2k\\pi}{n}\\right)$, $k=0,\\dots,n-1$: ровно $n$ корней, они лежат в вершинах правильного $n$-угольника на окружности радиуса $\\sqrt[n]{r}$.",
+              "$\\sqrt[n]{z}=\\sqrt[n]{r}\\left(\\cos\\frac{\\varphi+2k\\pi}{n}+i\\sin\\frac{\\varphi+2k\\pi}{n}\\right)$, $k=0,\\dots,n-1$: exactly $n$ roots, at the vertices of a regular $n$-gon on the circle of radius $\\sqrt[n]{r}$.") },
+    7: { pg: 16, t: W("1.1.5 Ko'rsatkichli shakl. Eyler formulasi", "1.1.5 Показательная форма. Формула Эйлера", "1.1.5 Exponential form. Euler's formula"),
          d: W("Eyler formulasi: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$, shuning uchun $z=re^{i\\varphi}$ — ko'rsatkichli shakl. 3D ko'rinishda balandlik $\\varphi$ ga teng: $\\varphi$ o'sganda nuqta birlik aylana ustida spiral bo'ylab ko'tariladi.",
               "Формула Эйлера: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$, поэтому $z=re^{i\\varphi}$ — показательная форма. В 3D высота равна $\\varphi$: при росте $\\varphi$ точка поднимается по спирали над единичной окружностью.",
               "Euler's formula: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$, so $z=re^{i\\varphi}$ is the exponential form. In 3D the height is $\\varphi$: as $\\varphi$ grows, the point climbs a helix above the unit circle.") },
+    8: { pg: 17, t: W("1.1.6 Haqiqiy sonning kompleks darajasi", "1.1.6 Действительное число в комплексной степени", "1.1.6 A real number to a complex power"),
+         d: W("$b^{ix}=e^{ix\\ln b}=\\cos(x\\ln b)+i\\sin(x\\ln b)$: nuqta birlik aylanada, burchagi $x\\ln b$. $b>1$ da $x$ o'sganda soat miliga teskari, $b<1$ da soat mili bo'yicha aylanadi; $b=1$ da joyida turadi. Ijro tugmasini bosing.",
+              "$b^{ix}=e^{ix\\ln b}=\\cos(x\\ln b)+i\\sin(x\\ln b)$: точка на единичной окружности с углом $x\\ln b$. При $b>1$ с ростом $x$ она идёт против часовой стрелки, при $b<1$ — по часовой, при $b=1$ стоит на месте. Нажмите «Пуск».",
+              "$b^{ix}=e^{ix\\ln b}=\\cos(x\\ln b)+i\\sin(x\\ln b)$: a point on the unit circle at the angle $x\\ln b$. For $b>1$ it turns anticlockwise as $x$ grows, for $b<1$ clockwise, and for $b=1$ it stays put. Press Play.") },
   },
   note(p) { return this.notes[p.st]; },
   init(K) {
@@ -78,66 +97,107 @@ SC.complex = {
     // 1.1.1 projections a, b and the conjugate
     this.pa = K.line(null, COL.pur, true); this.pb = K.line(null, COL.pur, true); this.la = K.label('a', 'pt pur'); this.lb = K.label('b', 'pt pur');
     this.cD = K.sphere(.07, COL.grey); this.cA = K.line(null, COL.grey, true); this.cl = K.label('z̄', 'pt');
+    this.oD = K.sphere(.07, COL.grey); this.oA = K.line(null, COL.grey, true); this.ol = K.label('−z', 'pt');
     // 1.1.2 modulus circle and angle arc
     this.circ = K.line(null, COL.grey, true); this.arc = K.tube(null, COL.org, .022); this.lphi = K.label('φ', 'pt org'); this.lr = K.label('r', 'pt pur');
+    // 1.1.3 a second number z₂, the sum (parallelogram) and the difference
+    this.w2A = K.arrow(COL.teal, .03); this.w2D = K.sphere(.09, COL.teal); this.w2l = K.label('z₂', 'pt teal');
+    this.sA = K.arrow(COL.org, .035); this.sD = K.sphere(.08, COL.org); this.sl = K.label('z₁+z₂', 'pt org');
+    this.pg1 = K.line(null, COL.grey, true); this.pg2 = K.line(null, COL.grey, true);
+    this.dfA = K.arrow(COL.pink, .025); this.dfl = K.label('', 'pt');
     // 1.1.4 multiplication: w on the unit circle, z·w
     this.unit = K.line(null, COL.teal, true); this.wA = K.arrow(COL.teal, .028); this.wl = K.label('w', 'pt teal');
     this.zwA = K.arrow(COL.org, .035); this.zwD = K.sphere(.08, COL.org); this.zwl = K.label('z·w', 'pt org'); this.arcT = K.tube(null, COL.teal, .02);
     // 1.1.4 powers
     this.spiral = K.tube(null, COL.org, .025); this.pw = []; for (let i = 0; i < 8; i++) { this.pw.push(K.sphere(.07, COL.org)); } this.pl = K.label('zⁿ', 'pt org'); this.far = K.label('', 'cap org');
+    // 1.1.4 roots: n points on a circle, a regular n-gon
+    this.rcirc = K.line(null, COL.grey, true); this.rpoly = K.line(null, COL.org); this.rt = []; this.rtl = [];
+    for (let i = 0; i < 8; i++) { this.rt.push(K.sphere(.075, COL.org)); this.rtl.push(K.label('', 'pt org')); }
     // 1.1.5 Euler: e^{iφ} on the unit circle; in 3D it climbs a helix (height = φ)
-    this.helix = K.tube(null, COL.teal, .03); this.hd = K.sphere(.08, COL.teal); this.drop = K.line(null, COL.teal, true); this.hl = K.label('e^{iφ}', 'pt teal');
+    this.helix = K.tube(null, COL.teal, .03); this.hd = K.sphere(.08, COL.teal); this.drop = K.line(null, COL.teal, true); this.hl = K.label('eⁱᵠ', 'pt teal');
     this.cosL = K.line(null, COL.teal, true); this.sinL = K.line(null, COL.teal, true);
+    // 1.1.6 b^{ix} on the unit circle, angle x·ln b
+    this.bA = K.arrow(COL.org, .03); this.bD = K.sphere(.09, COL.org); this.bl = K.label('', 'pt org'); this.bArc = K.tube(null, COL.org, .02); this.bHx = K.tube(null, COL.org, .028); this.bDrop = K.line(null, COL.org, true);
   },
   update(K, p) {
-    const { V } = K, u = this.u, st = p.st, a = p.a, b = p.b, r = Math.hypot(a, b), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f;
+    const { V } = K, u = this.u, st = this._st = p.st, a = p.a, b = p.b, r = Math.hypot(a, b), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f;
     const Z = V(a * u, b * u, 0), O = V(0, 0, 0), C = (R, A, h = 0) => V(R * u * Math.cos(A), R * u * Math.sin(A), h);
     const ring = (R, n = 120) => { const c = []; for (let i = 0; i <= n; i++) c.push(C(R, i / n * 2 * Math.PI)); return c; };
     const arcPts = (R, a0, a1, n = 48) => { const c = []; for (let i = 0; i <= n; i++) c.push(C(R, a0 + (a1 - a0) * i / n)); return c; };
     const vis = (on, ...o) => o.forEach(x => x.visible = on);
     this.zA.userData.set(O, Z); this.zDot.position.copy(Z); this.zl.position.copy(Z).add(V(.18, .18, .15));
-    this.zl.userData.set('z = ' + cplx(a, b));
-    vis(!!p.d, this.zAx, this.zAxL);
+    vis(st !== 8, this.zA, this.zDot, this.zl);   // after set(): an arrow's set() makes it visible again
+    this.zl.userData.set((st === 3 ? 'z₁ = ' : 'z = ') + cplx(a, b));
+    vis(!!p.d, this.zAx, this.zAxL); this.zAxL.userData.set(st === 8 ? 'x' : 'φ');
     // step 1
-    vis(st === 1, this.pa, this.pb, this.la, this.lb, this.cD, this.cA, this.cl);
+    vis(st === 1, this.pa, this.pb, this.la, this.lb, this.cD, this.cA, this.cl, this.oD, this.oA, this.ol);
     if (st === 1) { K.setLine(this.pa, [Z, V(a * u, 0, 0)]); K.setLine(this.pb, [Z, V(0, b * u, 0)]);
       this.la.position.copy(V(a * u, b >= 0 ? -.42 : .42, 0)); this.la.userData.set('a = ' + exactNum(a)); this.lb.position.copy(V(a >= 0 ? -.55 : .55, b * u, 0)); this.lb.userData.set('b = ' + exactNum(b));
-      const Zc = V(a * u, -b * u, 0); this.cD.position.copy(Zc); K.setLine(this.cA, [O, Zc]); this.cl.position.copy(Zc).add(V(.18, -.18, .15)); this.cl.userData.set('z̄ = ' + cplx(a, -b)); }
+      const Zc = V(a * u, -b * u, 0); this.cD.position.copy(Zc); K.setLine(this.cA, [O, Zc]); this.cl.position.copy(Zc).add(V(.18, -.18, .15)); this.cl.userData.set('z̄ = ' + cplx(a, -b));
+      const Zo = V(-a * u, -b * u, 0); this.oD.position.copy(Zo); K.setLine(this.oA, [O, Zo]); this.ol.position.copy(Zo).add(V(-.2, -.2, .15)); this.ol.userData.set('−z = ' + cplx(-a, -b)); }
     // step 2
     vis(st === 2, this.circ, this.arc, this.lphi, this.lr);
     if (st === 2) { K.setLine(this.circ, ring(r)); const ra = Math.min(.9, r * .45);
       K.retube(this.arc, fp > .01 ? arcPts(ra, 0, fp) : null); this.lphi.position.copy(C(ra + .55, fp / 2)); this.lphi.userData.set('φ = ' + argTxt(a, b));
       this.lr.position.copy(V(a * u / 2, b * u / 2, 0).add(V(-.2 * Math.sin(f), .2 * Math.cos(f), .15))); this.lr.userData.set('r = ' + (exactSqrt(a * a + b * b) || F(r, 3))); }
-    // step 3: multiply by w = cos θ + i sin θ (|w| = 1): z turns by θ
-    const th = p.t * deg; vis(st === 3, this.unit, this.wA, this.wl, this.zwA, this.zwD, this.zwl, this.arcT);
-    if (st === 3) { K.setLine(this.unit, ring(1)); const W_ = C(1, th), ZW = C(r, f + th);
+    // step 3: z₂ = c + di, z₁ + z₂ (parallelogram), z₁ − z₂ drawn from z₂ to z₁
+    vis(st === 3, this.w2A, this.w2D, this.w2l, this.sA, this.sD, this.sl, this.pg1, this.pg2, this.dfA, this.dfl);
+    if (st === 3) { const c = p.c, d = p.dd, W2 = V(c * u, d * u, 0), S_ = V((a + c) * u, (b + d) * u, 0);
+      this.w2A.userData.set(O, W2); this.w2D.position.copy(W2); this.w2l.position.copy(W2).add(V(.18, .18, .15)); this.w2l.userData.set('z₂ = ' + cplx(c, d));
+      this.sA.userData.set(O, S_); this.sD.position.copy(S_); this.sl.position.copy(S_).add(V(.2, .2, .15)); this.sl.userData.set('z₁+z₂ = ' + cplx(a + c, b + d));
+      K.setLine(this.pg1, [Z, S_]); K.setLine(this.pg2, [W2, S_]);
+      const far = Math.hypot(a - c, b - d) > .05; this.dfA.visible = this.dfl.visible = far;
+      if (far) { this.dfA.userData.set(W2, Z); this.dfl.position.copy(W2.clone().add(Z).multiplyScalar(.5)).add(V(.15, -.25, .15));
+        this.dfl.userData.set('|z₁−z₂| = ' + (exactSqrt((a - c) ** 2 + (b - d) ** 2) || F(Math.hypot(a - c, b - d), 3))); } }
+    // step 4: multiply by w = cos θ + i sin θ (|w| = 1): z turns by θ
+    const th = p.t * deg; vis(st === 4, this.wA, this.wl, this.zwA, this.zwD, this.zwl, this.arcT); this.unit.visible = st === 4 || st === 7 || st === 8;
+    if (this.unit.visible) K.setLine(this.unit, ring(1));
+    if (st === 4) { const W_ = C(1, th), ZW = C(r, f + th);
       this.wA.userData.set(O, W_); this.wl.position.copy(W_).add(V(.15, .15, .15)); this.wl.userData.set('w = ' + cplx(Math.cos(th), Math.sin(th)));
       this.zwA.userData.set(O, ZW); this.zwD.position.copy(ZW); this.zwl.position.copy(ZW).add(V(.18, .18, .15)); this.zwl.userData.set('z·w = ' + cplx(r * Math.cos(f + th), r * Math.sin(f + th)));
       K.retube(this.arcT, Math.abs(th) > .01 && r > .05 ? arcPts(r * .7, f, f + th) : null); }
-    // step 4: powers z, z², …, zⁿ (De Moivre); points outside the picture are hidden
-    const lim = 4.6; vis(st === 4, this.spiral, this.pl);
-    this.pw.forEach((m, i) => { const k = i + 1, R = Math.pow(r, k); m.visible = st === 4 && k <= p.n && R <= lim; if (m.visible) m.position.copy(C(R, k * f)); });
-    if (st === 4) { const sp = []; for (let i = 0; i <= 80 * p.n; i++) { const t = 1 + (p.n - 1) * i / (80 * p.n), R = Math.pow(r, t); if (R > lim) break; sp.push(C(R, t * f)); }
+    // step 5: powers z, z², …, zⁿ (De Moivre); points outside the picture are hidden
+    const lim = 4.6; vis(st === 5, this.spiral, this.pl, this.far);
+    this.pw.forEach((m, i) => { const k = i + 1, R = Math.pow(r, k); m.visible = st === 5 && k <= p.n && R <= lim; if (m.visible) m.position.copy(C(R, k * f)); });
+    if (st === 5) { const sp = []; for (let i = 0; i <= 80 * p.n; i++) { const t = 1 + (p.n - 1) * i / (80 * p.n), R = Math.pow(r, t); if (R > lim) break; sp.push(C(R, t * f)); }
       K.retube(this.spiral, p.n > 1 && sp.length > 1 ? sp : null); const Rn = Math.pow(r, p.n);
       this.pl.visible = Rn <= lim; this.pl.position.copy(C(Rn, p.n * f)).add(V(.18, -.18, .2)); this.pl.userData.set('z' + (p.n > 1 ? sup(p.n) : ''));
       this.far.position.copy(V(0, -4.4 * u, 0)); this.far.userData.set(Rn > lim ? tr(W(`|zⁿ| = ${F(Rn, 1)}: rasmdan tashqarida — |z| ni 1 ga yaqinroq qiling`, `|zⁿ| = ${F(Rn, 1)}: за рамкой рисунка — возьмите |z| ближе к 1`, `|zⁿ| = ${F(Rn, 1)}: outside the picture; make |z| closer to 1`)) : ''); }
-    this.far.visible = st === 4;
-    // step 5: Euler, e^{iφ} = cos φ + i sin φ, with φ = arg z
-    vis(st === 5, this.hd, this.hl, this.cosL, this.sinL); vis(st === 5 && !!p.d, this.helix, this.drop);
-    if (st === 5) { K.setLine(this.unit, ring(1)); this.unit.visible = true; const E = C(1, fp);
+    // step 6: the n roots of z, a regular n-gon on the circle of radius ⁿ√r
+    vis(st === 6, this.rcirc, this.rpoly);
+    const n = p.n, Rr = Math.pow(r, 1 / n), poly = [];
+    this.rt.forEach((m, k) => { const on = st === 6 && k < n && r > 1e-9; m.visible = this.rtl[k].visible = on; if (!on) return; const A = (fp + 2 * k * Math.PI) / n, P_ = C(Rr, A);
+      m.position.copy(P_); poly.push(P_); this.rtl[k].position.copy(C(Rr + .45, A)); this.rtl[k].userData.set('w' + '₀₁₂₃₄₅₆₇'[k]); });
+    if (st === 6) { K.setLine(this.rcirc, ring(Rr)); K.setLine(this.rpoly, n > 1 && poly.length ? poly.concat([poly[0]]) : null); }
+    // step 7: Euler, e^{iφ} = cos φ + i sin φ, with φ = arg z
+    vis(st === 7, this.hd, this.hl, this.cosL, this.sinL); vis(st === 7 && !!p.d, this.helix, this.drop);
+    if (st === 7) { const E = C(1, fp);
       K.setLine(this.cosL, [E, V(Math.cos(fp) * u, 0, 0)]); K.setLine(this.sinL, [E, V(0, Math.sin(fp) * u, 0)]);
       const hz = .65, top = C(1, fp, fp * hz);
       if (p.d) { const h = [], N = Math.max(2, Math.round(fp / deg / 4)); for (let i = 0; i <= N; i++) { const A = fp * i / N; h.push(C(1, A, A * hz)); }
         K.retube(this.helix, fp > .02 ? h : null); K.setLine(this.drop, [top, E]); }
       const P_ = p.d ? top : E; this.hd.position.copy(P_); this.hl.position.copy(P_).add(V(.2, .2, .2)); }
+    // step 8: b^{ix} = cos(x ln b) + i sin(x ln b); in 3D the height is x
+    vis(st === 8, this.bA, this.bD, this.bl, this.bArc); vis(st === 8 && !!p.d, this.bHx, this.bDrop);
+    if (st === 8) { const A = p.x * Math.log(p.bb), hz = .7, E = C(1, A), top = C(1, A, p.x * hz);
+      this.bA.userData.set(O, E); K.retube(this.bArc, Math.abs(A) > .01 ? arcPts(.55, 0, A, Math.max(8, Math.round(Math.abs(A) / deg / 4))) : null);
+      if (p.d) { const h = [], N = 90; for (let i = 0; i <= N; i++) { const X = -3 + 6 * i / N; h.push(C(1, X * Math.log(p.bb), X * hz)); } K.retube(this.bHx, h); K.setLine(this.bDrop, [top, E]); }
+      const P_ = p.d ? top : E; this.bD.position.copy(P_); this.bl.position.copy(P_).add(V(.2, .2, .2)); this.bl.userData.set(`bⁱˣ = ${F(p.bb, 1)}^(${F(p.x, 2)}i)`); }
   },
   read(p) { const a = p.a, b = p.b, r2 = a * a + b * b, r = Math.sqrt(r2), f = Math.atan2(b, a), fp = f < 0 ? f + 2 * Math.PI : f, R = exactSqrt(r2) || F(r, 3), FI = exactAng(fp);
-    const rows = [['z = a + bi', cplx(a, b), null], ['a = Re z', exactNum(a), null], ['b = Im z', exactNum(b), null]];
+    if (p.st === 8) { const A = p.x * Math.log(p.bb); return [['b', F(p.bb, 2), null], ['x', F(p.x, 2), null], ['x·ln b', F(A, 3), null],
+      ['bⁱˣ = cos(x·ln b) + i·sin(x·ln b)', cplx(+Math.cos(A).toFixed(3), +Math.sin(A).toFixed(3)), null], ['|bⁱˣ|', '1', null]]; }
+    const rows = [[p.st === 3 ? 'z₁ = a + bi' : 'z = a + bi', cplx(a, b), null], ['a = Re z', exactNum(a), null], ['b = Im z', exactNum(b), null]];
     if (p.st === 1) rows.push(['z̄ = a − bi', cplx(a, -b), null], ['−z', cplx(-a, -b), null]);
     if (p.st === 2) rows.push(['|z| = r = √(a² + b²)', R + (exactSqrt(r2) && !/^\d+$/.test(R) ? ' ≈ ' + F(r, 2) : ''), clamp(r / 5.7, 0, 1)], ['arg z = φ', argTxt(a, b), fp / (2 * Math.PI)], [W('trigonometrik shakl', 'тригонометрическая форма', 'trigonometric form'), `${R}(cos φ + i sin φ)`, null]);
-    if (p.st === 3) { const th = p.t * deg; rows.push(['w = cos θ + i sin θ', cplx(Math.cos(th), Math.sin(th)), null], ['|z·w| = |z|·|w|', R, null], ['arg(z·w) = φ + θ', exactAng(fp + th), null]); }
-    if (p.st === 4) { const n = p.n; rows.push(['|zⁿ| = rⁿ', exactSqrt(Math.pow(r2, n)) || F(Math.pow(r, n), 3), clamp(Math.pow(r, n) / 4.6, 0, 1)], ['arg zⁿ = nφ', exactAng(n * fp), null], ['zⁿ', cplx(Math.pow(r, n) * Math.cos(n * f), Math.pow(r, n) * Math.sin(n * f)), null]); }
-    if (p.st === 5) rows.push(['e^{iφ} = cos φ + i sin φ', cplx(Math.cos(fp), Math.sin(fp)), null], ['z = r·e^{iφ}', `${R}·e^{i·${FI.split(' ')[0]}}`, null]);
+    if (p.st === 3) { const c = p.c, d = p.dd, D2 = (a - c) ** 2 + (b - d) ** 2;
+      rows.push(['z₂ = c + di', cplx(c, d), null], ['z₁ + z₂', cplx(a + c, b + d), null], ['z₁ − z₂', cplx(a - c, b - d), null], ['|z₁ − z₂|', exactSqrt(D2) || F(Math.sqrt(D2), 3), null], ['z₁ · z₂', cplx(+(a * c - b * d).toFixed(4), +(a * d + b * c).toFixed(4)), null]); }
+    if (p.st === 4) { const th = p.t * deg; rows.push(['w = cos θ + i sin θ', cplx(Math.cos(th), Math.sin(th)), null], ['|z·w| = |z|·|w|', R, null], ['arg(z·w) = φ + θ', exactAng(fp + th), null]); }
+    if (p.st === 5) { const n = p.n; rows.push(['|zⁿ| = rⁿ', exactSqrt(Math.pow(r2, n)) || F(Math.pow(r, n), 3), clamp(Math.pow(r, n) / 4.6, 0, 1)], ['arg zⁿ = nφ', exactAng(n * fp), null], ['zⁿ', cplx(Math.pow(r, n) * Math.cos(n * f), Math.pow(r, n) * Math.sin(n * f)), null]); }
+    if (p.st === 6) { const n = p.n, Rr = Math.pow(r, 1 / n), Rt = exactSqrt(Math.pow(r2, 1 / n)) || F(Rr, 3);
+      rows.push(['ⁿ√r', Rt, null], ['(φ + 2kπ)/n, k = 0', exactAng(fp / n), null], [W('qadam 2π/n', 'шаг 2π/n', 'step 2π/n'), exactAng(2 * Math.PI / n), null]);
+      for (let k = 0; k < Math.min(n, 3); k++) { const A = (fp + 2 * k * Math.PI) / n; rows.push(['w' + '₀₁₂'[k], cplx(+(Rr * Math.cos(A)).toFixed(3), +(Rr * Math.sin(A)).toFixed(3)), null]); } }
+    if (p.st === 7) rows.push(['eⁱᵠ = cos φ + i sin φ', cplx(Math.cos(fp), Math.sin(fp)), null], ['z = r·eⁱᵠ', `${R}·e^(i·${FI.split(' ')[0]})`, null]);
     return rows; }
 };
 const sup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');

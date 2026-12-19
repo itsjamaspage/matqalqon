@@ -13,7 +13,8 @@ const ang = (a, cur) => { a = a / deg; while (a < 0) a += 360; return a; };
 
 // z snaps to tenths, so the readouts stay exact (√13, π/4 …)
 const snap = v => Math.round(v * 10) / 10;
-ext('complex', { init(K) { this.zDot.scale.setScalar(1.4); K.handle(this.zDot, { plane: () => K.planeY(0), map: q => ({ a: snap(q.x / this.u), b: snap(-q.z / this.u) }) }); } });
+ext('complex', { init(K) { this.zDot.scale.setScalar(1.4); K.handle(this.zDot, { plane: () => K.planeY(0), map: q => ({ a: snap(q.x / this.u), b: snap(-q.z / this.u) }) });
+  this.w2D.scale.setScalar(1.4); K.handle(this.w2D, { plane: () => K.planeY(0), map: q => ({ c: snap(q.x / this.u), dd: snap(-q.z / this.u) }) }); } });   // z₂ in step 1.1.3
 
 ext('seq', { init(K) { this.eH = K.knob(COL.teal, hx(K, 0, q => ({ e: q.y / this.sy - this.L }))); this.nH = K.knob(COL.dark, hx(K, 0, q => ({ N: (q.x - this.x0) / this.sx })), .1); },
   update(K, p) { this.eH.visible = this.conv; if (this.conv) this.eH.position.copy(K.P(this.x0 + 8.35, (this.L + p.e) * this.sy)); this.nH.position.copy(K.P(this.x0 + p.N * this.sx, this.lo * this.sy - .2)); } });
