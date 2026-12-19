@@ -160,7 +160,9 @@ async def readouts(b):
         pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','%s');" % lang, '#1.1')
         P = "Object.fromEntries(['a','b','c','dd','t','n','bb','x'].map(k => [k, MQ3.stage.params[k]]))"
         for st in range(1, 9):
-            await pg.click(f'.prm[data-k="st"] button[data-v="{st}"]'); await pg.wait_for_timeout(80)
+            await pg.click(f'.prm[data-k="st"] button[data-v="{st}"]')
+            await pg.evaluate("new Promise(r => { let k = 0; const f = () => ++k > 4 ? r() : requestAnimationFrame(f); requestAnimationFrame(f); })")   # the scene updates on a frame, the readouts on the next
+            await pg.wait_for_function("document.querySelectorAll('#reads .rd').length === MQ3.sc.read(MQ3.stage.params).length && MQ3.stage.params.st === %d" % st)
             n_rows, n_in = await pg.locator('#reads .rd').count(), await pg.locator('#reads .rv').count()
             check(f'{lang} 1.1 step {st}: every readout can be typed', n_in == n_rows - (1 if st == 8 else 0), f'{n_in}/{n_rows}')   # |bⁱˣ| = 1 is a constant
             for i in range(n_in):

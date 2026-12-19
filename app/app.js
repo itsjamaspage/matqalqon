@@ -510,4 +510,4 @@ statics();
 const h = decodeURIComponent((location.hash || '').slice(1)), hi = TOPICS.findIndex(t => t.id === h);
 select(hi >= 0 ? hi : 0, true);
 window.addEventListener('hashchange', () => { const i = TOPICS.findIndex(t => t.id === location.hash.slice(1)); if (i >= 0 && i !== cur) select(i, true); });
-window.MQ3 = { stage, select, get cur() { return cur; }, TOPICS, get taught() { return TG; } };
+window.MQ3 = { stage, select, get cur() { return cur; }, get sc() { return curSc; }, TOPICS, get taught() { return TG; } };
