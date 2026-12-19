@@ -10,6 +10,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
 import quiz_data as OLD        # quiz lessons for uz/ru/en (DATA_ALL)
 from content.topics import TOPICS, CH, MORE
 from content.topics.plan import PLAN   # each topic's subsections (the textbook's table of contents)
+from content.topics.sections import SEC   # the full lesson, one subsection at a time (1.1 so far)
 L3 = ('uz', 'ru', 'en')
 SUPA_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm'   # keep in step with package.json
 SUPA = '"@supabase/supabase-js":"' + SUPA_URL + '"'
@@ -22,13 +23,20 @@ def ml(v):
         d = dict(zip(L3, v)); d['en'] = en_dec(d['en']); return d
     return {'uz': v, 'ru': v, 'en': en_dec(v)}
 
+def blk(b):   # a lesson block -> {k, t[, l]} / {k, q, s}
+    if b[0] == 'f': return dict(k='f', t=b[1], l=b[2])
+    if b[0] == 'e': return dict(k='e', q=ml(b[1]), s=ml(b[2]))
+    return dict(k=b[0], t=ml(b[1]))
+def sec(id):
+    return [dict(n=s['n'], st=s['st'], min=s['min'], goal=ml(s['goal']), body=[blk(b) for b in s['body']],
+                 q=[dict(q=ml(a), a=ml(b)) for a, b in s['q']]) for s in SEC.get(id, [])]
 out = []
 for t in TOPICS:
     out.append(dict(id=t['id'], ch=t['ch'], pg=t['pg'], les=t['les'], sc=t['sc'], col=t['col'],
-        plan=[dict(n=n, pg=pg, t=ml(tt)) for n, pg, tt in PLAN[t['id']]],
+        plan=[dict(n=n, pg=pg, t=ml(tt)) for n, pg, tt in PLAN[t['id']]], sec=sec(t['id']),
         t=ml(t['t']), sub=ml(t['sub']), why=ml(t['why']), th=[ml(r) for r in t['th']],
         hist=ml(MORE[t['id']]['hist']), uses=[ml(u) for u in MORE[t['id']]['uses']],
-        ex=[dict(q=ml(e['q']), s=[ml(x) for x in e['s']], a=ml(e['a'])) for e in t['ex'] + MORE[t['id']]['ex']]))
+        ex=[dict(q=ml(e['q']), s=[ml(x) for x in e['s']], a=ml(e['a']), sec=e.get('sec', '')) for e in t['ex'] + MORE[t['id']]['ex']]))
 chs = {k: dict(zip(L3, v)) for k, v in CH.items()}
 
 def body(path):
@@ -48,7 +56,7 @@ def rep(a, b, cnt=1):
     n = t.count(a); assert n == cnt, (n, a[:80]); t = t.replace(a, b)
 # head: fonts, meta, import map
 rep('family=Nunito:wght@500;700;800;900&display=swap', 'family=Nunito:wght@500;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap')
-t = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="MatQalqon is an interactive 3D calculus explorer in Uzbek, Russian and English, built on the TATU textbook Hisob (Calculus). Each of its 32 sections, from complex numbers and derivatives to Fourier series, double and triple integrals and Stokes theorem, has a rotatable 3D scene with sliders, live values and a play button, plus why it matters in real life and cybersecurity, theory, three SymPy-checked worked examples, quiz lessons and an AI tutor that can solve photographed problems.">', t)
+t = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="MatQalqon is an interactive 3D calculus explorer in Uzbek, Russian and English, built on the TATU textbook Hisob (Calculus). Each of its 32 sections, from complex numbers and derivatives to Fourier series, double and triple integrals and Stokes theorem, has a rotatable 3D scene with sliders, live values and a play button, plus why it matters in real life, theory, SymPy-checked worked examples, quiz lessons and an AI tutor that can solve photographed problems.">', t)
 rep('<title>MatQalqon</title>', '<title>MatQalqon — Hisob 3D</title>\n<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",' + SUPA + '}}</script>\n<script src="config.js"></script>')
 # body: swap the Duolingo header + map for the 3D shell
 t = re.sub(r'<header id="top">.*?</header>', '', t, count=1, flags=re.S)

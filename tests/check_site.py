@@ -86,7 +86,8 @@ async def sheets(b, ids):
             for m in ('why', 'th', 'ex', 'pr'):
                 await pg.click(f'.ms[data-m="{m}"]')
                 if m == 'ex':
-                    check(f'{lang} {tid} has 5 worked examples', await pg.locator('.exc').count() == 5)
+                    want = await pg.evaluate(f'MQ3.TOPICS[{i}].ex.length')
+                    check(f'{lang} {tid} shows all {want} worked examples (at least 5)', want >= 5 and await pg.locator('.exc').count() == want)
                     await pg.evaluate("document.querySelectorAll('.exc .al').forEach(b => b.click())")
                 txt = await pg.inner_text('#sheet')
                 check(f'{lang} {tid} {m} sheet has text', len(txt.strip()) > 40)
@@ -96,10 +97,39 @@ async def sheets(b, ids):
         await pg.close()
     print('sheets: 32 topics x 4 missions x 3 languages')
 
+async def lessons(b, ids):
+    # topics with a full lesson (content/topics/sections.py): each subsection's theory, its scene step, the ‹ › buttons,
+    # the taught marks and the practice sheet that uses only taught subsections
+    for lang in ('uz', 'ru', 'en'):
+        pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','%s'); localStorage.setItem('matqalqon-locks', JSON.stringify({open: %s}));" % (lang, json.dumps(ids)))
+        for i, tid in enumerate(ids):
+            S = await pg.evaluate(f'MQ3.TOPICS[{i}].sec')
+            if not S: continue
+            await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(80)
+            check(f'{lang} {tid} lesson adds up to 80 minutes', sum(x['min'] for x in S) == 80)
+            await pg.click(f'.tplan li[data-s="{len(S) - 1}"]'); await pg.wait_for_timeout(120)
+            check(f'{lang} {tid} a subsection in the list opens its theory', (await pg.inner_text('#shB .sth')).startswith(S[-1]['n']))
+            check(f'{lang} {tid} a subsection in the list moves the scene', await pg.evaluate('MQ3.stage.params.st') in S[-1]['st'])
+            for j in range(len(S) - 1, -1, -1):
+                txt = await pg.inner_text('#shB')
+                check(f'{lang} {tid} {S[j]["n"]} theory has text', len(txt) > 400 and (await pg.inner_text('#shB .sth')).startswith(S[j]['n']), str(len(txt)))
+                check(f'{lang} {tid} {S[j]["n"]} theory has no undefined/NaN', not BAD.search(txt), (BAD.search(txt) or [''])[0])
+                check(f'{lang} {tid} {S[j]["n"]} scene step', await pg.evaluate('MQ3.stage.params.st') in S[j]['st'])
+                if j: await pg.click('#shB .sp'); await pg.wait_for_timeout(80)
+            await pg.click('#shB .tgb'); await pg.wait_for_timeout(80)   # mark the first subsection as taught
+            await pg.click('#shX'); await pg.click('.ms[data-m="pr"]'); await pg.wait_for_timeout(80)
+            check(f'{lang} {tid} practice uses only taught subsections', await pg.locator('#shB .prc .on').count() == 1 and await pg.locator('#shB .qa').count() == len(S[0]['q']) + await pg.evaluate(f"MQ3.TOPICS[{i}].ex.filter(e => e.sec === '{S[0]['n']}').length"))
+            check(f'{lang} {tid} the taught subsection is marked in the list', await pg.locator('.tplan li.tg').count() == 1)
+            await pg.click('#shX')
+        check(f'no JavaScript errors (lessons, {lang})', not errs, str(errs[:3]))
+        await pg.close()
+    print('lessons: every subsection in 3 languages')
+
 CLAUDE_DB = r"""(()=>{ window.__writes=[]; const subs={}, store={};
  const doc=p=>({ set: async d=>{ if(!%s && p.startsWith('config/')) throw {code:'permission-denied'}; store[p]=d; window.__writes.push(p); (subs[p]||[]).forEach(f=>f({exists:true,data:()=>d,metadata:{}})); },
    onSnapshot: f=>{ (subs[p]=subs[p]||[]).push(f); if(store[p]) f({exists:true,data:()=>store[p],metadata:{}}); return ()=>{}; }, get: async()=>({exists:!!store[p],data:()=>store[p],metadata:{}}) });
- window.__push=open=>{ store['config/locks']={open}; (subs['config/locks']||[]).forEach(f=>f({exists:true,data:()=>({open}),metadata:{}})); };
+ window.__push=(open,taught)=>{ const d=taught?{open,taught}:{open}; store['config/locks']=d; (subs['config/locks']||[]).forEach(f=>f({exists:true,data:()=>d,metadata:{}})); };
+ window.__store=store;
  window.claude={use:async n=>n==='db'?{doc}:(n==='user'?{id:async()=>'u1'}:null)}; })();"""
 
 async def locks(b):
@@ -110,12 +140,16 @@ async def locks(b):
     check('student cannot turn on teacher mode', not await pg.evaluate("document.body.classList.contains('teacher')"))
     await pg.evaluate("__push(MQ3.TOPICS.map(t => t.id).slice(0, 17))"); await pg.wait_for_timeout(300)
     check('student receives a live unlock', not await pg.evaluate("document.body.classList.contains('tlocked')"))
+    await pg.evaluate("__push(MQ3.TOPICS.map(t => t.id).slice(0, 17), ['1.1.3']); MQ3.select(0)"); await pg.wait_for_timeout(300)
+    check('student receives the taught subsections', await pg.locator('.tplan li.tg').count() == 1 and '1.1.3' in await pg.inner_text('.tplan li.tg'))
     check('no JavaScript errors (student locks)', not errs, str(errs[:3])); await pg.close()
     pg, errs = await page(b, CLAUDE_DB % 'true', '#4.1')
     await pg.click('#keyB'); await pg.wait_for_timeout(300)
     check('teacher mode turns on for the owner', await pg.evaluate("document.body.classList.contains('teacher')"))
     await pg.click('#nextB'); await pg.wait_for_timeout(300)
     check('"open next topic" saves the lock list', 'config/locks' in await pg.evaluate('__writes'))
+    await pg.evaluate('MQ3.select(0)'); await pg.click('.tplan li[data-s="1"]'); await pg.wait_for_timeout(200); await pg.click('#shB .tgb'); await pg.wait_for_timeout(300)
+    check('teacher: a taught mark is shared with students', '1.1.2' in (await pg.evaluate("(__store['config/locks'] || {}).taught || []")))
     check('no JavaScript errors (teacher locks)', not errs, str(errs[:3])); await pg.close()
 
 async def main():
@@ -123,6 +157,7 @@ async def main():
         b = await p.chromium.launch(args=ARGS)
         ids = await scenes_and_handles(b)
         await sheets(b, ids)
+        await lessons(b, ids)
         await locks(b)
         await b.close()
     print('check_site:', 'all passed' if not fails else f'{len(fails)} failed')

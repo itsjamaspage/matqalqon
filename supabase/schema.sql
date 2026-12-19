@@ -28,6 +28,9 @@ create table if not exists public.site_config (
   updated_by    uuid references auth.users (id) on delete set null
 );
 -- default: chapters I-III open (the same as the website build)
+-- subsections the teacher has taught (e.g. '1.1.2'); students' practice uses only these (added December 2026, safe to re-run)
+alter table public.site_config add column if not exists taught text[] not null default '{}';
+
 insert into public.site_config (id, open) values (1, array[
   '1.1','2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8','2.9','3.1','3.2','3.3','3.4','3.5','3.6'])
 on conflict (id) do nothing;
@@ -141,7 +144,7 @@ create policy "progress: update own" on public.progress
 -- ---------- grants ----------
 grant usage on schema public to anon, authenticated;
 grant select on public.site_config to anon, authenticated;
-grant update (open, require_login) on public.site_config to authenticated;
+grant update (open, require_login, taught) on public.site_config to authenticated;
 grant select on public.profiles to authenticated;
 grant update (full_name, student_group, role) on public.profiles to authenticated;
 grant select, insert, update on public.progress to authenticated;

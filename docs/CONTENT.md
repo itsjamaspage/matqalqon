@@ -2,6 +2,8 @@
 
 All topics are in `content/topics/`, one file per chapter (`ch1.py` … `ch7.py`). In each file, a topic's `T(...)` is followed by its `M(...)`. Each topic's plan (subsection numbers, titles, textbook pages) is in `content/topics/plan.py`; keep it in step with the book.
 
+**Full lessons (`content/topics/sections.py`, so far 1.1).** `SEC[id]` is a list of subsections, each with its scene steps (`st`), suggested minutes (`min`, adding up to 80 for the topic), a goal, the body (blocks: `h` heading, `p` paragraph, `d` definition, `f` formula with the textbook's number, `r` remark, `e` a short solved example) and check questions `q` with answers. A topic with `SEC` shows one subsection at a time in Theory, and its practice uses only the taught subsections. Worked examples in `ch*.py` carry `sec='1.1.3'` so they are grouped and filtered by subsection. Every number quoted in a lesson needs an entry in `SECTION_CHECKS` at the end of the file; `check_maths.py` runs them.
+
 ## A topic's text: `T(...)`
 
 ```python
@@ -21,7 +23,7 @@ M('2.5', hist=(uz, ru, en), uses=[(uz, ru, en) × 4], ex=[2 examples with chk])
 
 ## Verification
 
-`python3 tests/check_maths.py` runs every `chk` (160 examples) and must print `0 failed`; it also checks the 225 quiz questions. Use exact numbers (`Rational`), real or positive symbols where needed, and a complex symbol (`symbols('w')`) for complex roots.
+`python3 tests/check_maths.py` runs every `chk` (176 examples plus the lesson checks) and must print `0 failed`; it also checks the 225 quiz questions. Use exact numbers (`Rational`), real or positive symbols where needed, and a complex symbol (`symbols('w')`) for complex roots.
 
 ## Glossary (`app/glossary.js`)
 

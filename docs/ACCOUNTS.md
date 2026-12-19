@@ -83,7 +83,7 @@ Guests can still use every open topic unless you turn on "only signed-in users".
   - It reads `site_config`, signs the 🔑 button in by role, subscribes to live changes, and syncs `progress` (the same object the app keeps in localStorage).
 - `app/web/login.html`, `app/web/admin.html` and `app/web/privacy.html`, plus `app/web/common.js`, are written to `dist/` by `python3 build/build_site.py`.
 - **Database** (`supabase/schema.sql`):
-  - Tables: `profiles` (one per account, made by a trigger at the first sign-in, with `full_name` from Google), `site_config` (one row: open topics and the sign-in requirement) and `progress` (one row per user).
+  - Tables: `profiles` (one per account, made by a trigger at the first sign-in, with `full_name` from Google), `site_config` (one row: open topics, the sign-in requirement and `taught`, the subsections the teacher has taught; the app keeps working without that column until the schema is re-run) and `progress` (one row per user).
   - Helper functions `my_role()`, `is_staff()` and `is_admin()` are used by the policies.
   - A trigger blocks role changes by anyone but an admin, and nobody can change their own role.
 - `tests/check_accounts.py` runs the whole flow against a fake Supabase (`tests/supabase_mock.js`): the Google round trip (faked), the profile, the Android-copy message, the gate, progress sync, the admin panel and live locks.

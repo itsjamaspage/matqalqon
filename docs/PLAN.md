@@ -2,7 +2,7 @@
 
 The single place for "where are we and what's next". Update it in the same pull request as the work it describes.
 
-Last updated: 2026-12-18 (Priority 4 started: the teacher's review of the live site).
+Last updated: 2026-12-19 (Priority 4 step 2b: Kompleks sonlar as a full 80-minute lesson).
 
 ## How we work (the owner's rules)
 
@@ -86,12 +86,26 @@ Step 2: topic 1.1 as the model for all topics (this PR too)
 - [x] 2D first (flat, with integer grid and ticks, like the textbook figure), then a 3D button; the camera moves with it (#7).
 - [x] One step at a time along the plan: 1.1.1 z on the plane (a, b, z̄) → 1.1.2 r and φ → 1.1.4 z·w turns z by θ → 1.1.4 zⁿ (Muavr) → 1.1.5 e^{iφ} (the helix in 3D) (#5).
 - [x] Textbook example 1.1.4 (z = √3 − i = 2(cos 11π/6 + i sin 11π/6)) in "5 examples", with a SymPy check.
-- [ ] Theory per step: each step's own text from the textbook beside the drawing (#5). Typing the modulus and argument directly (#6).
+- [x] Theory per step: each 1.1 step shows the textbook's explanation and page above the drawing (#5). (PR #7)
+- [ ] Typing the modulus and argument directly (#6).
+
+Step 2b: Kompleks sonlar (1.1) as a full 80-minute lesson (the owner's feedback of 2026-12-19, after PR #6 went live; `docs/TEACHER_REVIEW.md`, second part). Only 1.1 for now, as the owner asked.
+- [x] The whole lesson in `content/topics/sections.py`: 6 subsections from the textbook, each with a goal, definitions, the numbered formulas (1.1)–(1.23), remarks, the textbook's examples solved, and check questions with answers. Suggested minutes add up to 80 (10 + 15 + 20 + 15 + 10 + 10). Every number quoted there is re-checked by `check_maths.py` (`SECTION_CHECKS`).
+- [x] Theory shows **one subsection at a time**, with ‹ › buttons (and the ← → keys), chips to jump, minutes and page.
+- [x] **The left list drives the page:** a subsection there opens its theory and moves the scene to its step; the step buttons move the list too. The active subsection is highlighted.
+- [x] The scene has 8 steps, one or more per subsection: z, z̄, −z → r, φ → z₁ ± z₂ (parallelogram, distance; drag z₂ too) → z·w → zⁿ → ⁿ√z (the regular n-gon) → e^{iφ} → b^{ix} (1.1.6). Play animates the step's own value.
+- [x] The docked sheet now covers the topic list instead of the right panel, and the scene shrinks beside it; a **2D | 3D switch** sits in the bar under the scene.
+- [x] Choosing 1.1 in the list opens **"Nima uchun kerak?"** first, with a "Nazariya ›" button. The text is general and mathematical; uses keep only concrete true ones (impedance, QAM in Wi-Fi/4G, the Falcon signature's FFT).
+- [x] **21 worked examples** (the teacher asked for at least 10), grouped by subsection with filter chips, each with a SymPy check. The mission title shows the count.
+- [x] **Taught subsections are highlighted** in green. A subsection counts as taught after 45 s open, or when the teacher works with it (a slider, a drag, play, 2D/3D, why/examples/practice) after the first 6 s; a quick accidental click marks nothing. A ✓ button marks or unmarks by hand. In teacher mode the marks are shared with students through the locks document.
+- [x] **Amaliy mashq uses only the taught subsections:** their check questions, their examples to solve alone, and an AI prompt that names the taught subsections and excludes the others. With nothing taught it uses all and says so.
+- [ ] **Owner:** run `supabase/schema.sql` again in the Supabase SQL Editor. It adds the `taught` column to `site_config` (safe to re-run). Until then the website shares open topics but not the taught marks; everything else works.
 
 Step 3: the same for the other topics, then
-- [ ] Type your own sequence in 2.1, and your own function wherever a scene has a fixed one (#8).
-- [ ] "Why do we need it?" rewritten short and mathematical, without unverified claims (#10).
-- [ ] Practice by subsection at textbook level, with points (#11); this joins the problem generator below.
+- [x] Type your own sequence in 2.1 (`aₙ = …` box with 7 presets). The limit is found numerically (a(10⁵), a(10⁶), a(10⁶+1) agree), so N(ε) and the ε band follow; a sequence without a limit says so. (PR #7)
+- [ ] Your own function wherever another scene has a fixed one (#8).
+- [ ] "Why do we need it?" rewritten short and mathematical, without unverified claims (#10). Done for 1.1.
+- [ ] Practice by subsection at textbook level, with points (#11); this joins the problem generator below. 1.1 has practice by taught subsection (no points yet).
 - [ ] A short bonus animation of a real use at the end of each topic (#12).
 
 ### Priority 5: Later

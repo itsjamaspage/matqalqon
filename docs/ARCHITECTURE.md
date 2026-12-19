@@ -55,8 +55,12 @@ settings/config.js, settings/locks.json ─────────────�
 - **Scene contract (`app/scenes.js`):**
   ```js
   SC.key = {
+    formula?: {v, l, presets[]}, setFormula?(f, text),   // a typed formula box above the sliders (2.1 aₙ = …); kit.js compileFn checks it
+    note?(P) -> {t, d, pg},                             // the textbook's words for the current step, shown above the drawing
+    // a param 'st' (step) ties the scene to the lesson: each subsection in content/topics/sections.py lists its steps (st: [...]);
+    // app.js moves the left list, the theory sheet and the scene together (goSec, stepChanged), and tracks which subsections were taught
     params: [{k, l, min, max, step, v, opts?, show?(P), view?}],   // view: changing it re-aims the camera (2D/3D)
-    play: {k, from?, to?, dur, ease?: 'exp'} | null,   // null → Play rotates the camera
+    play: {k, from?, to?, dur, ease?: 'exp'} | null,   // null or no k → Play rotates the camera; may be a getter that depends on the step (1.1)
     cam: [x,y,z] | P => [x,y,z], tgt: same, zoom?,     // camera direction (may depend on the params, e.g. 2D top view); distance is auto-fitted
     init(K, P), update(K, P), read(P) → [[label, value, fraction|null], ...],
     tick?(K, P, dt, t), post?(K, P)                    // per-frame animation; after first update

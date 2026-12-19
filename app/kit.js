@@ -342,6 +342,18 @@ export function fmtN(v, d = 2) {
   s = s.replace('-', '−');
   return (window.MQ && window.MQ.dec && window.MQ.dec() === ',') ? s.replace('.', ',') : s;
 }
+// A formula typed by the user, e.g. "1 + 1,5*(-1)^n/n" or "(1+1/n)^n", as a JS function of one variable.
+// Only digits, the variable, + - * / ^ ( ) , . and the names below are allowed, so nothing else can run.
+export function compileFn(text, v = 'n') {
+  let t = String(text || '').trim(); if (!t || t.length > 120) return null;
+  t = t.replace(/(\d),(\d)/g, '$1.$2').replace(/[−–]/g, '-').replace(/×|·/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/\btg\b/g, 'tan').replace(/\bln\b/g, 'log');
+  const names = ['sqrt', 'sin', 'cos', 'tan', 'atan', 'log', 'exp', 'abs', 'pi', 'e', v];
+  if (!/^[0-9a-z+\-*/^().\s]*$/i.test(t)) return null;
+  const words = t.match(/[a-z]+/gi) || []; if (words.some(w => !names.includes(w))) return null;
+  t = t.replace(/(\d|\))\s*(?=[a-z(])/gi, '$1*').replace(/\^/g, '**').replace(/\bpi\b/g, 'PI').replace(/\be\b/g, 'E');
+  if (/\*\*\s*-/.test(t)) t = t.replace(/\*\*\s*(-[0-9.]+)/g, '**($1)');
+  try { const f = Function(v, 'with(Math){return (' + t + ')}'); const y = f(1); return typeof y === 'number' ? f : null; } catch (e) { return null; }
+}
 // Simpson integration
 export function simpson(f, a, b, n = 400) { if (n % 2) n++; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
 
