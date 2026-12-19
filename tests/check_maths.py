@@ -1,5 +1,6 @@
 # The maths gate (CI job "Maths"). Exits 1 if any answer is wrong.
-#  1. Every worked example in content/topics (32 topics x 5 = 160): runs its chk=lambda: ... (SymPy).
+#  1. Every worked example in content/topics (176; 1.1 has 21): runs its chk=lambda: ... (SymPy),
+#     and the numbers quoted in the per-subsection lessons (content/topics/sections.py, SECTION_CHECKS).
 #  2. Every quiz question in content/quiz (225): checks the marked answer against its machine check `c`.
 import copy, os, sys
 from sympy import *
@@ -16,7 +17,13 @@ for T_ in TOPICS:
         try: ok = bool(e['chk']())
         except Exception as er: ok = False; print('ERR', T_['id'], i + 1, er)
         if not ok: bad += 1; print('FAIL', T_['id'], 'example', i + 1)
-print(len(TOPICS), 'topics,', n_ex, 'worked examples,', bad, 'failed')
+from content.topics.sections import SECTION_CHECKS
+for name, c in SECTION_CHECKS:
+    n_ex += 1
+    try: ok = bool(c())
+    except Exception as er: ok = False; print('ERR', name, er)
+    if not ok: bad += 1; print('FAIL lesson check', name)
+print(len(TOPICS), 'topics,', n_ex, 'worked examples and lesson checks,', bad, 'failed')
 
 # ---- 2. quiz questions ----
 # The checks `c` are strings evaluated in this namespace, so these names must stay as they are.
