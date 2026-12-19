@@ -33,7 +33,7 @@ async def scenes_and_handles(b):
     handles = 0
     for i, tid in enumerate(ids):
         e0 = len(errs)
-        await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(250)
+        await pg.evaluate(f"MQ3.select({i}); document.querySelector('.pane.on[data-m=\"why\"] .x2')?.click()"); await pg.wait_for_timeout(250)   # the drawing alone, full width
         check(f'{tid} is unlocked for the test', not await pg.evaluate("document.body.classList.contains('tlocked')"))
         txt = await pg.inner_text('#reads') + ' ' + await pg.inner_text('#params')
         check(f'{tid} readouts shown', len(txt.strip()) > 0)
@@ -43,7 +43,7 @@ async def scenes_and_handles(b):
         for j in range(len(hs)):
             moved = inside = False
             for attempt in range(3):      # the camera may still be settling: re-read positions and retry
-                await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(300 + 300 * attempt)
+                await pg.evaluate(f"MQ3.select({i}); document.querySelector('.pane.on[data-m=\"why\"] .x2')?.click()"); await pg.wait_for_timeout(300 + 300 * attempt)
                 h = (await pg.evaluate('MQ3.stage.handlePts()'))[j]
                 if not h['inside']: break
                 inside = True
@@ -83,8 +83,9 @@ async def sheets(b, ids):
         pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','%s'); localStorage.setItem('matqalqon-locks', JSON.stringify({open: %s}));" % (lang, json.dumps(ids)))
         for i, tid in enumerate(ids):
             await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(60)
+            check(f'{lang} {tid} opens with "why" beside the drawing', await pg.evaluate("[...document.querySelectorAll('.pane.on')].map(p => p.dataset.m).sort().join()") == 'dz,why')
             for m in ('why', 'th', 'ex', 'pr'):
-                await pg.click(f'.ms[data-m="{m}"]')
+                if not await pg.locator(f'.ms.on[data-m="{m}"]').count(): await pg.click(f'.ms[data-m="{m}"]')
                 if m == 'ex':
                     want = await pg.evaluate(f'MQ3.TOPICS[{i}].ex.length')
                     check(f'{lang} {tid} shows all {want} worked examples (at least 5)', want >= 5 and await pg.locator('.exc').count() == want)
@@ -133,7 +134,9 @@ async def panes(b):
     pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','uz');", '#1.1')
     on = lambda: pg.evaluate("[...document.querySelectorAll('.pane.on')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(p => p.dataset.m)")
     wid = lambda: pg.evaluate("[...document.querySelectorAll('.pane.on')].map(p => Math.round(p.getBoundingClientRect().width / document.getElementById('panes').getBoundingClientRect().width * 100))")
-    check('panes: the drawing fills the center at first', await on() == ['dz'] and await wid() == [100], str(await on()))
+    check('panes: a topic opens with "why" beside the drawing', await on() == ['why', 'dz'], str(await on()))
+    await pg.click('.ms[data-m="why"]'); await pg.wait_for_timeout(150)
+    check('panes: without "why" the drawing fills the center', await on() == ['dz'] and await wid() == [100], str(await on()))
     await pg.click('.ms[data-m="th"]'); await pg.wait_for_timeout(150)
     check('panes: theory + drawing side by side, theory on the left', await on() == ['th', 'dz'] and all(45 <= w <= 55 for w in await wid()), str(await on()) + str(await wid()))
     check('panes: chosen missions are highlighted', await pg.locator('.ms.on').count() == 2)
@@ -153,6 +156,18 @@ async def panes(b):
     await pg.click('#tgL'); await pg.click('#tgR'); await pg.wait_for_timeout(150)
     check('side toggles: both panels come back', await pg.is_visible('#left') and await pg.is_visible('#right') and await cols() == 3)
     check('no JavaScript errors (panes)', not errs, str(errs[:3])); await pg.close()
+    # phones: one screen, no page scroll; portrait stacks the panes over the missions row, landscape sets them side by side
+    for name, vp in (('portrait', {'width': 390, 'height': 844}), ('landscape', {'width': 844, 'height': 390})):
+        ctx = await b.new_context(viewport=vp, is_mobile=True, has_touch=True); pg = await ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e))); await pg.route('**/*', route); await pg.goto(URL + '#1.1'); await pg.wait_for_timeout(1800)
+        check(f'phone {name}: the page fits the screen', await pg.evaluate('document.scrollingElement.scrollHeight <= innerHeight + 1'))
+        box = lambda sel: pg.evaluate(f"(() => {{ const r = document.querySelector('{sel}').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }})()")
+        w, d = await box('.pane[data-m="why"]'), await box('#dz')
+        check(f'phone {name}: "why" and the drawing are both on screen', w[3] > 80 and d[3] > 80 and (d[1] >= w[1] + w[3] - 1 if name == 'portrait' else d[0] >= w[0] + w[2] - 1), f'{w} {d}')
+        check(f'phone {name}: the five missions fit in one row', len(set(round(t[1]) for t in [await box(f'.ms[data-m="{m}"]') for m in ('why', 'th', 'dz', 'ex', 'pr')])) == 1)
+        if name == 'portrait': check('phone portrait: the landscape offer shows', await pg.is_visible('#rot'))
+        else: check('phone landscape: the panel sits beside the panes', (await box('#right'))[0] > d[0] + d[2] - 1)
+        check(f'no JavaScript errors (phone {name})', not errs, str(errs[:3])); await ctx.close()
 
 async def readouts(b):
     # 1.1: every readout can be typed. Typing back the value it shows keeps the drawing where it is; a new value moves it.

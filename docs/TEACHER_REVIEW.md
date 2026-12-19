@@ -60,5 +60,12 @@ Then, with a screenshot of theory docked beside the 2D drawing:
 | 23 | Make **all** Ko'rsatkichlar editable, not only two or three: edit |z|, arg z, z̄, z₁ + z₂ … and see the result in the 2D/3D drawing. |
 | 24 | A toggle that hides the left side and shows it again; the same for the right side (missions). |
 
+Then, after PR #8 went live, checked on an iPhone:
+
+| # | Request |
+|---|---|
+| 25 | "Why do we need it?" must come first whenever any topic opens: the teacher reads it out (history, uses), then theory starts. |
+| 26 | The phone version is uncomfortable: stretched from top to bottom. Turn it horizontal automatically and show more at once, like the desktop on a smaller screen. |
+
 ## Status
-Ticked in `docs/PLAN.md`, Priority 4 (step 2b covers 13–21 for topic 1.1, step 2c covers 22–24).
+Ticked in `docs/PLAN.md`, Priority 4 (step 2b covers 13–21 for topic 1.1, step 2c covers 22–24, step 2d covers 25–26).

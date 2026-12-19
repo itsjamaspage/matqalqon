@@ -259,33 +259,70 @@ body.present #left,body.present .hint,body.present #tgL{display:none}
 body.present .hd h1{font-size:clamp(30px,3.4vw,52px)}
 body.present .lbl{font-size:15px}body.present .lbl.tk{font-size:12px}
 body.present .prm label,body.present .rd{font-size:14px}
-/* ----- mobile ----- */
+/* ----- phones and small tablets: everything on one screen, no page scroll (teacher review 2026-12-19) ----- */
+/* portrait: title, the panes (drawing, theory …), then a bottom panel with the missions as a row of icons and the values */
 @media (max-width:980px){
- #app{display:block;height:auto;padding:0 10px 20px}
- #mtop{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:6;background:rgba(244,246,249,.95);backdrop-filter:blur(6px);padding:8px 2px;border-bottom:1px solid var(--line);margin:0 -10px 8px;padding:8px 12px}
- #mtop b{font-size:17px;font-weight:800;color:var(--acc);flex:1}
+ html,body{height:100%;overflow:hidden}
+ #app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:0 8px 8px;gap:6px}
+ #mtop{display:flex;align-items:center;gap:8px;flex:none;background:rgba(244,246,249,.95);border-bottom:1px solid var(--line);margin:0 -8px;padding:5px 10px;min-height:44px}
+ #mtop b{font-size:16px;font-weight:800;color:var(--acc);flex:1}
  #mtop .lang{border:1px solid var(--line);border-radius:10px}
- #mtop .mb{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:36px;padding:0 10px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
- #left{position:fixed;inset:0 20% 0 0;z-index:12;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:transform .25s}
+ #mtop .mb{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:34px;padding:0 10px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+ #mtop .rotB{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:34px;padding:0 9px;font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px;color:var(--ink)}
+ #left{position:fixed;inset:0 18% 0 0;max-width:380px;z-index:12;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:transform .25s}
  body.menu #left{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.25)}
  #scrim{display:none;position:fixed;inset:0;z-index:11;background:rgba(18,24,40,.35)}body.menu #scrim{display:block}
- #center{min-height:auto}
- .hd .meta{display:none}.ring{width:32px;height:32px}
- #stage{height:58vh;height:58svh;flex:none}
- .sideT{display:none}
- #panes{display:flex;flex-direction:column;flex:none}
- .pane{flex:none}
- .pane .pb{overflow:visible;padding:10px 14px 18px}
- .dock button{padding:0 10px;font-size:11px;letter-spacing:1px}.dock button span{display:none}.dock button.main span{display:inline}
+ #center{flex:1 1 58%;min-height:0}
+ .hd{gap:8px;padding:2px 0 0;align-items:center}.hd h1{font-size:20px}.hd .sub{font-size:9.5px;letter-spacing:1.2px;margin-top:2px}
+ .ring,.hd .meta,.desc,.chips,#tgL{display:none}
+ .sideT{width:32px;height:32px;margin:0}#tgR{margin-left:auto}
+ #note{margin:4px 0 0;max-width:none}#note .nt{font-size:13px;line-height:1.4;padding:5px 10px;max-height:5.2em;overflow-y:auto}#note .nt b{font-size:10.5px}
+ #panes{grid-auto-flow:row;grid-auto-columns:auto;grid-template-rows:none;grid-auto-rows:minmax(0,1fr);gap:6px;margin-top:4px}
+ .pane .ph{padding:6px 10px 5px;gap:8px}.pane .ph .mi{width:28px;height:28px}.pane h2{font-size:16px}.pane h2 small{font-size:9px}
+ .pane .x2,.pane .spk2{width:32px;height:32px;min-height:32px}.pane .spk2{width:auto;padding:0 9px}.pane .spk2 span{display:none}
+ .pane .pb,body:not(.panes2) .pane .pb{padding:8px 12px 14px}
+ #stage{margin-top:2px}
+ .dock{bottom:6px;padding:3px;gap:2px}.dock button{min-height:32px;padding:0 9px;font-size:11px;letter-spacing:1px}.dock button span{display:none}.dock button.main span{display:inline}
  .dragHint{display:none}
- #right{margin-top:12px;overflow:visible}
- .rtop .aiPill{display:none}
- body.present #app{display:block}
+ #right{flex:0 0 40%;min-height:0;overflow-y:auto;margin:0}
+ .rtop,.hint{display:none}
+ .msec{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.97);padding:6px 6px 4px;border-bottom:1px solid var(--line)}.msec .sech{display:none}
+ #missions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .ms{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:5px 2px;margin:0;border-radius:10px}
+ .ms .mi{width:28px;height:28px}.ms .mi svg{width:15px;height:15px}
+ .ms small,.ms .ch{display:none}.ms b{font-size:8.5px;letter-spacing:.2px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #right .sec{padding:8px 10px 4px}
+ body.paneTxt #note{display:none}   /* the theory pane says the same; the drawing gets the room */
+ .pane .sch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}.pane .sch button{flex:none;padding:4px 9px}.pane .sch.prc{flex-wrap:wrap}
+ .sth{font-size:17px}.goal{font-size:13px}.pb .tp,.tdef{font-size:14.5px}.why{font-size:15.5px}.uses{font-size:14.5px}.exc .eq{font-size:16px}
+ body.noR #right{display:none}
+ body.present #app{display:flex}
 }
-@media (max-width:420px){#mtop .mb span{display:none}}
+/* landscape phone: like the desktop, the panes beside a narrow panel; the topic list is a drawer (◧) */
+@media (max-width:980px) and (orientation:landscape){
+ #app{display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:minmax(0,1fr);padding:6px;gap:6px}
+ #mtop{display:none}
+ #tgL{display:grid}
+ #center{min-height:0}#right{min-height:0;height:100%}
+ #panes{grid-auto-flow:column;grid-auto-rows:auto;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #note .nt{max-height:3.9em}
+ .rtop{display:flex;padding:5px 8px;gap:6px}.rtop .aiPill{min-height:30px;font-size:12px}.rtop .st2{display:none}
+ .msec{position:static}
+ body.noR #app,body.present.noR #app{grid-template-columns:minmax(0,1fr)}
+ body.present #app{grid-template-columns:minmax(0,1fr) 260px}
+}
+/* the offer to turn a phone sideways (portrait only) */
+#rot{display:none}
+@media (max-width:980px) and (orientation:portrait){
+ body.rotAsk #rot{display:block;position:fixed;left:10px;right:10px;bottom:12px;z-index:30;background:#1d2433;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:14px;line-height:1.4}
+ #rot b{display:block;font-size:15px;margin-bottom:4px}#rot .row{display:flex;gap:8px;margin-top:10px}
+ #rot button{border:0;border-radius:18px;min-height:36px;padding:0 14px;font-weight:800;font-size:13px}#rot .go{background:var(--acc);color:#fff}#rot .no{background:#ffffff22;color:#fff}
+}
+@media (max-width:420px){#mtop .mb span,#mtop .rotB span{display:none}}
 </style>
-<div id="mtop"><button class="mb" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span id="menuL"></span></button><b>MatQalqon</b><button class="aiPill" id="aiBtn3" style="min-height:34px;padding:0 10px"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI</button></div>
+<div id="mtop"><button class="mb" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span id="menuL"></span></button><b>MatQalqon</b><button class="rotB" id="rotB" aria-label="landscape"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M16.5 2.5A9.5 9.5 0 0 1 21.4 11h1.6A11 11 0 0 0 12 1h-.7l3.8 3.8zM10.2 1.7a1.5 1.5 0 0 0-2.1 0L1.7 8.1a1.5 1.5 0 0 0 0 2.1l12.1 12.1a1.5 1.5 0 0 0 2.1 0l6.4-6.4a1.5 1.5 0 0 0 0-2.1zm4.6 19.2L3.1 9.2l6-6 11.7 11.7zM7.5 21.5A9.5 9.5 0 0 1 2.6 13H1a11 11 0 0 0 11 10h.7l-3.8-3.8z"/></svg><span id="rotL"></span></button><button class="aiPill" id="aiBtn3" style="min-height:34px;padding:0 10px"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>AI</button></div>
 <div id="scrim"></div>
+<div id="rot" role="dialog"><b id="rotH"></b><span id="rotP"></span><div class="row"><button class="go" id="rotGo"></button><button class="no" id="rotNo"></button></div></div>
 <div id="app">
  <aside id="left" class="pnl">
   <div class="brand"><svg viewBox="0 0 64 64"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c29f"/><stop offset="1" stop-color="#0e8a73"/></linearGradient></defs><path d="M32 4 56 13v17c0 15-10 26-24 30C18 56 8 45 8 30V13z" fill="url(#bg1)"/><path d="M38 17c-4-1-6 2-6.5 6l-2.5 18c-.5 3-2 4-4.5 3.4" fill="none" stroke="#ffc226" stroke-width="4" stroke-linecap="round"/></svg>
