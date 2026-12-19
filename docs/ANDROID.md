@@ -8,6 +8,7 @@
   - `listen(lang)`: speech dialog, result in `window.__voiceResult(text)`.
 - **Links and file input:** external http(s) links open in the phone's browser or apps. The `<input type=file>` uses `onShowFileChooser`, which offers camera or gallery.
 - **Back button:** closes the AI sheet or lesson first.
+- **Landscape:** the activity starts in landscape (`android:screenOrientation="sensorLandscape"`; either side up), as the owner asked (2026-12-19): the drawing and the text sit side by side, as on a computer.
 - **Accounts:** Google does not allow sign-in inside a WebView, so the app's `login.html` shows a link to the website instead of the Google button. Progress in the app is kept on the phone. Topic locks are still read from Supabase when `settings/config.js` is filled in.
 - **Build:** run the GitHub Actions workflow `Build APK` (debug APK artifact), or open `android/` in Android Studio.
 - **Never built yet:** it was written in an environment without the Android SDK. Expect to fix small compile issues on the first CI run, especially in the voice bridge.

@@ -106,6 +106,12 @@ Step 2c: missions as panes, typed readouts, side toggles (the owner's feedback o
 - [x] **Every Ko'rsatkichlar value of 1.1 can be typed** (all 8 steps): z, a, b, z̄, −z, |z|, arg z, the trigonometric form, z₂, z₁ ± z₂, |z₁ − z₂|, z₁·z₂, w, |z·w|, arg(z·w), |zⁿ|, arg zⁿ, zⁿ, ⁿ√r, the first root's angle, the step 2π/n, w₀…w₂, e^{iφ}, r·e^{iφ}, b, x, x·ln b, b^{ix}. The drawing follows. A new modulus keeps the angle and a new angle keeps the modulus; a bare angle number means degrees (π/3 or "rad" for radians). Values outside a slider's range are kept at its edge, with a note. |b^{ix}| = 1 stays read-only (it is always 1). The parser (`parseC` in `kit.js`) reads 3+2i, 2,5−i, √13, π/3, 60°, 2(cos 60° + i sin 60°), √13·e^(i·33,69°), (1+i)^4, and the value as shown ("π/3 (60°)", "arctg(2/3) ≈ 33,69°").
 - [x] **Two buttons hide and show the side panels** (wide screens): ◧ left of the title hides the topic list, ◨ right of it hides the missions panel. The choice is remembered on the device.
 - [ ] The other topics' readouts are still read-only (step 3).
+
+Step 2d: "why" first, and phones (the owner's check on an iPhone, 2026-12-19; `docs/TEACHER_REVIEW.md` #25–26)
+- [x] **Every topic opens with "Nima uchun kerak?" beside the drawing**: from the list, ‹ ›, the keys, a link or the first page load. The teacher reads it (or presses Listen), then Nazariya. A language change keeps the panes.
+- [x] **Phones use one screen, no page scroll.** Portrait: a slim title, the panes (two stack top and bottom; the step note hides while a text pane is open), then a bottom panel with the five missions as one row of icons and the values below. ◨ hides the bottom panel for a full-screen pane.
+- [x] **Landscape phones look like the desktop:** panes side by side, the panel on the right, ◧ opens the topic list.
+- [x] **The landscape offer:** a portrait phone shows a card once per visit, and a ↻ button in the top bar. On Android browsers it switches to full screen and locks landscape; an iPhone does not let a web page turn the screen, so it asks to turn the phone by hand. The APK starts in landscape.
 Step 3: the same for the other topics, then
 - [x] Type your own sequence in 2.1 (`aₙ = …` box with 7 presets). The limit is found numerically (a(10⁵), a(10⁶), a(10⁶+1) agree), so N(ε) and the ε band follow; a sequence without a limit says so. (PR #7)
 - [ ] Your own function wherever another scene has a fixed one (#8).
