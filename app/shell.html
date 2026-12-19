@@ -91,6 +91,9 @@ body{font-family:Outfit,Nunito,system-ui,sans-serif;background:radial-gradient(1
 .popts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .popts button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 10px;font-size:12px;font-weight:700;min-height:30px}
 .popts button.on{background:var(--tc,var(--acc));border-color:var(--tc,var(--acc));color:#fff}
+.prm .fx{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:700 14px ui-monospace,Menlo,monospace;color:var(--tc,var(--acc));background:#f7f8fb}
+.prm .fx.bad{border-color:#e5484d;background:#fdecec}
+.fps button{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
 .rd{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f2f5;font-size:12px}
 .rd .ic{width:18px;height:18px;border-radius:50%;border:1.5px solid #c9cfd9;display:grid;place-items:center;font-size:9px;color:var(--mut)}
 .rd .k{font-weight:700;letter-spacing:.3px;color:#475066;overflow-wrap:anywhere}
@@ -137,6 +140,11 @@ body{font-family:Outfit,Nunito,system-ui,sans-serif;background:radial-gradient(1
 .rj li b{color:var(--tc);font-variant-numeric:tabular-nums;flex:none}.rj li small{margin-left:auto;color:var(--mut);white-space:nowrap;font-size:12px}
 .tplan{margin:-2px 0 6px 50px;padding:0;list-style:none;font-size:11.5px;color:var(--mut);line-height:1.35}
 .tplan li{padding:3px 0;cursor:pointer}.tplan li b{color:var(--tc);margin-right:5px}.tplan li:hover{color:var(--ink)}
+/* the textbook's explanation of the current step, above the drawing (scene.note) */
+#note{margin:10px 6px 0;max-width:820px}#note:empty{display:none}
+#note .nt{background:#fff;border:1px solid var(--line);border-left:4px solid var(--tc,var(--acc));border-radius:12px;padding:8px 12px;font-size:14.5px;line-height:1.5;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+#note .nt b{display:flex;gap:8px;align-items:baseline;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--tc,var(--acc));margin-bottom:2px}#note .nt b small{margin-left:auto;color:var(--mut);letter-spacing:0;text-transform:none;font-weight:600}
+body.tlocked #note{display:none}
 /* ----- glossary, voice, screenshots ----- */
 .qm{border:1.5px solid #c9cfd9;background:#fff;color:var(--mut);border-radius:50%;width:17px;height:17px;min-height:0;padding:0;font:800 10px/1 Outfit,system-ui,sans-serif;margin-left:6px;vertical-align:1px;display:inline-grid;place-items:center;cursor:help}
 .qm:hover,.qm:focus{border-color:var(--tc,var(--acc));color:var(--tc,var(--acc))}
@@ -242,6 +250,7 @@ body.present .prm label,body.present .rd{font-size:14px}
    <div class="meta" id="tMeta"></div></div>
   <p class="desc" id="tDesc"></p><span class="tbadge" id="tBadge"></span>
   <div class="chips" id="tChips"></div>
+  <div id="note"></div>
   <div id="stage"><div id="lockCard"></div>
    <div class="dock"><button class="nav" id="prevT" aria-label="prev">‹</button>
     <button id="resetV"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span id="resetL"></span></button>

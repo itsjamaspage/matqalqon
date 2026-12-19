@@ -1,5 +1,5 @@
 // ===== 32 interactive scenes, one per textbook section =====
-import { COL, fmtN as F, simpson } from './kit.js';
+import { COL, fmtN as F, simpson, compileFn } from './kit.js';
 
 const tr = o => typeof o === 'string' ? o : (o[(window.MQ && window.MQ.lang()) || 'uz'] || o.uz);
 const W = (uz, ru, en) => ({ uz, ru, en });
@@ -42,6 +42,30 @@ SC.complex = {
            { k: 't', l: W('w ning burchagi θ, °', 'угол w: θ, °', 'angle of w: θ, °'), min: -180, max: 180, step: 1, v: 90, show: p => p.st === 3 },
            { k: 'n', l: 'n (zⁿ)', min: 1, max: 8, step: 1, v: 3, show: p => p.st === 4 }],
   play: { k: 't', from: -180, to: 180, dur: 10 },
+  // the textbook's explanation of each step, shown above the drawing (teacher review #5); keys = step
+  notes: {
+    1: { pg: 7, t: W("1.1.1 Kompleks sonning geometrik shakli", "1.1.1 Геометрическое изображение", "1.1.1 The geometric form"),
+         d: W("$z=a+bi$ soni tekislikdagi $(a;\\,b)$ nuqta bilan tasvirlanadi: $Ox$ — haqiqiy o'q, $Oy$ — mavhum o'q. Qo'shma son $\\bar z=a-bi$ — $Ox$ ga nisbatan simmetrik nuqta, qarama-qarshi son $-z=-a-bi$.",
+              "Число $z=a+bi$ изображается точкой $(a;\\,b)$ плоскости: $Ox$ — действительная ось, $Oy$ — мнимая. Сопряжённое $\\bar z=a-bi$ — точка, симметричная относительно $Ox$; противоположное $-z=-a-bi$.",
+              "The number $z=a+bi$ is drawn as the point $(a,\\,b)$ of the plane: $Ox$ is the real axis, $Oy$ the imaginary axis. The conjugate $\\bar z=a-bi$ is the mirror point across $Ox$; the opposite number is $-z=-a-bi$.") },
+    2: { pg: 9, t: W("1.1.2 Modul, argument, trigonometrik shakl", "1.1.2 Модуль, аргумент, тригонометрическая форма", "1.1.2 Modulus, argument, trigonometric form"),
+         d: W("Modul $r=|z|=\\sqrt{a^2+b^2}$ — nuqtadan koordinata boshigacha masofa. Argument $\\varphi$ — $Ox$ dan vektorgacha burchak, $0\\le\\varphi<2\\pi$. $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$, demak $z=r(\\cos\\varphi+i\\sin\\varphi)$.",
+              "Модуль $r=|z|=\\sqrt{a^2+b^2}$ — расстояние от точки до начала координат. Аргумент $\\varphi$ — угол от $Ox$ до вектора, $0\\le\\varphi<2\\pi$. $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$, значит $z=r(\\cos\\varphi+i\\sin\\varphi)$.",
+              "The modulus $r=|z|=\\sqrt{a^2+b^2}$ is the distance from the point to the origin. The argument $\\varphi$ is the angle from $Ox$ to the vector, $0\\le\\varphi<2\\pi$. $a=r\\cos\\varphi,\\ b=r\\sin\\varphi$, so $z=r(\\cos\\varphi+i\\sin\\varphi)$.") },
+    3: { pg: 13, t: W("1.1.4 Ko'paytirish — burish", "1.1.4 Умножение — поворот", "1.1.4 Multiplying is turning"),
+         d: W("Trigonometrik shaklda ko'paytirishda modullar ko'paytiriladi, argumentlar qo'shiladi: $z_1z_2=r_1r_2\\big(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2)\\big)$. $|w|=1$ bo'lsa, $z\\cdot w$ — $z$ ni $\\theta$ burchakka burish.",
+              "При умножении в тригонометрической форме модули перемножаются, аргументы складываются: $z_1z_2=r_1r_2\\big(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2)\\big)$. Если $|w|=1$, то $z\\cdot w$ — поворот $z$ на угол $\\theta$.",
+              "In trigonometric form, moduli multiply and arguments add: $z_1z_2=r_1r_2\\big(\\cos(\\varphi_1+\\varphi_2)+i\\sin(\\varphi_1+\\varphi_2)\\big)$. If $|w|=1$, then $z\\cdot w$ turns $z$ by the angle $\\theta$.") },
+    4: { pg: 13, t: W("1.1.4 Darajaga ko'tarish (Muavr)", "1.1.4 Возведение в степень (Муавр)", "1.1.4 Powers (De Moivre)"),
+         d: W("Muavr formulasi: $z^n=r^n(\\cos n\\varphi+i\\sin n\\varphi)$ — modul $r^n$ ga, argument $n\\varphi$ ga teng. $r>1$ bo'lsa nuqtalar koordinata boshidan uzoqlashadi, $r<1$ bo'lsa yaqinlashadi, $r=1$ bo'lsa aylanada qoladi.",
+              "Формула Муавра: $z^n=r^n(\\cos n\\varphi+i\\sin n\\varphi)$ — модуль $r^n$, аргумент $n\\varphi$. При $r>1$ точки удаляются от начала координат, при $r<1$ приближаются, при $r=1$ остаются на окружности.",
+              "De Moivre's formula: $z^n=r^n(\\cos n\\varphi+i\\sin n\\varphi)$: the modulus is $r^n$, the argument $n\\varphi$. For $r>1$ the points move away from the origin, for $r<1$ they move in, for $r=1$ they stay on the circle.") },
+    5: { pg: 16, t: W("1.1.5 Ko'rsatkichli shakl. Eyler formulasi", "1.1.5 Показательная форма. Формула Эйлера", "1.1.5 Exponential form. Euler's formula"),
+         d: W("Eyler formulasi: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$, shuning uchun $z=re^{i\\varphi}$ — ko'rsatkichli shakl. 3D ko'rinishda balandlik $\\varphi$ ga teng: $\\varphi$ o'sganda nuqta birlik aylana ustida spiral bo'ylab ko'tariladi.",
+              "Формула Эйлера: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$, поэтому $z=re^{i\\varphi}$ — показательная форма. В 3D высота равна $\\varphi$: при росте $\\varphi$ точка поднимается по спирали над единичной окружностью.",
+              "Euler's formula: $e^{i\\varphi}=\\cos\\varphi+i\\sin\\varphi$, so $z=re^{i\\varphi}$ is the exponential form. In 3D the height is $\\varphi$: as $\\varphi$ grows, the point climbs a helix above the unit circle.") },
+  },
+  note(p) { return this.notes[p.st]; },
   init(K) {
     const { V } = K, u = this.u = .5, L = 4.6;
     K.floorGrid(-4 * u, 4 * u, -4 * u, 4 * u, u, -.002);
@@ -118,32 +142,53 @@ SC.complex = {
 };
 const sup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
 
-// ---------- 2.1 sequence limit with epsilon band ----------
+// ---------- 2.1 sequence limit with epsilon band; the sequence can be typed (teacher review #8) ----------
 SC.seq = {
   cam: [0.5, 2.2, 10.5], tgt: [0, .9, 0],
-  params: [{ k: 'e', l: 'ε', min: .05, max: 1.2, step: .01, v: .4 }, { k: 'N', l: W('hadlar soni', 'число членов', 'terms shown'), min: 10, max: 60, step: 1, v: 40 }],
-  play: { k: 'e', from: 1.2, to: .05, dur: 7, ease: 'exp' },
-  init(K) {
-    this.c = 1.5; this.sx = 8 / 60; this.sy = 1.6; this.x0 = -4;
-    K.axes2({ x: [0, 8.4], y: [-.6, 3.2], sx: 1, sy: 1, ticks: false, lx: 'n', ly: 'aₙ', ox: 0 }).position.x = this.x0;
+  // formula: a text box above the sliders; presets are buttons. setFormula() is called by app.js with a checked function.
+  formula: { v: '1 + 1,5*(-1)^n/n', l: 'aₙ =', presets: ['1 + 1,5*(-1)^n/n', '1/n', '(n+1)/n', 'n/(2n+1)', '(1+1/n)^n', 'sin(n)/n', '(-1)^n'] },
+  params: [{ k: 'e', l: 'ε', min: .01, max: 1.2, step: .01, v: .4 }, { k: 'N', l: W('hadlar soni', 'число членов', 'terms shown'), min: 10, max: 60, step: 1, v: 40 }],
+  play: { k: 'e', from: 1.2, to: .01, dur: 7, ease: 'exp' },
+  setFormula(f, text) { this.f = f; this.ftext = text; this.study(); },
+  study() {   // the limit, if there is one: a(10⁶) ≈ a(10⁶+1) ≈ a(10⁵)
+    const f = this.f, A = f(1e6), B = f(1e6 + 1), C = f(1e5);
+    this.conv = [A, B, C].every(isFinite) && Math.abs(A - B) < 1e-4 && Math.abs(A - C) < .01 * Math.max(1, Math.abs(A));
+    let L = A; if (this.conv) { const R = Math.round(L * 1000) / 1000; if (Math.abs(L - Math.round(L)) < 2e-3) L = Math.round(L); else if (Math.abs(L - R) < 1e-4) L = R; }
+    this.L = this.conv ? L : NaN;
+  },
+  Nof(e) {   // last n ≤ 20000 with |aₙ − L| ≥ ε
+    if (!this.conv) return NaN; let last = 0; for (let n = 1; n <= 20000; n++) if (!(Math.abs(this.f(n) - this.L) < e)) last = n; return last; },
+  init(K, P) {
+    if (!this.f) this.setFormula(compileFn(this.formula.v), this.formula.v);
+    this.sx = 8 / 60; this.x0 = -4;
+    const vals = []; for (let n = 1; n <= 60; n++) { const v = this.f(n); if (isFinite(v)) vals.push(v); }
+    if (this.conv) vals.push(this.L - .3, this.L + .3);
+    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals); if (hi - lo < 1) hi = lo + 1; const pad = (hi - lo) * .12; lo -= pad; hi += pad;
+    this.lo = lo; this.hi = hi; this.sy = 3.6 / (hi - lo);
+    K.axes2({ x: [0, 8.4], y: [lo, hi], sx: 1, sy: this.sy, ticks: false, lx: 'n', ly: 'aₙ', ox: 0 }).position.x = this.x0;
     this.band = K.box(COL.teal, { transparent: true, opacity: .16, depthWrite: false });
-    this.lim = K.line(null, COL.teal, true); this.ll = K.label('a = 1', 'pt teal');
-    this.balls = []; this.stems = [];
+    this.lim = K.line(null, COL.teal, true); this.ll = K.label('', 'pt teal');
+    this.balls = [];
     for (let i = 0; i < 60; i++) { this.balls.push(K.sphere(.07, COL.org)); }
     this.stem = K.add(new K.THREE.LineSegments(new K.THREE.BufferGeometry(), new K.THREE.LineBasicMaterial({ color: 0x9aa3b5 }))); this.nl = K.line(null, COL.pur, true); this.nlab = K.label('N', 'pt pur');
   },
   update(K, p) {
-    const { P } = K, a = n => 1 + this.c * Math.pow(-1, n) / n, X = n => this.x0 + n * this.sx, Y = v => v * this.sy;
-    this.band.scale.set(8.2, Y(2 * p.e), 1.2); this.band.position.set(this.x0 + 4.1, Y(1), 0);
-    K.setLine(this.lim, [P(this.x0, Y(1)), P(this.x0 + 8.2, Y(1))]); this.ll.position.copy(P(this.x0 + 8.5, Y(1)));
-    const Ne = Math.floor(this.c / p.e), seg = [];
-    this.balls.forEach((b, i) => { const n = i + 1; b.visible = n <= p.N; if (!b.visible) return;
-      b.position.copy(P(X(n), Y(a(n)))); b.material = K.mat(n > Ne ? COL.teal : COL.org); seg.push(P(X(n), 0), P(X(n), Y(a(n)))); });
+    const { P } = K, X = n => this.x0 + n * this.sx, Y = v => v * this.sy, L = this.L, ok = this.conv;
+    [this.band, this.lim, this.ll, this.nl, this.nlab].forEach(o => o.visible = ok);
+    if (ok) { this.band.scale.set(8.2, Math.max(.002, Y(2 * p.e)), 1.2); this.band.position.set(this.x0 + 4.1, Y(L), 0);
+      K.setLine(this.lim, [P(this.x0, Y(L)), P(this.x0 + 8.2, Y(L))]); this.ll.position.copy(P(this.x0 + 8.6, Y(L))); this.ll.userData.set('a = ' + F(L, 3)); }
+    const Ne = this.Nof(p.e), seg = [];
+    this.balls.forEach((b, i) => { const n = i + 1, v = this.f(n); b.visible = n <= p.N && isFinite(v) && v >= this.lo && v <= this.hi; if (!b.visible) return;
+      b.position.copy(P(X(n), Y(v))); b.material = K.mat(ok && n > Ne ? COL.teal : COL.org); seg.push(P(X(n), Y(Math.max(this.lo, Math.min(this.hi, 0)))), P(X(n), Y(v))); });
     this.stem.geometry.dispose(); this.stem.geometry = new K.THREE.BufferGeometry().setFromPoints(seg);
-    const xn = X(Math.min(Ne, 60) + .5); K.setLine(this.nl, [P(xn, -.3), P(xn, Y(2.7))]); this.nlab.position.copy(P(xn, Y(2.85))); this.nlab.userData.set('N = ' + Ne);
+    if (ok) { const xn = X(Math.min(Ne, 60) + .5); K.setLine(this.nl, [P(xn, Y(this.lo)), P(xn, Y(this.hi))]); this.nlab.position.copy(P(xn, Y(this.hi) + .2)); this.nlab.userData.set('N = ' + (Ne > 60 ? Ne + ' →' : Ne)); }
   },
-  read(p) { const Ne = Math.floor(1.5 / p.e); return [['ε', F(p.e), p.e / 1.2], ['N(ε)', String(Ne), clamp(Ne / 30, 0, 1)],
-    [W('n > N da |aₙ − 1| < ε', 'при n > N |aₙ − 1| < ε', 'for n > N, |aₙ − 1| < ε'), '✓', null], ['aₙ = 1 + 1,5·(−1)ⁿ/n', '', null]]; }
+  read(p) {
+    const ft = 'aₙ = ' + this.ftext;
+    if (!this.conv) return [[ft, '', null], [W('limit', 'предел', 'limit'), W("yo'q (yaqinlashmaydi)", 'нет (расходится)', 'none (diverges)'), null], ['ε', F(p.e), p.e / 1.2]];
+    const Ne = this.Nof(p.e);
+    return [[ft, '', null], ['lim aₙ = a', F(this.L, 4), null], ['ε', F(p.e), p.e / 1.2], ['N(ε)', Ne >= 20000 ? '> 20000' : String(Ne), clamp(Ne / 60, 0, 1)],
+      [W('n > N da |aₙ − a| < ε', 'при n > N |aₙ − a| < ε', 'for n > N, |aₙ − a| < ε'), '✓', null]]; }
 };
 
 // ---------- 2.2 remarkable limits: sin x / x and (1+x)^(1/x) ----------

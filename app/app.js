@@ -10,7 +10,7 @@ const U = {
    seen: "Ko'rilgan mavzular", lsn: 'Test darslari', step: 'Keyingi qadam', all: "Hammasini ko'rsatish", ans: 'Javob', exN: n => `${n}-misol`,
    lessons: "Shu mavzuga bog'liq test darslari", noles: "Bu bo'lim uchun test darslari yo'q (u 1-semestrda o'tilgan yoki sillabusda alohida dars emas). Pastdagi tugma bilan AI yangi misollar tuzib beradi.",
    aigen: 'AI bilan 5 ta yangi misol', aigenq: t => `"${t}" mavzusi bo'yicha har xil qiyinlikdagi 5 ta yangi misol tuz. Har biri uchun: shart, qadamma-qadam qisqa yechim va javob. O'zbek tilida, formulalar LaTeX ($...$) bilan.`,
-   semN: n => `${n}-semestr`, p1: '1-qism', p2: '2-qism', pa: 'Amaliy', ai: 'AI yordamchi', on: 'Claude ulangan', off: "AI ilovalari orqali", t: '§', verified: 'Misollar javobi SymPy bilan tekshirilgan', plan: 'Reja', pgS: p => `${p}-bet` },
+   semN: n => `${n}-semestr`, p1: '1-qism', p2: '2-qism', pa: 'Amaliy', ai: 'AI yordamchi', on: 'Claude ulangan', off: "AI ilovalari orqali", t: '§', verified: 'Misollar javobi SymPy bilan tekshirilgan', plan: 'Reja', pgS: p => `${p}-bet`, fbad: "Formulani o'qib bo'lmadi. Ishlating: n, sonlar, + − * / ^, ( ), sin, cos, tg, sqrt, ln, exp, pi, e", fhint: "O'z formulangizni yozing yoki tanlang" },
  ru: { brandSub: 'Математический анализ · 3D', teacher: 'Преподаватель', teacherOn: 'Режим преподавателя', nextT: 'Открыть следующую тему', lockedS: 'Ещё закрыта', lockedH: 'Эта тема пока закрыта', lockedP: 'Преподаватель откроет её на занятии. А пока повторите открытые темы.', closedForSt: 'Закрыта для студентов', openForSt: 'Открыта студентам', openT: 'Открыть студентам', lockT: 'Закрыть', lockCh: 'Закрыть главу', openCh: 'Открыть главу', closedT: 'Закрыто', openedT: 'Открыто', noSave: 'Изменено только на этом устройстве: чтобы сохранить, откройте по ссылке claude.ai, войдя в аккаунт.', saveFail: 'Не сохранено — проверьте интернет.', noDb: 'Режим преподавателя работает по ссылке claude.ai после входа в аккаунт.', teacherOk: 'Режим преподавателя включён: нажимайте на замки.', onlyTeacher: 'Эта кнопка только для преподавателя.', allOpen: 'Все темы открыты.', lay: 'Кривые', lreset: 'сбросить', lhint: 'Нажмите на название — выделится только эта кривая. Кривую в сцене можно взять и отодвинуть в сторону.', ch: 'глава', pg: p => `учебник, с. ${p}`, sil: 'силлабус', ov: 'Показатели', ms: 'Миссии',
    why: 'Зачем это нужно?', why_d: 'История и где применяется', hist: 'Когда и зачем появилось?', uses: 'Где применяется в жизни?', short: 'Коротко', listenS: 'Слушать', th: 'Теория', th_d: 'Основные формулы', ex: '5 примеров', ex_d: 'Решение по шагам', pr: 'Практика', pr_d: 'Тестовые уроки и новые примеры от ИИ',
    reset: 'Вид', play: 'Пуск', pause: 'Пауза', spin: 'Вращать', pres: 'Презентация', exitp: 'Выход', menu: 'Темы', sel: 'ВЫБРАНО',
@@ -18,7 +18,7 @@ const U = {
    seen: 'Просмотрено тем', lsn: 'Тестовые уроки', step: 'Следующий шаг', all: 'Показать всё', ans: 'Ответ', exN: n => `Пример ${n}`,
    lessons: 'Тестовые уроки по этой теме', noles: 'Для этого раздела тестовых уроков нет (он пройден в 1-м семестре или не выделен в силлабусе). Кнопка ниже попросит ИИ составить новые примеры.',
    aigen: '5 новых примеров от ИИ', aigenq: t => `Составь 5 новых примеров разной сложности по теме «${t}». Для каждого: условие, краткое решение по шагам и ответ. На русском, формулы в LaTeX ($...$).`,
-   semN: n => `${n}-й семестр`, p1: 'Часть 1', p2: 'Часть 2', pa: 'Практика', ai: 'ИИ-помощник', on: 'Claude подключён', off: 'Через ИИ-приложения', t: '§', verified: 'Ответы примеров проверены SymPy', plan: 'План', pgS: p => `с. ${p}` },
+   semN: n => `${n}-й семестр`, p1: 'Часть 1', p2: 'Часть 2', pa: 'Практика', ai: 'ИИ-помощник', on: 'Claude подключён', off: 'Через ИИ-приложения', t: '§', verified: 'Ответы примеров проверены SymPy', plan: 'План', pgS: p => `с. ${p}`, fbad: 'Не удалось прочитать формулу. Можно: n, числа, + − * / ^, ( ), sin, cos, tg, sqrt, ln, exp, pi, e', fhint: 'Введите свою формулу или выберите' },
  en: { brandSub: 'Calculus · 3D', teacher: 'Teacher', teacherOn: 'Teacher mode', nextT: 'Open next topic', lockedS: 'Not open yet', lockedH: 'This topic is still locked', lockedP: 'Your teacher will open it in class. Meanwhile, review the open topics.', closedForSt: 'Locked for students', openForSt: 'Open to students', openT: 'Open to students', lockT: 'Lock', lockCh: 'Lock chapter', openCh: 'Open chapter', closedT: 'Locked', openedT: 'Opened', noSave: 'Changed on this device only: to save, open the claude.ai link while signed in.', saveFail: 'Not saved. Check the internet connection.', noDb: 'Teacher mode works on the claude.ai link while signed in.', teacherOk: 'Teacher mode is on: tap the lock icons.', onlyTeacher: 'This button is for the teacher only.', allOpen: 'All topics are open.', lay: 'Curves', lreset: 'reset', lhint: 'Tap a name to highlight only that curve. Grab a curve in the scene and drag it aside.', ch: 'chapter', pg: p => `textbook p. ${p}`, sil: 'syllabus', ov: 'Overview', ms: 'Missions',
    why: 'Why do we need it?', why_d: 'Its history and where it is used', hist: 'When and why was it created?', uses: 'Where is it used in real life?', short: 'In short', listenS: 'Listen', th: 'Theory', th_d: 'Key formulas', ex: '5 examples', ex_d: 'Step-by-step solutions', pr: 'Practice', pr_d: 'Quiz lessons and new problems from AI',
    reset: 'View', play: 'Play', pause: 'Pause', spin: 'Spin', pres: 'Present', exitp: 'Exit', menu: 'Topics', sel: 'SELECTED',
@@ -26,7 +26,7 @@ const U = {
    seen: 'Topics explored', lsn: 'Quiz lessons', step: 'Next step', all: 'Show all', ans: 'Answer', exN: n => `Example ${n}`,
    lessons: 'Quiz lessons for this topic', noles: 'There are no quiz lessons for this section (it was covered in semester 1 or is not a separate syllabus lesson). The button below asks AI to make new problems.',
    aigen: '5 new problems from AI', aigenq: t => `Make 5 new practice problems of different difficulty on "${t}". For each: the problem, a short step-by-step solution and the answer. In English, formulas in LaTeX ($...$).`,
-   semN: n => `Semester ${n}`, p1: 'Part 1', p2: 'Part 2', pa: 'Practical', ai: 'AI helper', on: 'Claude connected', off: 'Via AI apps', t: '§', verified: 'Example answers checked with SymPy', plan: 'Plan', pgS: p => `p. ${p}` } };
+   semN: n => `Semester ${n}`, p1: 'Part 1', p2: 'Part 2', pa: 'Practical', ai: 'AI helper', on: 'Claude connected', off: 'Via AI apps', t: '§', verified: 'Example answers checked with SymPy', plan: 'Plan', pgS: p => `p. ${p}`, fbad: 'Could not read the formula. Use: n, numbers, + − * / ^, ( ), sin, cos, tan, sqrt, ln, exp, pi, e', fhint: 'Type your own formula or pick one' } };
 const u = k => U[B.LANG][k];
 const tx = o => o == null ? '' : typeof o === 'string' ? o : (o[B.LANG] || o.uz);
 const $ = id => document.getElementById(id);
@@ -82,9 +82,21 @@ function renderHead() {
   t.les.forEach(l => { const m = l.match(/S(\d)-(A\d+)/); ch.push(`<span class="chip">${u('sil')} ${m[1]}·${m[2]}</span>`); });
   $('tChips').innerHTML = ch.join('');
 }
+function formulaBox() {   // a scene with a typed formula (teacher review #8), e.g. 2.1 aₙ = …
+  const F_ = curSc.formula; if (!F_) return '';
+  return `<div class="prm frm"><label><span>${B.esc(F_.l)}</span></label><input class="fx" value="${B.esc(curSc.ftext || F_.v)}" spellcheck="false" autocomplete="off" aria-label="${B.esc(F_.l)}" title="${B.esc(u('fhint'))}">`
+    + `<div class="popts fps">${F_.presets.map(p => `<button data-f="${B.esc(p)}" class="${p === (curSc.ftext || F_.v) ? 'on' : ''}">${B.esc(p)}</button>`).join('')}</div></div>`;
+}
+function applyFormula(text, inp) {
+  const f = compileFn(text); let ok = !!f;
+  if (ok) { let good = 0; for (let n = 1; n <= 60; n++) { const v = f(n); if (typeof v === 'number' && isFinite(v)) good++; } ok = good >= 10; }
+  if (!ok) { if (inp) { inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 900); } B.toast && B.toast(u('fbad')); return; }
+  curSc.setFormula(f, text.trim()); stage.load(curSc, Object.assign({}, stage.params));
+  renderParams(); renderReads(); renderLayers(); setPlay(false);
+}
 function renderParams() {
   const P = stage.params;
-  $('params').innerHTML = curSc.params.map(q => {
+  $('params').innerHTML = formulaBox() + curSc.params.map(q => {
     if (q.show && !q.show(P)) return '';
     if (q.opts) return `<div class="prm" data-k="${q.k}"><label><span>${tx(q.l)}${qm(tx(q.l))}</span></label><div class="popts">${q.opts.map((o, j) => `<button data-v="${q.min + j}" class="${P[q.k] === q.min + j ? 'on' : ''}">${tx(o)}</button>`).join('')}</div></div>`;
     return `<div class="prm" data-k="${q.k}"><label><span>${tx(q.l)}${qm(tx(q.l))}</span><input class="num" inputmode="decimal" value="${fmtV(q, P[q.k])}" title="${fmtN(q.min, 2)} … ${fmtN(q.max, 2)}" aria-label="${tx(q.l)}"></label><input type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${P[q.k]}" aria-label="${tx(q.l)}" style="--p:${pct(q, P[q.k])}%"></div>`;
@@ -111,10 +123,12 @@ function commitNum(inp) {
   inp.value = q.step >= 1 ? String(v) : fmtN(v, 4); inp.dataset.shown = inp.value;   // the box shows a rounded value; committing it again must not round the stored one (sqrt(3) stays √3)
   if (curSc.params.some(x => x.show)) renderParams();
 }
+$('params').addEventListener('change', e => { if (e.target.classList.contains('fx')) applyFormula(e.target.value, e.target); });
 $('params').addEventListener('change', e => { const t = e.target; if (t.classList.contains('num') && t.value !== t.dataset.shown) commitNum(t); });
 $('params').addEventListener('keydown', e => { if (e.target.classList.contains('num') && e.key === 'Enter') { e.preventDefault(); commitNum(e.target); e.target.blur(); } });
 $('params').addEventListener('focusin', e => { if (e.target.classList.contains('num')) e.target.select(); });
 $('params').addEventListener('click', e => {
+  const fb = e.target.closest('.fps button'); if (fb) { applyFormula(fb.dataset.f); return; }
   const b = e.target.closest('.popts button'); if (!b) return; const k = b.closest('.prm').dataset.k; stage.set(k, +b.dataset.v); renderParams();
 });
 function renderLayers() {
@@ -141,8 +155,14 @@ function hideGloss() { gpop.style.display = 'none'; gpop._b = null; }
   el.addEventListener('click', e => { const b = e.target.closest('.qm'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (gpop._b === b && gpop.style.display === 'block') hideGloss(); else showGloss(b); }, true);
   el.addEventListener('focusin', e => { const b = e.target.closest('.qm'); if (b) showGloss(b); }); el.addEventListener('focusout', hideGloss); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.qm,#gpop')) hideGloss(); }); window.addEventListener('scroll', hideGloss, true);
+let noteKey = '';
+function renderNote() {   // a scene may explain its current step with the textbook's words: note(P) -> {t, d, pg}
+  const n = curSc.note ? curSc.note(stage.params) : null, key = n ? cur + B.LANG + tx(n.t) : '';
+  if (key === noteKey) return; noteKey = key; const el = $('note');
+  el.innerHTML = n ? `<div class="nt"><b>${B.esc(tx(n.t))}${n.pg ? `<small>${u('pgS')(n.pg)}</small>` : ''}</b><div>${tx(n.d)}</div></div>` : ''; if (n) B.math(el);
+}
 function renderReads() {
-  readQ = false; const rows = curSc.read(stage.params);
+  readQ = false; renderNote(); const rows = curSc.read(stage.params);
   $('reads').innerHTML = rows.map(([k, v, f], i) => {
     const seg = (f === null || f === undefined || !isFinite(f)) ? '' : `<span class="sg">${Array.from({ length: 12 }, (_, j) => `<i class="${j < Math.round(Math.max(0, Math.min(1, f)) * 12) ? 'f' : ''}"></i>`).join('')}</span>`;
     return `<div class="rd"><span class="ic">${'αβγδεζ'[i] || '·'}</span><span class="k">${B.esc(fixDec(tx(k)))}${qm(fixDec(tx(k)))}</span><span class="v">${B.esc(fixDec(tx(v)))}</span>${seg}</div>`;
