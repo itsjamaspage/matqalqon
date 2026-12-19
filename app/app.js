@@ -13,7 +13,7 @@ const U = {
    semN: n => `${n}-semestr`, p1: '1-qism', p2: '2-qism', pa: 'Amaliy', ai: 'AI yordamchi', on: 'Claude ulangan', off: "AI ilovalari orqali", t: '§', verified: 'Misollar javobi SymPy bilan tekshirilgan', plan: 'Reja', pgS: p => `${p}-bet`, fbad: "Formulani o'qib bo'lmadi. Ishlating: n, sonlar, + − * / ^, ( ), sin, cos, tg, sqrt, ln, exp, pi, e", fhint: "O'z formulangizni yozing yoki tanlang", exT: n => `${n} ta misol`, secMin: m => `~${m} daqiqa`, goal: 'Maqsad', chkQ: "O'zingizni tekshiring", showA: "Javobni ko'rsatish", prevS: 'Oldingi', nextS: 'Keyingi',
    taughtB: "✓ Darsda o'tildi", markB: "Darsda o'tildi deb belgilash", taughtT: n => `✓ ${n}: darsda o'tildi deb belgilandi`, untaughtT: n => `${n}: belgi olib tashlandi`, exOf: k => `Shu bo'lim misollari (${k})`, allS: 'Hammasi',
    toTh: 'Nazariya', prInc: "Mashqlar faqat darsda o'tilgan bo'limlardan:", prAll: "Hali hech bir bo'lim o'tildi deb belgilanmagan — mashqlar hamma bo'limlardan. Bo'limni o'tish uchun uni chapdagi ro'yxatdan tanlang va tushuntiring (yoki ✓ tugmasini bosing).", prSelf: 'Mustaqil yechish (javoblari bilan)', taughtL: "yashil — darsda o'tilgan", lesson: (m, k) => `Dars: ${k} bo'lim, ~${m} daqiqa`,
-   dz: 'Chizma', dz_d: "Sahna: aylantiring, nuqtalarni suring", max2: m => `Bir vaqtda 2 ta missiya: «${m}» yopildi`, hideL: "Mavzular ro'yxatini yopish", showL: "Mavzular ro'yxatini ochish", hideR: 'Missiyalar panelini yopish', showR: 'Missiyalar panelini ochish', closeP: 'Yopish',
+   dz: 'Chizma', dz_d: "Sahna: aylantiring, nuqtalarni suring", max2: m => `Bir vaqtda 2 ta missiya: «${m}» yopildi`, hideL: "Mavzular ro'yxatini yopish", showL: "Mavzular ro'yxatini ochish", hideR: 'Missiyalar panelini yopish', showR: 'Missiyalar panelini ochish', closeP: 'Yopish', rotL: 'Gorizontal', rotH: "Telefonni yon tomonga buring", rotP: "Gorizontal holatda chizma va matn yonma-yon, kompyuterdagidek ko'rinadi.", rotGo: "Gorizontal ko'rinish", rotNo: 'Keyinroq', rotFail: "Telefonni qo'lda yon tomonga buring (ekranni avto-burish yoqilgan bo'lsin).",
    rvT: "Qiymatni yozing va Enter bosing: 3+2i, √13, π/3 yoki 60°", rbad: "Qiymatni o'qib bo'lmadi. Misollar: 3+2i, −1,5, √13, π/3, 60°, 2(cos 60° + i sin 60°)", rclamp: (k, a, b) => `${k}: ${a} … ${b} oralig'ida qoldi`,
    aigenS: (t, inc, exc) => `"${t}" mavzusining quyidagi bo'limlari bo'yicha har xil qiyinlikdagi 5 ta yangi misol tuz: ${inc}.` + (exc ? ` Bu bo'limlardan misol berma (ular hali o'tilmagan): ${exc}.` : '') + ` Har biri uchun: shart, qadamma-qadam qisqa yechim va javob. O'zbek tilida, formulalar LaTeX ($...$) bilan.` },
  ru: { brandSub: 'Математический анализ · 3D', teacher: 'Преподаватель', teacherOn: 'Режим преподавателя', nextT: 'Открыть следующую тему', lockedS: 'Ещё закрыта', lockedH: 'Эта тема пока закрыта', lockedP: 'Преподаватель откроет её на занятии. А пока повторите открытые темы.', closedForSt: 'Закрыта для студентов', openForSt: 'Открыта студентам', openT: 'Открыть студентам', lockT: 'Закрыть', lockCh: 'Закрыть главу', openCh: 'Открыть главу', closedT: 'Закрыто', openedT: 'Открыто', noSave: 'Изменено только на этом устройстве: чтобы сохранить, откройте по ссылке claude.ai, войдя в аккаунт.', saveFail: 'Не сохранено — проверьте интернет.', noDb: 'Режим преподавателя работает по ссылке claude.ai после входа в аккаунт.', teacherOk: 'Режим преподавателя включён: нажимайте на замки.', onlyTeacher: 'Эта кнопка только для преподавателя.', allOpen: 'Все темы открыты.', lay: 'Кривые', lreset: 'сбросить', lhint: 'Нажмите на название — выделится только эта кривая. Кривую в сцене можно взять и отодвинуть в сторону.', ch: 'глава', pg: p => `учебник, с. ${p}`, sil: 'силлабус', ov: 'Показатели', ms: 'Миссии',
@@ -26,7 +26,7 @@ const U = {
    semN: n => `${n}-й семестр`, p1: 'Часть 1', p2: 'Часть 2', pa: 'Практика', ai: 'ИИ-помощник', on: 'Claude подключён', off: 'Через ИИ-приложения', t: '§', verified: 'Ответы примеров проверены SymPy', plan: 'План', pgS: p => `с. ${p}`, fbad: 'Не удалось прочитать формулу. Можно: n, числа, + − * / ^, ( ), sin, cos, tg, sqrt, ln, exp, pi, e', fhint: 'Введите свою формулу или выберите', exT: n => `Примеры: ${n}`, secMin: m => `~${m} мин`, goal: 'Цель', chkQ: 'Проверьте себя', showA: 'Показать ответ', prevS: 'Назад', nextS: 'Далее',
    taughtB: '✓ Пройдено на занятии', markB: 'Отметить как пройденное', taughtT: n => `✓ ${n}: отмечено как пройденное`, untaughtT: n => `${n}: отметка снята`, exOf: k => `Примеры этого пункта (${k})`, allS: 'Все',
    toTh: 'Теория', prInc: 'Задания только по пунктам, пройденным на занятии:', prAll: 'Ни один пункт ещё не отмечен как пройденный, поэтому задания по всем пунктам. Чтобы пройти пункт, выберите его в списке слева и объясните (или нажмите ✓).', prSelf: 'Решите сами (с ответами)', taughtL: 'зелёный — пройдено на занятии', lesson: (m, k) => `Занятие: пунктов ${k}, ~${m} мин`,
-   dz: 'Чертёж', dz_d: 'Сцена: вращайте, тяните точки', max2: m => `Одновременно 2 миссии: «${m}» закрыта`, hideL: 'Скрыть список тем', showL: 'Показать список тем', hideR: 'Скрыть панель миссий', showR: 'Показать панель миссий', closeP: 'Закрыть',
+   dz: 'Чертёж', dz_d: 'Сцена: вращайте, тяните точки', max2: m => `Одновременно 2 миссии: «${m}» закрыта`, hideL: 'Скрыть список тем', showL: 'Показать список тем', hideR: 'Скрыть панель миссий', showR: 'Показать панель миссий', closeP: 'Закрыть', rotL: 'Горизонт.', rotH: 'Поверните телефон горизонтально', rotP: 'В горизонтальном положении чертёж и текст стоят рядом, как на компьютере.', rotGo: 'Горизонтальный вид', rotNo: 'Позже', rotFail: 'Поверните телефон вручную (автоповорот экрана должен быть включён).',
    rvT: 'Введите значение и нажмите Enter: 3+2i, √13, π/3 или 60°', rbad: 'Не удалось прочитать значение. Примеры: 3+2i, −1,5, √13, π/3, 60°, 2(cos 60° + i sin 60°)', rclamp: (k, a, b) => `${k}: оставлено в пределах ${a} … ${b}`,
    aigenS: (t, inc, exc) => `Составь 5 новых примеров разной сложности по следующим пунктам темы «${t}»: ${inc}.` + (exc ? ` Не давай примеров по этим пунктам (они ещё не пройдены): ${exc}.` : '') + ` Для каждого: условие, краткое решение по шагам и ответ. На русском, формулы в LaTeX ($...$).` },
  en: { brandSub: 'Calculus · 3D', teacher: 'Teacher', teacherOn: 'Teacher mode', nextT: 'Open next topic', lockedS: 'Not open yet', lockedH: 'This topic is still locked', lockedP: 'Your teacher will open it in class. Meanwhile, review the open topics.', closedForSt: 'Locked for students', openForSt: 'Open to students', openT: 'Open to students', lockT: 'Lock', lockCh: 'Lock chapter', openCh: 'Open chapter', closedT: 'Locked', openedT: 'Opened', noSave: 'Changed on this device only: to save, open the claude.ai link while signed in.', saveFail: 'Not saved. Check the internet connection.', noDb: 'Teacher mode works on the claude.ai link while signed in.', teacherOk: 'Teacher mode is on: tap the lock icons.', onlyTeacher: 'This button is for the teacher only.', allOpen: 'All topics are open.', lay: 'Curves', lreset: 'reset', lhint: 'Tap a name to highlight only that curve. Grab a curve in the scene and drag it aside.', ch: 'chapter', pg: p => `textbook p. ${p}`, sil: 'syllabus', ov: 'Overview', ms: 'Missions',
@@ -39,7 +39,7 @@ const U = {
    semN: n => `Semester ${n}`, p1: 'Part 1', p2: 'Part 2', pa: 'Practical', ai: 'AI helper', on: 'Claude connected', off: 'Via AI apps', t: '§', verified: 'Example answers checked with SymPy', plan: 'Plan', pgS: p => `p. ${p}`, fbad: 'Could not read the formula. Use: n, numbers, + − * / ^, ( ), sin, cos, tan, sqrt, ln, exp, pi, e', fhint: 'Type your own formula or pick one', exT: n => `${n} examples`, secMin: m => `~${m} min`, goal: 'Goal', chkQ: 'Check yourself', showA: 'Show answer', prevS: 'Previous', nextS: 'Next',
    taughtB: '✓ Taught in class', markB: 'Mark as taught', taughtT: n => `✓ ${n}: marked as taught`, untaughtT: n => `${n}: mark removed`, exOf: k => `Examples for this part (${k})`, allS: 'All',
    toTh: 'Theory', prInc: 'Problems only from the parts taught in class:', prAll: 'No part is marked as taught yet, so the problems cover all parts. To teach a part, pick it in the list on the left and explain it (or press ✓).', prSelf: 'Solve on your own (with answers)', taughtL: 'green: taught in class', lesson: (m, k) => `Class: ${k} parts, ~${m} min`,
-   dz: 'Drawing', dz_d: 'The scene: rotate it, drag the points', max2: m => `Two missions at a time: "${m}" was closed`, hideL: 'Hide the topic list', showL: 'Show the topic list', hideR: 'Hide the missions panel', showR: 'Show the missions panel', closeP: 'Close',
+   dz: 'Drawing', dz_d: 'The scene: rotate it, drag the points', max2: m => `Two missions at a time: "${m}" was closed`, hideL: 'Hide the topic list', showL: 'Show the topic list', hideR: 'Hide the missions panel', showR: 'Show the missions panel', closeP: 'Close', rotL: 'Landscape', rotH: 'Turn your phone sideways', rotP: 'In landscape the drawing and the text sit side by side, as on a computer.', rotGo: 'Landscape view', rotNo: 'Later', rotFail: 'Turn the phone sideways by hand (screen auto-rotate must be on).',
    rvT: 'Type a value and press Enter: 3+2i, √13, π/3 or 60°', rbad: 'Could not read the value. Examples: 3+2i, −1.5, √13, π/3, 60°, 2(cos 60° + i sin 60°)', rclamp: (k, a, b) => `${k}: kept within ${a} … ${b}`,
    aigenS: (t, inc, exc) => `Make 5 new practice problems of different difficulty on these parts of the topic "${t}": ${inc}.` + (exc ? ` Do not use these parts (they have not been taught yet): ${exc}.` : '') + ` For each: the problem, a short step-by-step solution and the answer. In English, formulas in LaTeX ($...$).` } };
 const u = k => U[B.LANG][k];
@@ -83,14 +83,16 @@ $('list').addEventListener('click', e => {
   if (c) { const ids = TOPICS.filter(x => x.ch === +c.dataset.ch).map(x => x.id); toggleLock(ids, ids.every(id => !isLocked(id))); return; }
   const li = e.target.closest('.tplan li');
   if (li) { if (li.dataset.s !== undefined) goSec(+li.dataset.s, true); else showM('th'); document.body.classList.remove('menu'); return; }
-  const b = e.target.closest('.ti'); if (!b) return; const again = +b.dataset.i === cur; select(+b.dataset.i); document.body.classList.remove('menu');
+  const b = e.target.closest('.ti'); if (!b) return; select(+b.dataset.i); document.body.classList.remove('menu');
   // a topic with a full lesson starts with "Why do we need it?" (teacher review), once per visit
-  const t = TOPICS[cur]; if (!again && (t.sec || []).length && !WHY_SHOWN[t.id] && !(isLocked(t.id) && !LOCK.teacher)) { WHY_SHOWN[t.id] = 1; setSel(['why', 'dz']); } });
+});
 $('list').addEventListener('keydown', e => { const li = e.target.closest('.tplan li'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); li.click(); } });
-const WHY_SHOWN = {};
 
+let firstSel = true;
 function select(i, fromHash) {
-  cur = (i + TOPICS.length) % TOPICS.length; const t = TOPICS[cur]; curSc = SC[t.sc];
+  const old = cur; cur = (i + TOPICS.length) % TOPICS.length;
+  // every topic opens with "Why do we need it?" beside the drawing: the teacher reads it, then theory starts (teacher review 2026-12-19)
+  if (firstSel || cur !== old) SEL = ['why', 'dz']; firstSel = false; const t = TOPICS[cur]; curSc = SC[t.sc];
   document.documentElement.style.setProperty('--tc', t.col);
   const P = {}; curSc.params.forEach(q => P[q.k] = q.v);
   stage.load(curSc, P);
@@ -399,7 +401,6 @@ function showM(m, opt = {}) {   // open a mission pane; opt.replace: the pane it
     SEL = L; layout();
   }
   if (m !== 'dz') renderPane(m, opt);
-  if (!opt.auto && window.matchMedia && matchMedia('(max-width:980px)').matches) pane(m).scrollIntoView({ block: 'start' });   // phones: the panes stack above the missions
 }
 // show the chosen panes; re-render a text pane that was drawn for another topic or language
 function layout(fresh) {
@@ -488,8 +489,25 @@ function sides(save) {
   if (save) try { localStorage.setItem('matqalqon-sides', JSON.stringify({ L, R })); } catch (e) {}
 }
 try { const s = JSON.parse(localStorage.getItem('matqalqon-sides') || 'null'); if (s) { document.body.classList.toggle('noL', !!s.L); document.body.classList.toggle('noR', !!s.R); } } catch (e) {}
-$('tgL').onclick = () => { document.body.classList.toggle('noL'); sides(true); };
+const small = () => window.matchMedia && matchMedia('(max-width:980px)').matches;
+$('tgL').onclick = () => { if (small()) { document.body.classList.toggle('menu'); return; } document.body.classList.toggle('noL'); sides(true); };
 $('tgR').onclick = () => { document.body.classList.toggle('noR'); sides(true); };
+
+// ----- phones: offer the landscape layout (teacher review 2026-12-19) -----
+// A web page cannot turn the phone by itself: Android browsers can after a tap (full screen + orientation lock), iPhones cannot,
+// so the card asks once per visit and explains. The APK starts in landscape (AndroidManifest).
+const portraitPhone = () => window.matchMedia && matchMedia('(max-width:980px) and (orientation:portrait)').matches;
+async function goLandscape() {
+  document.body.classList.remove('rotAsk'); try { sessionStorage.setItem('matqalqon-rot', '1'); } catch (e) {}
+  try {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
+    await screen.orientation.lock('landscape');
+  } catch (e) { if (portraitPhone()) B.toast(u('rotFail')); }
+}
+function rotTexts() { $('rotL').textContent = u('rotL'); $('rotH').textContent = u('rotH'); $('rotP').textContent = u('rotP'); $('rotGo').textContent = u('rotGo'); $('rotNo').textContent = u('rotNo'); }
+$('rotB').onclick = goLandscape; $('rotGo').onclick = goLandscape;
+$('rotNo').onclick = () => { document.body.classList.remove('rotAsk'); try { sessionStorage.setItem('matqalqon-rot', '1'); } catch (e) {} };
+try { if (portraitPhone() && !sessionStorage.getItem('matqalqon-rot')) setTimeout(() => { if (portraitPhone()) document.body.classList.add('rotAsk'); }, 1200); } catch (e) {}
 
 // ----- AI -----
 [$('aiBtn2'), $('aiBtn3')].forEach(b => b.onclick = () => B.openAI(''));
@@ -502,7 +520,7 @@ function statics() {
   ['brandSub', 'ov', 'ms', 'hint', 'drag'].forEach(k => { const el = $(k === 'drag' ? 'dragHint' : k === 'ov' ? 'ovL' : k === 'ms' ? 'msL' : k === 'hint' ? 'hintL' : k); if (el) el.textContent = u(k); });
   $('resetL').textContent = u('reset'); $('presL').textContent = document.body.classList.contains('present') ? u('exitp') : u('pres');
   $('seenL').textContent = u('seen'); $('nextL').textContent = u('nextT'); lockView(); $('lsnL').textContent = u('lsn'); $('aiL').textContent = u('ai'); $('menuL').textContent = u('menu');
-  renderMissions(); aiState(); sides();
+  renderMissions(); aiState(); sides(); rotTexts();
 }
 let lastLang = B.LANG;
 B.onHome = () => { statics(); if (B.LANG !== lastLang) { lastLang = B.LANG; select(cur, true); } else { renderList(); renderHead(); renderParams(); renderReads(); renderLayers(); setPlay(stage.playing); } };
