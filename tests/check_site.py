@@ -1,6 +1,6 @@
 # The CI gate: one strict check of the built site. Exits 1 on any failure (the scripts in tests/tools/ only print).
 # Covers: every scene loads and every drag handle moves its value (all topics unlocked for the test),
-# typed values, readouts and mission sheets in uz/ru/en without undefined/NaN, 5 examples per topic,
+# typed values, typed readouts (1.1), mission panes and side toggles in uz/ru/en without undefined/NaN, 5 examples per topic,
 # glossary popovers, teacher locks (mocked claude.ai db), and no JavaScript errors anywhere.
 import asyncio, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from helpers import ROOT, route
@@ -89,13 +89,14 @@ async def sheets(b, ids):
                     want = await pg.evaluate(f'MQ3.TOPICS[{i}].ex.length')
                     check(f'{lang} {tid} shows all {want} worked examples (at least 5)', want >= 5 and await pg.locator('.exc').count() == want)
                     await pg.evaluate("document.querySelectorAll('.exc .al').forEach(b => b.click())")
-                txt = await pg.inner_text('#sheet')
-                check(f'{lang} {tid} {m} sheet has text', len(txt.strip()) > 40)
-                check(f'{lang} {tid} {m} sheet has no undefined/NaN', not BAD.search(txt), (BAD.search(txt) or [''])[0])
-                await pg.click('#shX')
+                check(f'{lang} {tid} {m} mission is highlighted', await pg.locator(f'.ms.on[data-m="{m}"]').count() == 1)
+                txt = await pg.inner_text(f'.pane[data-m="{m}"]')
+                check(f'{lang} {tid} {m} pane has text', len(txt.strip()) > 40)
+                check(f'{lang} {tid} {m} pane has no undefined/NaN', not BAD.search(txt), (BAD.search(txt) or [''])[0])
+                await pg.click(f'.pane[data-m="{m}"] .x2')
         check(f'no JavaScript errors (sheets, {lang})', not errs, str(errs[:3]))
         await pg.close()
-    print('sheets: 32 topics x 4 missions x 3 languages')
+    print('mission panes: 32 topics x 4 missions x 3 languages')
 
 async def lessons(b, ids):
     # topics with a full lesson (content/topics/sections.py): each subsection's theory, its scene step, the ‹ › buttons,
@@ -108,22 +109,80 @@ async def lessons(b, ids):
             await pg.evaluate(f'MQ3.select({i})'); await pg.wait_for_timeout(80)
             check(f'{lang} {tid} lesson adds up to 80 minutes', sum(x['min'] for x in S) == 80)
             await pg.click(f'.tplan li[data-s="{len(S) - 1}"]'); await pg.wait_for_timeout(120)
-            check(f'{lang} {tid} a subsection in the list opens its theory', (await pg.inner_text('#shB .sth')).startswith(S[-1]['n']))
+            TH = '.pane[data-m="th"] .pb'
+            check(f'{lang} {tid} a subsection in the list opens its theory', (await pg.inner_text(TH + ' .sth')).startswith(S[-1]['n']))
             check(f'{lang} {tid} a subsection in the list moves the scene', await pg.evaluate('MQ3.stage.params.st') in S[-1]['st'])
             for j in range(len(S) - 1, -1, -1):
-                txt = await pg.inner_text('#shB')
-                check(f'{lang} {tid} {S[j]["n"]} theory has text', len(txt) > 400 and (await pg.inner_text('#shB .sth')).startswith(S[j]['n']), str(len(txt)))
+                txt = await pg.inner_text(TH)
+                check(f'{lang} {tid} {S[j]["n"]} theory has text', len(txt) > 400 and (await pg.inner_text(TH + ' .sth')).startswith(S[j]['n']), str(len(txt)))
                 check(f'{lang} {tid} {S[j]["n"]} theory has no undefined/NaN', not BAD.search(txt), (BAD.search(txt) or [''])[0])
                 check(f'{lang} {tid} {S[j]["n"]} scene step', await pg.evaluate('MQ3.stage.params.st') in S[j]['st'])
-                if j: await pg.click('#shB .sp'); await pg.wait_for_timeout(80)
-            await pg.click('#shB .tgb'); await pg.wait_for_timeout(80)   # mark the first subsection as taught
-            await pg.click('#shX'); await pg.click('.ms[data-m="pr"]'); await pg.wait_for_timeout(80)
-            check(f'{lang} {tid} practice uses only taught subsections', await pg.locator('#shB .prc .on').count() == 1 and await pg.locator('#shB .qa').count() == len(S[0]['q']) + await pg.evaluate(f"MQ3.TOPICS[{i}].ex.filter(e => e.sec === '{S[0]['n']}').length"))
+                if j: await pg.click(TH + ' .sp'); await pg.wait_for_timeout(80)
+            await pg.click(TH + ' .tgb'); await pg.wait_for_timeout(80)   # mark the first subsection as taught
+            await pg.click('.ms[data-m="pr"]'); await pg.wait_for_timeout(80)
+            PR = '.pane[data-m="pr"] .pb'
+            check(f'{lang} {tid} practice uses only taught subsections', await pg.locator(PR + ' .prc .on').count() == 1 and await pg.locator(PR + ' .qa').count() == len(S[0]['q']) + await pg.evaluate(f"MQ3.TOPICS[{i}].ex.filter(e => e.sec === '{S[0]['n']}').length"))
             check(f'{lang} {tid} the taught subsection is marked in the list', await pg.locator('.tplan li.tg').count() == 1)
-            await pg.click('#shX')
+            await pg.click('.pane[data-m="pr"] .x2'); await pg.click('.pane[data-m="th"] .x2')
         check(f'no JavaScript errors (lessons, {lang})', not errs, str(errs[:3]))
         await pg.close()
     print('lessons: every subsection in 3 languages')
+
+async def panes(b):
+    # missions are toggles; one fills the center, two sit side by side, a third closes the oldest, none leaves the drawing
+    pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','uz');", '#1.1')
+    on = lambda: pg.evaluate("[...document.querySelectorAll('.pane.on')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(p => p.dataset.m)")
+    wid = lambda: pg.evaluate("[...document.querySelectorAll('.pane.on')].map(p => Math.round(p.getBoundingClientRect().width / document.getElementById('panes').getBoundingClientRect().width * 100))")
+    check('panes: the drawing fills the center at first', await on() == ['dz'] and await wid() == [100], str(await on()))
+    await pg.click('.ms[data-m="th"]'); await pg.wait_for_timeout(150)
+    check('panes: theory + drawing side by side, theory on the left', await on() == ['th', 'dz'] and all(45 <= w <= 55 for w in await wid()), str(await on()) + str(await wid()))
+    check('panes: chosen missions are highlighted', await pg.locator('.ms.on').count() == 2)
+    await pg.click('.ms[data-m="th"]'); await pg.wait_for_timeout(150)
+    check('panes: pressing theory again leaves the whole drawing', await on() == ['dz'])
+    await pg.click('.ms[data-m="th"]'); await pg.click('.ms[data-m="dz"]'); await pg.wait_for_timeout(150)
+    check('panes: theory alone covers the center', await on() == ['th'] and await wid() == [100], str(await on()))
+    await pg.click('.ms[data-m="ex"]'); await pg.click('.ms[data-m="pr"]'); await pg.wait_for_timeout(150)
+    check('panes: at most two (a third closes the oldest)', await on() == ['ex', 'pr'], str(await on()))
+    await pg.click('.pane[data-m="ex"] .x2'); await pg.click('.ms[data-m="pr"]'); await pg.wait_for_timeout(150)
+    check('panes: with every mission off the drawing comes back', await on() == ['dz'], str(await on()))
+    cols = lambda: pg.evaluate("getComputedStyle(document.getElementById('app')).gridTemplateColumns.split(' ').length")
+    await pg.click('#tgL'); await pg.wait_for_timeout(150)
+    check('side toggle: the topic list hides', not await pg.is_visible('#left') and await cols() == 2)
+    await pg.click('#tgR'); await pg.wait_for_timeout(150)
+    check('side toggle: the missions panel hides', not await pg.is_visible('#right') and await cols() == 1)
+    await pg.click('#tgL'); await pg.click('#tgR'); await pg.wait_for_timeout(150)
+    check('side toggles: both panels come back', await pg.is_visible('#left') and await pg.is_visible('#right') and await cols() == 3)
+    check('no JavaScript errors (panes)', not errs, str(errs[:3])); await pg.close()
+
+async def readouts(b):
+    # 1.1: every readout can be typed. Typing back the value it shows keeps the drawing where it is; a new value moves it.
+    for lang in ('uz', 'en'):
+        pg, errs = await page(b, "localStorage.setItem('matqalqon-lang','%s');" % lang, '#1.1')
+        P = "Object.fromEntries(['a','b','c','dd','t','n','bb','x'].map(k => [k, MQ3.stage.params[k]]))"
+        for st in range(1, 9):
+            await pg.click(f'.prm[data-k="st"] button[data-v="{st}"]'); await pg.wait_for_timeout(80)
+            n_rows, n_in = await pg.locator('#reads .rd').count(), await pg.locator('#reads .rv').count()
+            check(f'{lang} 1.1 step {st}: every readout can be typed', n_in == n_rows - (1 if st == 8 else 0), f'{n_in}/{n_rows}')   # |bⁱˣ| = 1 is a constant
+            for i in range(n_in):
+                p0 = await pg.evaluate(P); inp = pg.locator('#reads .rv').nth(i); v = await inp.input_value()
+                await inp.click(); await inp.fill(v); await inp.press('Enter'); await pg.wait_for_timeout(40)
+                p1 = await pg.evaluate(P)
+                check(f'{lang} 1.1 step {st} readout {i + 1} ({v}) typed back keeps the drawing', all(abs(p0[k] - p1[k]) < .05 for k in p0), f'{p0} -> {p1}')
+        await pg.click('.prm[data-k="st"] button[data-v="2"]'); await pg.wait_for_timeout(80)
+        async def typ(i, v):
+            inp = pg.locator('#reads .rv').nth(i); await inp.click(); await inp.fill(v); await inp.press('Enter'); await pg.wait_for_timeout(60)
+            return await pg.evaluate("[MQ3.stage.params.a, MQ3.stage.params.b].map(x => Math.round(x * 1000) / 1000)")
+        check(f'{lang} 1.1 typed z = 1 + i', await typ(0, '1 + i') == [1, 1])
+        check(f'{lang} 1.1 typed |z| = 2 keeps the angle', await typ(3, '2') == [1.414, 1.414])
+        check(f'{lang} 1.1 typed arg z = π/2 keeps the modulus', await typ(4, 'π/2') == [0, 2])
+        check(f'{lang} 1.1 typed arg z = 60 (degrees)', await typ(4, '60') == [1, 1.732])
+        check(f'{lang} 1.1 typed trigonometric form', await typ(5, '2(cos 30° + i sin 30°)') == [1.732, 1])
+        check(f'{lang} 1.1 an unreadable value changes nothing', await typ(0, 'abc') == [1.732, 1])
+        await pg.click('.prm[data-k="st"] button[data-v="3"]'); await pg.wait_for_timeout(80)
+        await typ(0, '1 + 2i'); await typ(4, '3 + 3i')   # z₁ + z₂ = 3 + 3i → z₂ = 2 + i
+        check(f'{lang} 1.1 typed z₁ + z₂ moves z₂', await pg.evaluate("[MQ3.stage.params.c, MQ3.stage.params.dd]") == [2, 1])
+        check(f'no JavaScript errors (readouts, {lang})', not errs, str(errs[:3])); await pg.close()
+    print('readouts: 1.1, 8 steps, typed back and typed new values')
 
 CLAUDE_DB = r"""(()=>{ window.__writes=[]; const subs={}, store={};
  const doc=p=>({ set: async d=>{ if(!%s && p.startsWith('config/')) throw {code:'permission-denied'}; store[p]=d; window.__writes.push(p); (subs[p]||[]).forEach(f=>f({exists:true,data:()=>d,metadata:{}})); },
@@ -148,7 +207,7 @@ async def locks(b):
     check('teacher mode turns on for the owner', await pg.evaluate("document.body.classList.contains('teacher')"))
     await pg.click('#nextB'); await pg.wait_for_timeout(300)
     check('"open next topic" saves the lock list', 'config/locks' in await pg.evaluate('__writes'))
-    await pg.evaluate('MQ3.select(0)'); await pg.click('.tplan li[data-s="1"]'); await pg.wait_for_timeout(200); await pg.click('#shB .tgb'); await pg.wait_for_timeout(300)
+    await pg.evaluate('MQ3.select(0)'); await pg.click('.tplan li[data-s="1"]'); await pg.wait_for_timeout(200); await pg.click('.pane[data-m="th"] .tgb'); await pg.wait_for_timeout(300)
     check('teacher: a taught mark is shared with students', '1.1.2' in (await pg.evaluate("(__store['config/locks'] || {}).taught || []")))
     check('no JavaScript errors (teacher locks)', not errs, str(errs[:3])); await pg.close()
 
@@ -158,6 +217,8 @@ async def main():
         ids = await scenes_and_handles(b)
         await sheets(b, ids)
         await lessons(b, ids)
+        await panes(b)
+        await readouts(b)
         await locks(b)
         await b.close()
     print('check_site:', 'all passed' if not fails else f'{len(fails)} failed')
